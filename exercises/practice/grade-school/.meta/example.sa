@@ -19,16 +19,16 @@ class GRADE_SCHOOL is
 
    private earlier(a, b : STR) : BOOL is
       -- Lower grade first; within a grade, alphabetical.
-      if grades.get(a) /= grades.get(b) then
-         return grades.get(a) < grades.get(b);
-      end;
+      ga ::= grades.get(a);
+      gb ::= grades.get(b);
+      if ga /= gb then return ga < gb end;
       return a < b;
    end;
 
    private names_where(keep : ROUT{STR}:BOOL) : ARRAY{STR} is
       found ::= #FLIST{STR};
       loop
-         name ::= grades.keys!;
+         name ::= grades.ind!;
          if keep.call(name) then found := found.push(name) end;
       end;
       res ::= found.as_array;

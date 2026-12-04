@@ -44,9 +44,10 @@ gathered, and `as_array` at the end to hand back an `ARRAY`.
 
 ## Assigning back, and copying
 
-`push`, `delete_ordered`, `insert_before` and `insert_after` answer the list
-to use from now on. Usually that is the same object, changed in place; when
-it has to grow, it is a new, larger one, and the old one is destroyed. So:
+`push`, `concat`, `delete_ordered`, `insert_before` and `insert_after`
+answer the list to use from now on. Usually that is the same object, changed
+in place; when it has to grow, it is a new, larger one, and the old one is
+destroyed. So:
 
 ```sather
    l := l.push(x);     -- always
@@ -63,14 +64,35 @@ To keep an independent copy, take one first:
 
 A list that has never had anything pushed onto it is **void**. `#FLIST{T}`
 is void, and pushing onto it is how a list first comes into being. `push`,
-`size`, `is_empty`, `has`, `elt!`, `str`, `copy` and `as_array` all cope with
-a void list; `l[i]` and `delete_ordered` need a position that exists, so
-they do not.
+`concat`, `size`, `is_empty`, `has`, `elt!`, `str`, `copy` and `as_array` all
+cope with a void list; `l[i]` and `delete_ordered` need a position that
+exists, so they do not.
 
 The rule of thumb: `F` at the front of the name means "assign the answer
 back". `LIST{T}` is the version that only ever changes in place: its
 `append` answers nothing. It is the wrong default while learning, because it
 cannot be told apart from an `FLIST` at a glance and the habits do not mix.
+
+## Joining two lists
+
+`concat` adds every value of another list to the end, in order. It follows
+the same rule as `push`: assign the answer back.
+
+```sather
+   l := l.concat(m);          -- l now ends with everything in m
+   n ::= l.copy.concat(m);    -- l is unchanged
+```
+
+`m` is left as it was. Either list may be void. The one thing `concat` will
+not do is join a list onto itself: `l.concat(l)` breaks its precondition, so
+write `l.concat(l.copy)` instead.
+
+The argument must be an `FLIST` too. To add the values of an `ARRAY`, push
+them one at a time:
+
+```sather
+   loop l := l.push(a.elt!) end;
+```
 
 ## Ordered and unordered deletion
 
@@ -101,6 +123,7 @@ that is easy not to notice.
 | --- | --- |
 | `#FLIST{T}(n)` | an empty list with room for `n` |
 | `l := l.push(x)` | adds to the end |
+| `l := l.concat(m)` | adds all of `m` to the end |
 | `l := l.insert_before(i, x)` | adds at a position |
 | `l := l.delete_ordered(i)` | takes a position out, keeping the order |
 | `l.has(x)` | is it in there? |
