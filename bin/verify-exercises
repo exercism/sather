@@ -73,7 +73,7 @@ verify_exercise() {
 
     (
         trap 'rm -rf "$tmp_dir"' EXIT    # remove tempdir when subshell ends
-        cp -r "${dir}/." "${tmp_dir}" || exit 1
+        cp -R "${dir}/." "${tmp_dir}" || exit 1
         cd "${tmp_dir}" || exit 1
 
         copy_example_or_exemplar_to_solution || exit 1

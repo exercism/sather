@@ -62,12 +62,12 @@ shelf of any length, an empty one included.
 
 ## Finding a value
 
-`.contains` answers whether a value is anywhere in the array, and
+`.has` answers whether a value is anywhere in the array, and
 `.index_of` says where:
 
 ```sather
-shelf.contains("Dracula")    -- true
-shelf.contains("Heidi")      -- false
+shelf.has("Dracula")         -- true
+shelf.has("Heidi")           -- false
 shelf.index_of("Kim")        -- 2
 shelf.index_of("Heidi")      -- -1, because it is not there
 ```
