@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "keiravillekode"
+  ],
+  "files": {
+    "solution": [
+      "sydney_to_hobart.sa"
+    ],
+    "test": [
+      "sydney_to_hobart_test.sa"
+    ],
+    "exemplar": [
+      ".meta/exemplar.sa"
+    ]
+  },
+  "blurb": "Plot rival yachts in the Sydney to Hobart from call-outs in three different forms, using typecase."
+}

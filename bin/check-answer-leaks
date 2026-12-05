@@ -40,6 +40,13 @@ GENERIC = {"create", "str", "is_eq", "invariant", "main"}
 # string literal, or a name. Keep this short; each entry is a judgement that
 # showing the thing is the concept itself.
 ALLOW = {
+    # The shape of is_eq taking $OB is the concept itself. The signature is
+    # in the stub; the comparison in the `when` arm is still the student's.
+    "sydney-to-hobart": {
+        "is_eq(other : $OB) : BOOL is",
+        "typecase other",
+        "else return false;",
+    },
 }
 
 

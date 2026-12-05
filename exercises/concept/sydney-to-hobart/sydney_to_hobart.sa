@@ -1,0 +1,84 @@
+class CARDINAL < $IS_EQ is
+
+   readonly attr direction : STR;
+
+   create(towards : STR) : SAME is
+      c ::= new;
+      c.direction := towards;
+      return c;
+   end;
+
+   is_eq(other : $OB) : BOOL is
+      raise "unimplemented";
+   end;
+
+end; -- class CARDINAL
+
+class POLAR < $IS_EQ is
+
+   readonly attr magnitude, bearing : FLTD;
+
+   create(miles, degrees : FLTD) : SAME is
+      p ::= new;
+      p.magnitude := miles;
+      p.bearing := degrees;
+      return p;
+   end;
+
+   is_eq(other : $OB) : BOOL is
+      raise "unimplemented";
+   end;
+
+end; -- class POLAR
+
+class RELATIVE < $IS_EQ is
+
+   readonly attr distance : FLTD;
+   readonly attr side : STR;
+
+   create(miles : FLTD, towards : STR) : SAME is
+      r ::= new;
+      r.distance := miles;
+      r.side := towards;
+      return r;
+   end;
+
+   is_eq(other : $OB) : BOOL is
+      raise "unimplemented";
+   end;
+
+end; -- class RELATIVE
+
+immutable class POINT < $STR is
+
+   readonly attr east, north : FLTD;
+
+   create(x, y : FLTD) : SAME is
+      p : SAME;
+      return p.east(x).north(y);
+   end;
+
+   str : STR is
+      return "(" + east + ", " + north + ")";
+   end;
+
+end; -- class POINT
+
+class SYDNEY_TO_HOBART is
+
+   -- Replace each `raise "unimplemented";` with the real body, here and in
+   -- the is_eq of CARDINAL, POLAR and RELATIVE.
+
+   plot(report : $OB, heading : FLTD) : POINT is
+      raise "unimplemented";
+   end;
+
+   flipped(report : $OB) : $OB is
+      raise "unimplemented";
+   end;
+
+   add_bearings(a, b : $OB, heading : FLTD) : POINT is
+      raise "unimplemented";
+   end;
+
+end; -- class SYDNEY_TO_HOBART

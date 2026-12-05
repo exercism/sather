@@ -1,0 +1,149 @@
+class CARDINAL < $IS_EQ is
+
+   readonly attr direction : STR;
+
+   create(towards : STR) : SAME is
+      c ::= new;
+      c.direction := towards;
+      return c;
+   end;
+
+   is_eq(other : $OB) : BOOL is
+      -- other may be anything at all. Only another CARDINAL can be equal,
+      -- and only inside the arm does other have direction to compare.
+      typecase other
+      when CARDINAL then return direction = other.direction;
+      else return false;
+      end;
+   end;
+
+end; -- class CARDINAL
+
+class POLAR < $IS_EQ is
+
+   readonly attr magnitude, bearing : FLTD;
+
+   create(miles, degrees : FLTD) : SAME is
+      p ::= new;
+      p.magnitude := miles;
+      p.bearing := degrees;
+      return p;
+   end;
+
+   is_eq(other : $OB) : BOOL is
+      typecase other
+      when POLAR then
+         return magnitude = other.magnitude and bearing = other.bearing;
+      else return false;
+      end;
+   end;
+
+end; -- class POLAR
+
+class RELATIVE < $IS_EQ is
+
+   readonly attr distance : FLTD;
+   readonly attr side : STR;
+
+   create(miles : FLTD, towards : STR) : SAME is
+      r ::= new;
+      r.distance := miles;
+      r.side := towards;
+      return r;
+   end;
+
+   is_eq(other : $OB) : BOOL is
+      typecase other
+      when RELATIVE then
+         return distance = other.distance and side = other.side;
+      else return false;
+      end;
+   end;
+
+end; -- class RELATIVE
+
+immutable class POINT < $STR is
+
+   readonly attr east, north : FLTD;
+
+   create(x, y : FLTD) : SAME is
+      p : SAME;
+      return p.east(x).north(y);
+   end;
+
+   str : STR is
+      return "(" + east + ", " + north + ")";
+   end;
+
+end; -- class POINT
+
+class SYDNEY_TO_HOBART is
+
+   plot(report : $OB, heading : FLTD) : POINT is
+      typecase report
+      when CARDINAL then
+         case report.direction
+         when "north" then return #POINT(0.0d, 1.0d);
+         when "east" then return #POINT(1.0d, 0.0d);
+         when "south" then return #POINT(0.0d, -1.0d);
+         when "west" then return #POINT(-1.0d, 0.0d);
+         else
+         end;
+      when POLAR then
+         radians ::= report.bearing * FLTD::pi / 180.0d;
+         return #POINT(report.magnitude * radians.sin,
+                       report.magnitude * radians.cos);
+      when RELATIVE then
+         -- The side is an offset from the ship's heading. Once it is added,
+         -- this is a polar call-out, and plot already knows those.
+         offset ::= 0.0d;
+         case report.side
+         when "starboard" then offset := 90.0d;
+         when "behind" then offset := 180.0d;
+         when "port" then offset := 270.0d;
+         else
+         end;
+         return plot(#POLAR(report.distance, heading + offset), heading);
+      else
+      end;
+      -- Not a bearing, so it puts nothing on the chart.
+      return #POINT(0.0d, 0.0d);
+   end;
+
+   flipped(report : $OB) : $OB is
+      typecase report
+      when CARDINAL then
+         case report.direction
+         when "north" then return #CARDINAL("south");
+         when "south" then return #CARDINAL("north");
+         when "east" then return #CARDINAL("west");
+         when "west" then return #CARDINAL("east");
+         else
+         end;
+      when POLAR then
+         -- A bearing is under 360, so one subtraction brings it back round.
+         turned ::= report.bearing + 180.0d;
+         if turned >= 360.0d then turned := turned - 360.0d; end;
+         return #POLAR(report.magnitude, turned);
+      when RELATIVE then
+         case report.side
+         when "ahead" then return #RELATIVE(report.distance, "behind");
+         when "behind" then return #RELATIVE(report.distance, "ahead");
+         when "starboard" then return #RELATIVE(report.distance, "port");
+         when "port" then return #RELATIVE(report.distance, "starboard");
+         else
+         end;
+      else
+      end;
+      -- Not a bearing: there is nothing to turn round.
+      return report;
+   end;
+
+   add_bearings(a, b : $OB, heading : FLTD) : POINT is
+      -- plot does the asking, so this never needs to know what a and b are.
+      first ::= plot(a, heading);
+      second ::= plot(b, heading);
+      return #POINT(first.east + second.east, first.north + second.north);
+   end;
+
+end; -- class SYDNEY_TO_HOBART
