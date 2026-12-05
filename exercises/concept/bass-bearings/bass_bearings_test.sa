@@ -1,0 +1,164 @@
+class BASS_BEARINGS_TEST is
+   include EXERCISM_TEST;
+
+   private remark(report : $OB) : STR is
+      -- STR has no is_eq taking $OB, so a remark is checked by asking.
+      typecase report
+      when STR then return report;
+      else return "not a remark";
+      end;
+   end;
+
+   main is
+      class_name("BASS_BEARINGS");
+
+      -- Task 1
+      test("north is north",
+           #CARDINAL(3.0d, "north") = #CARDINAL(3.0d, "north"), true);
+      test("north is not south",
+           #CARDINAL(3.0d, "north") = #CARDINAL(3.0d, "south"), false);
+      test("further north is not the same",
+           #CARDINAL(3.0d, "north") = #CARDINAL(4.0d, "north"), false);
+      test("cardinal is not a polar call-out, even pointing the same way",
+           #CARDINAL(3.0d, "north") = #POLAR(3.0d, 0.0d), false);
+      test("cardinal is not a remark that says it",
+           #CARDINAL(3.0d, "north") = "north", false);
+      test("cardinal is not a number",
+           #CARDINAL(3.0d, "east") = 90, false);
+
+      -- Task 2
+      test("the same polar call-out",
+           #POLAR(10.0d, 90.0d) = #POLAR(10.0d, 90.0d), true);
+      test("polar, further away",
+           #POLAR(10.0d, 90.0d) = #POLAR(12.0d, 90.0d), false);
+      test("polar, a different bearing",
+           #POLAR(10.0d, 90.0d) = #POLAR(10.0d, 270.0d), false);
+      test("polar is not relative",
+           #POLAR(5.0d, 90.0d) = #RELATIVE(5.0d, "starboard"), false);
+      test("the same relative call-out",
+           #RELATIVE(5.0d, "port") = #RELATIVE(5.0d, "port"), true);
+      test("relative, closer",
+           #RELATIVE(5.0d, "port") = #RELATIVE(3.0d, "port"), false);
+      test("relative, the other side",
+           #RELATIVE(5.0d, "port") = #RELATIVE(5.0d, "starboard"), false);
+      test("relative is not cardinal",
+           #RELATIVE(1.0d, "ahead") = #CARDINAL(1.0d, "north"), false);
+      test("relative is not a remark",
+           #RELATIVE(1.0d, "ahead") = "ahead", false);
+
+      -- Task 3
+      test("north from the radio",
+           BASS_BEARINGS::plot(#CARDINAL(3.0d, "north"), 0.0d), "(0, 3)");
+      test("east from the radio",
+           BASS_BEARINGS::plot(#CARDINAL(2.0d, "east"), 0.0d), "(2, 0)");
+      test("south from the radio",
+           BASS_BEARINGS::plot(#CARDINAL(4.0d, "south"), 0.0d), "(0, -4)");
+      test("west from the radio",
+           BASS_BEARINGS::plot(#CARDINAL(1.5d, "west"), 0.0d), "(-1.5, 0)");
+      test("the radio pays no attention to the heading",
+           BASS_BEARINGS::plot(#CARDINAL(3.0d, "north"), 90.0d), "(0, 3)");
+      test("navigator, dead ahead of north",
+           BASS_BEARINGS::plot(#POLAR(10.0d, 0.0d), 0.0d), "(0, 10)");
+      test("navigator, thirty degrees",
+           BASS_BEARINGS::plot(#POLAR(10.0d, 30.0d), 0.0d), "(5, 8.66025)");
+      test("navigator, south of east",
+           BASS_BEARINGS::plot(#POLAR(10.0d, 120.0d), 0.0d), "(8.66025, -5)");
+      test("navigator, south-west",
+           BASS_BEARINGS::plot(#POLAR(10.0d, 225.0d), 0.0d),
+           "(-7.07107, -7.07107)");
+      test("the navigator pays no attention to the heading",
+           BASS_BEARINGS::plot(#POLAR(10.0d, 30.0d), 90.0d), "(5, 8.66025)");
+      test("bowman, ahead while steering north",
+           BASS_BEARINGS::plot(#RELATIVE(5.0d, "ahead"), 0.0d), "(0, 5)");
+      test("bowman, ahead while steering thirty degrees",
+           BASS_BEARINGS::plot(#RELATIVE(10.0d, "ahead"), 30.0d),
+           "(5, 8.66025)");
+      test("bowman, starboard",
+           BASS_BEARINGS::plot(#RELATIVE(5.0d, "starboard"), 30.0d),
+           "(4.33013, -2.5)");
+      test("bowman, behind",
+           BASS_BEARINGS::plot(#RELATIVE(5.0d, "behind"), 60.0d),
+           "(-4.33013, -2.5)");
+      test("bowman, port",
+           BASS_BEARINGS::plot(#RELATIVE(5.0d, "port"), 30.0d),
+           "(-4.33013, 2.5)");
+      test("a remark goes nowhere on the chart",
+           BASS_BEARINGS::plot("southerly buster coming", 0.0d), "(0, 0)");
+      test("nor does a number",
+           BASS_BEARINGS::plot(42, 0.0d), "(0, 0)");
+
+      -- Task 4
+      test("north flips to south",
+           #CARDINAL(3.0d, "south")
+              = BASS_BEARINGS::flipped(#CARDINAL(3.0d, "north")),
+           true);
+      test("south flips to north",
+           #CARDINAL(4.0d, "north")
+              = BASS_BEARINGS::flipped(#CARDINAL(4.0d, "south")),
+           true);
+      test("east flips to west",
+           #CARDINAL(2.0d, "west")
+              = BASS_BEARINGS::flipped(#CARDINAL(2.0d, "east")),
+           true);
+      test("west flips to east",
+           #CARDINAL(1.5d, "east")
+              = BASS_BEARINGS::flipped(#CARDINAL(1.5d, "west")),
+           true);
+      test("polar flips by half a turn",
+           #POLAR(10.0d, 270.0d) = BASS_BEARINGS::flipped(#POLAR(10.0d, 90.0d)),
+           true);
+      test("polar comes back round past north",
+           #POLAR(10.0d, 45.0d) = BASS_BEARINGS::flipped(#POLAR(10.0d, 225.0d)),
+           true);
+      test("polar flips from north to south",
+           #POLAR(3.0d, 180.0d) = BASS_BEARINGS::flipped(#POLAR(3.0d, 0.0d)),
+           true);
+      test("ahead flips to behind",
+           #RELATIVE(5.0d, "behind")
+              = BASS_BEARINGS::flipped(#RELATIVE(5.0d, "ahead")),
+           true);
+      test("behind flips to ahead",
+           #RELATIVE(5.0d, "ahead")
+              = BASS_BEARINGS::flipped(#RELATIVE(5.0d, "behind")),
+           true);
+      test("starboard flips to port",
+           #RELATIVE(5.0d, "port")
+              = BASS_BEARINGS::flipped(#RELATIVE(5.0d, "starboard")),
+           true);
+      test("port flips to starboard",
+           #RELATIVE(5.0d, "starboard")
+              = BASS_BEARINGS::flipped(#RELATIVE(5.0d, "port")),
+           true);
+      test("a flipped call-out keeps its kind",
+           #POLAR(5.0d, 180.0d)
+              = BASS_BEARINGS::flipped(#RELATIVE(5.0d, "ahead")),
+           false);
+      test("a remark is passed on as it was",
+           remark(BASS_BEARINGS::flipped("southerly buster coming")),
+           "southerly buster coming");
+
+      -- Task 5
+      test("north and east",
+           BASS_BEARINGS::add_bearings(
+              #CARDINAL(3.0d, "north"), #CARDINAL(4.0d, "east"), 0.0d),
+           "(4, 3)");
+      test("there and back again",
+           BASS_BEARINGS::add_bearings(
+              #CARDINAL(2.0d, "west"), #CARDINAL(2.0d, "east"), 0.0d),
+           "(0, 0)");
+      test("navigator and radio",
+           BASS_BEARINGS::add_bearings(
+              #POLAR(10.0d, 30.0d), #CARDINAL(2.0d, "south"), 0.0d),
+           "(5, 6.66025)");
+      test("bowman and navigator, steering thirty degrees",
+           BASS_BEARINGS::add_bearings(
+              #RELATIVE(5.0d, "starboard"), #POLAR(10.0d, 30.0d), 30.0d),
+           "(9.33013, 6.16025)");
+      test("a remark adds nothing",
+           BASS_BEARINGS::add_bearings(
+              "dolphins off the bow", #CARDINAL(2.0d, "west"), 0.0d),
+           "(-2, 0)");
+
+      finish;
+   end;
+end; -- class BASS_BEARINGS_TEST

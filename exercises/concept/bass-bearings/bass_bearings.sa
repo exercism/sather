@@ -1,9 +1,11 @@
 class CARDINAL < $IS_EQ is
 
+   readonly attr distance : FLTD;
    readonly attr direction : STR;
 
-   create(towards : STR) : SAME is
+   create(miles : FLTD, towards : STR) : SAME is
       c ::= new;
+      c.distance := miles;
       c.direction := towards;
       return c;
    end;
@@ -64,7 +66,7 @@ immutable class POINT < $STR is
 
 end; -- class POINT
 
-class SYDNEY_TO_HOBART is
+class BASS_BEARINGS is
 
    -- Replace each `raise "unimplemented";` with the real body, here and in
    -- the is_eq of CARDINAL, POLAR and RELATIVE.
@@ -81,4 +83,4 @@ class SYDNEY_TO_HOBART is
       raise "unimplemented";
    end;
 
-end; -- class SYDNEY_TO_HOBART
+end; -- class BASS_BEARINGS

@@ -4,10 +4,10 @@
   ],
   "files": {
     "solution": [
-      "sydney_to_hobart.sa"
+      "bass_bearings.sa"
     ],
     "test": [
-      "sydney_to_hobart_test.sa"
+      "bass_bearings_test.sa"
     ],
     "exemplar": [
       ".meta/exemplar.sa"
