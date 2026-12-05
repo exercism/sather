@@ -34,6 +34,8 @@ sort. This is the exercise `understudy` exists to make possible.
 - `arrays`
 - `bound-routines`
 - `contracts`
+- `typecase`: the introduction says a class promising `$IS_LT{T}` also
+  writes `is_eq(other : $OB)`, which Typecase teaches.
 
 ## Analyzer
 

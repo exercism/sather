@@ -1,0 +1,10 @@
+{
+  "tasks": {
+    "CARDINAL::is_eq": 1,
+    "POLAR::is_eq": 2,
+    "RELATIVE::is_eq": 2,
+    "SYDNEY_TO_HOBART::plot": 3,
+    "SYDNEY_TO_HOBART::flipped": 4,
+    "SYDNEY_TO_HOBART::add_bearings": 5
+  }
+}

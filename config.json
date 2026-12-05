@@ -305,6 +305,20 @@
         "status": "beta"
       },
       {
+        "slug": "sydney-to-hobart",
+        "name": "Sydney to Hobart",
+        "uuid": "a5bc31fb-9392-42f4-a10b-3face3b21a51",
+        "concepts": [
+          "typecase"
+        ],
+        "prerequisites": [
+          "abstract-classes",
+          "immutable-classes",
+          "math-functions"
+        ],
+        "status": "beta"
+      },
+      {
         "slug": "troupe-routines",
         "name": "Troupe Routines",
         "uuid": "25b432e9-9a4a-49c1-a08f-dfedd4eed965",
@@ -378,7 +392,8 @@
         "prerequisites": [
           "arrays",
           "bound-routines",
-          "contracts"
+          "contracts",
+          "typecase"
         ],
         "status": "beta"
       },
@@ -1688,6 +1703,11 @@
       "uuid": "d8818a6a-34a2-41c2-aa29-e56f5a9dec25",
       "slug": "immutable-classes",
       "name": "Immutable Classes"
+    },
+    {
+      "uuid": "4b7b1991-bff5-4614-8294-c7e19dd73355",
+      "slug": "typecase",
+      "name": "Typecase"
     },
     {
       "uuid": "38381813-b931-4793-89f9-244a97b2066b",

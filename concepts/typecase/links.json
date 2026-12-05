@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://www.gnu.org/software/sather/docs-1.2/tutorial/typecase.html",
+    "description": "The typecase statement"
+  },
+  {
+    "url": "https://www.gnu.org/software/sather/docs-1.2/tutorial/overloading.html",
+    "description": "The overloading rule, which lets is_eq take both SAME and $OB"
+  }
+]
