@@ -2,42 +2,43 @@
 
 ```sather
    typecase thing
-   when STR then ...           -- thing is a STR in here
-   when $CYCLE then ...        -- anything conforming to $CYCLE
-   else ...
+   when STR then ...           -- in here, thing is a STR
+   when $CYCLE then ...        -- any kind of $CYCLE
+   else ...                    -- anything else
    end;
 ```
 
 ## The rules
 
-- The arms are tried in order; the first whose type the object conforms to
-  runs, and no other.
-- Inside an arm the variable has the arm's type. Assigning to it there is
-  not allowed, since that could break the promise.
-- `typecase` takes a local variable or an argument, not an expression.
-- With no `else` and no matching arm, the program stops at run time with
+- The arms are tried from top to bottom. Only the first one that fits runs.
+- Inside an arm, the variable has that arm's type. You cannot assign a new
+  value to it there.
+- `typecase` needs a variable (a local or an argument), not an expression.
+- If no arm fits and there is no `else`, the program stops with
   `No applicable type in typecase`.
-- A void variable matches no arm.
+- A void variable fits no arm, so it goes to the `else`.
 
 ## $OB
 
-Every class conforms to `$OB`, including `INT`, `STR` and immutable classes
-of your own. A `$OB` that has never been assigned is void.
+Every class belongs to `$OB`, including `INT`, `STR` and your own
+immutable classes. A `$OB` that has never been given a value is void.
 
-## Equality, the library's way
+## The library's way of writing is_eq
 
-`$IS_EQ` requires `is_eq(e : $OB) : BOOL`, and is included in `$IS_LT{T}`
-and `$HASH`. The library's own classes write two routines and let
-overloading choose between them:
+`$IS_EQ` asks for `is_eq(e : $OB) : BOOL`. `$IS_LT{T}` includes `$IS_EQ`,
+so it asks for it too.
+
+The library's own classes write two `is_eq` routines. Sather picks one by
+the type of the argument:
 
 ```sather
    is_eq(other : SAME) : BOOL is
-      -- the real comparison, for when both sides are known to be the same
+      -- the real comparison, when other is the same class
       return row = other.row and number = other.number;
    end;
 
    is_eq(other : $OB) : BOOL is
-      -- for everything else: equal only if it is the same kind of thing
+      -- anything else: only equal if it is the same class
       typecase other
       when SAME then return is_eq(other);
       else return false;
@@ -45,27 +46,28 @@ overloading choose between them:
    end;
 ```
 
-`when SAME` names the class being written, so the second routine is the
-same text in every class that uses it. Inside that arm `other` is a `SAME`,
-so `is_eq(other)` calls the first routine rather than itself.
+`SAME` means "the class this is written in". So the second routine can be
+copied, word for word, into any class. Inside the `when SAME` arm, `other`
+is a `SAME`, so `is_eq(other)` calls the first routine, not itself.
 
-One `is_eq($OB)` with the comparison in its arm, as in the introduction, is
-equally correct.
+Writing only the `$OB` version, with the comparison in its arm, works just
+as well.
 
-## What a good is_eq is
+## What makes a good is_eq
 
 - It answers false for anything of a different class, and false for void.
-- It agrees with itself both ways round: if `a = b` then `b = a`.
-- It is about what the object holds, and does not change over the object's
-  life while it sits in a set or table. An object whose `is_eq` answer
-  changes after it has been put in a hash table may never be found again.
+- It gives the same answer both ways round: if `a = b`, then `b = a`.
+- Its answer for an object does not change later. A key whose `is_eq`
+  answer changes after it goes into a map may never be found again.
 - If the class also has `is_lt`, the two agree: when neither `a < b` nor
   `b < a`, then `a = b`.
 
-## typecase or dispatch
+## typecase or a routine in the abstract class?
 
-A routine every class of yours should have goes in their abstract class,
-and dispatch picks the right one: no `typecase`, and a new class needs no
-edits elsewhere. `typecase` is for when you cannot do that: the argument is
-`$OB` because the library said so, or the values come from classes you
-cannot add a routine to, such as `STR` and `INT`.
+If every class should have a routine, put it in their abstract class.
+Sather then picks the right version for each object, and a new class needs
+no changes anywhere else.
+
+Use `typecase` when you cannot do that: the argument is `$OB` because the
+library says so, or the objects come from classes you cannot add a routine
+to, such as `STR` and `INT`.

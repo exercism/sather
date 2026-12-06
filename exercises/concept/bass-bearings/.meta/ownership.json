@@ -1,0 +1,10 @@
+{
+  "tasks": {
+    "CARDINAL::is_eq": 1,
+    "POLAR::is_eq": 2,
+    "RELATIVE::is_eq": 2,
+    "BASS_BEARINGS::plot": 3,
+    "BASS_BEARINGS::flipped": 4,
+    "BASS_BEARINGS::add_bearings": 5
+  }
+}

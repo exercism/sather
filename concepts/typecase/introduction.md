@@ -1,15 +1,16 @@
 # Typecase
 
-Most of the time Sather decides which routine runs by itself. A `$CYCLE`
-variable holding a unicycle runs `UNICYCLE::wheels`, and the code calling
-`wheels` never asks what it holds.
+Usually you never have to ask what kind of object you have. A `$CYCLE`
+variable might hold a unicycle or a road bike, and calling `wheels` just
+runs the right routine for whichever it is.
 
-Sometimes the asking cannot be avoided. Then the question is `typecase`.
+Sometimes you do have to ask. `typecase` is how.
 
 ## $OB
 
-`$OB` is the abstract class every class conforms to. A `$OB` variable can
-hold a number, a string, an array, or an object of a class of your own:
+`$OB` is the abstract class that **every** class belongs to. A `$OB`
+variable can hold anything: a number, a string, or an object of a class you
+wrote.
 
 ```sather
    lost : $OB := "an umbrella";
@@ -17,13 +18,13 @@ hold a number, a string, an array, or an object of a class of your own:
    lost := #SEAT('C', 12);
 ```
 
-What it cannot do is much with any of them. `$OB` promises no routines, so
-`lost.size`, `lost + 1` and `lost.row` are all compile errors. The value is
-there, but the compiler does not know what it is.
+The catch is that you can do almost nothing with it. `$OB` has no routines,
+so `lost.size`, `lost + 1` and `lost.row` all fail to compile. The value is
+in there, but the compiler does not know what it is.
 
 ## typecase
 
-`typecase` finds out:
+`typecase` checks what is really inside:
 
 ```sather
    describe(lost : $OB) : STR is
@@ -36,38 +37,44 @@ there, but the compiler does not know what it is.
    end;
 ```
 
-The arms are tried in order, and the first whose type the object conforms
-to runs. Inside that arm the variable **has that type**: `lost` is a `STR`
-in the first arm, so `+` works on it, and a `SEAT` in the third, so
-`.number` does. Outside the arms it is a `$OB` again.
+Each `when` line is called an **arm**. Sather tries the arms from top to
+bottom and runs the first one that fits.
 
-A few rules:
+Inside an arm, the variable **is** that type. In the `STR` arm, `lost` is a
+string, so `+` works on it. In the `SEAT` arm, it is a seat, so `.number`
+works. After the `typecase`, it is a plain `$OB` again.
 
-- `typecase` takes a variable: an argument or a local. `typecase a[0]` does
-  not compile; copy it into a local first.
-- An arm may name an abstract class, as in `when $CYCLE then`, and catches
-  everything that conforms to it. Put the narrower arms first, or the
-  broad one takes them.
-- With no `else`, an object that matches no arm stops the program with
-  `No applicable type in typecase`. If something other than the named types
-  can arrive, write the `else`.
+Three things to watch for:
+
+- `typecase` needs a variable, such as an argument or a local. `typecase
+  a[0]` does not compile. Copy `a[0]` into a local first.
+- An arm can name an abstract class, like `when $CYCLE then`. It catches
+  every kind of cycle. Put it below any arm for one particular kind of
+  cycle, or that arm will never be reached.
+- If nothing fits and there is no `else`, the program stops with
+  `No applicable type in typecase`. If anything else might turn up, write
+  an `else`.
 
 ## is_eq takes any object
 
-`=` calls `is_eq`. Immutable Classes wrote `is_eq` taking `SAME`, which is
-enough for `=` between two of the same class.
+`=` calls a routine named `is_eq`. In Immutable Classes, `is_eq` took
+`SAME`, another object of the same class. That works for `=` between two
+of the same class.
 
-The library asks for more. The abstract class `$IS_EQ` is a promise that
-`=` makes sense, and its routine is
+The library wants more. The abstract class `$IS_EQ` means "this class can
+be compared with `=`", and the routine it asks for is
 
 ```sather
    is_eq(e : $OB) : BOOL;
 ```
 
-The argument is `$OB` because the library compares things it knows nothing
-about: a set holding objects of several classes still has to ask whether
-two of them are equal. The answer for two different kinds of thing is
-simply **false**, and `typecase` is how to give it:
+It takes a `$OB`, so it can be handed anything at all. That is because the
+library compares things without knowing what they are. A set might hold
+objects of several different classes, and it still has to check whether
+two of them are equal.
+
+If the two things are different kinds, the answer is **false**. `typecase`
+lets you say that:
 
 ```sather
 class SEAT < $IS_EQ is
@@ -87,39 +94,36 @@ class SEAT < $IS_EQ is
 end; -- class SEAT
 ```
 
-Now `#SEAT('C', 12) = #SEAT('C', 12)` is true, and `#SEAT('C', 12) = 12` is
-false rather than a compile error.
+Now `#SEAT('C', 12) = #SEAT('C', 12)` is true. And `#SEAT('C', 12) = 12`
+is false, where before it would not even compile.
 
-Writing `is_eq(other : SAME)` with `< $IS_EQ` is a compile error: the
-signature `$IS_EQ` asks for is `is_eq($OB)`, and one taking a seat does not
-give it.
+If you write `is_eq(other : SAME)` in a class marked `< $IS_EQ`, the
+compiler will refuse it. `$IS_EQ` asks for an `is_eq` that takes a `$OB`,
+and one that only takes a seat is not the same thing.
 
-## Other promises include it
+## Other abstract classes need it too
 
-`$IS_EQ` is part of other abstract classes. `$IS_LT{T}`, the promise that
-`<` works, is declared
+`$IS_LT{T}` means "this class can be compared with `<`". It starts like
+this:
 
 ```sather
 abstract class $IS_LT{T} < $IS_EQ is
 ```
 
-so a class promising `$IS_LT{SEAT}` writes `is_lt(other : SEAT)` **and**
+That `< $IS_EQ` means every `$IS_LT` is also an `$IS_EQ`. So a class marked
+`< $IS_LT{SEAT}` has to write `is_lt(other : SEAT)` **and**
 `is_eq(other : $OB)`.
 
-`$HASH` includes `$IS_EQ` too. Any object can be a key in a hash table such
-as `FMAP`, but the table can only be relied on to find a key that is equal
-to one stored, rather than the very same object, when the key's class
-promises `$HASH`.
+So if the compiler ever asks for an `is_eq` you did not expect, this is
+why.
 
-When the compiler asks for an `is_eq` you did not expect, this is why.
+## When not to use it
 
-## When not to
+If all the classes are yours, a `typecase` that checks for each one is
+usually a sign that a routine is missing from their abstract class. Put the
+routine there, and Sather picks the right version by itself. Then adding a
+new class does not mean finding and changing every `typecase`.
 
-If every class involved is yours and a routine belongs to them all, a
-`typecase` over them is usually a routine that belongs in their abstract
-class. Adding a fourth class then means editing every `typecase`, where
-dispatch would have needed nothing.
-
-`typecase` earns its place when the type really is `$OB`: in `is_eq`, and
-wherever values of unrelated classes, including the library's own, end up
-together.
+Use `typecase` when the type really is `$OB`. That happens in `is_eq`, and
+whenever objects of unrelated classes, such as your own and the library's
+`STR`, end up in the same place.

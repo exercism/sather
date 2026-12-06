@@ -1,18 +1,22 @@
 class CARDINAL < $IS_EQ is
 
+   readonly attr distance : FLTD;
    readonly attr direction : STR;
 
-   create(towards : STR) : SAME is
+   create(miles : FLTD, towards : STR) : SAME is
       c ::= new;
+      c.distance := miles;
       c.direction := towards;
       return c;
    end;
 
    is_eq(other : $OB) : BOOL is
       -- other may be anything at all. Only another CARDINAL can be equal,
-      -- and only inside the arm does other have direction to compare.
+      -- and only inside the arm does other have a distance and a direction
+      -- to compare.
       typecase other
-      when CARDINAL then return direction = other.direction;
+      when CARDINAL then
+         return distance = other.distance and direction = other.direction;
       else return false;
       end;
    end;
@@ -77,16 +81,17 @@ immutable class POINT < $STR is
 
 end; -- class POINT
 
-class SYDNEY_TO_HOBART is
+class BASS_BEARINGS is
 
    plot(report : $OB, heading : FLTD) : POINT is
       typecase report
       when CARDINAL then
+         miles ::= report.distance;
          case report.direction
-         when "north" then return #POINT(0.0d, 1.0d);
-         when "east" then return #POINT(1.0d, 0.0d);
-         when "south" then return #POINT(0.0d, -1.0d);
-         when "west" then return #POINT(-1.0d, 0.0d);
+         when "north" then return #POINT(0.0d, miles);
+         when "east" then return #POINT(miles, 0.0d);
+         when "south" then return #POINT(0.0d, -miles);
+         when "west" then return #POINT(-miles, 0.0d);
          else
          end;
       when POLAR then
@@ -114,10 +119,10 @@ class SYDNEY_TO_HOBART is
       typecase report
       when CARDINAL then
          case report.direction
-         when "north" then return #CARDINAL("south");
-         when "south" then return #CARDINAL("north");
-         when "east" then return #CARDINAL("west");
-         when "west" then return #CARDINAL("east");
+         when "north" then return #CARDINAL(report.distance, "south");
+         when "south" then return #CARDINAL(report.distance, "north");
+         when "east" then return #CARDINAL(report.distance, "west");
+         when "west" then return #CARDINAL(report.distance, "east");
          else
          end;
       when POLAR then
@@ -146,4 +151,4 @@ class SYDNEY_TO_HOBART is
       return #POINT(first.east + second.east, first.north + second.north);
    end;
 
-end; -- class SYDNEY_TO_HOBART
+end; -- class BASS_BEARINGS

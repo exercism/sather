@@ -30,9 +30,10 @@ end;
 `T < $IS_LT{T}` reads "a `T` can be compared with another `T`". The
 promise is `<` alone: "less than or equal" is written `~(b < a)`.
 
-A class of your own can make the promise too. `$IS_LT{T}` includes `$IS_EQ`,
-so it writes `is_lt(other : T)` **and** `is_eq(other : $OB)`; the Typecase
-concept shows how to write the second.
+A class you write can be marked `$IS_LT` too. Because `$IS_LT{T}` includes
+`$IS_EQ`, the class then needs two routines: `is_lt(other : T)` **and**
+`is_eq(other : $OB)`. The Typecase concept shows how to write the second
+one.
 
 ## Sorting by your own rule
 

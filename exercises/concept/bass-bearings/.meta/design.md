@@ -11,6 +11,10 @@ The three kinds of call-out are adapted from the Factor track's
 dispatch is written out by hand, which is what `typecase` is. The setting
 is a yacht in the Sydney to Hobart.
 
+Every call-out carries a distance in nautical miles, the radio's included,
+so nothing on the chart is an arbitrary one mile. `CARDINAL` still differs from `POLAR`: a `case` on a
+compass point instead of sine and cosine.
+
 ## Learning objectives
 
 - Declare a variable or argument as `$OB` and know what it can hold.
@@ -20,15 +24,20 @@ is a yacht in the Sydney to Hobart.
   that `=` against something of another class answers false.
 - Answer a `$OB` from a routine, and compare it with `=` from the side
   whose `is_eq` takes `$OB`.
-- Know that `$IS_LT{T}` and `$HASH` include `$IS_EQ`.
+- Know that `$IS_LT{T}` includes `$IS_EQ`.
 
 ## Out of scope
 
 - Supertyping (`>`), which would let `STR` join an abstract class of ours.
 - The two-routine library idiom (`is_eq(SAME)` plus `is_eq($OB)` with
   `when SAME`), in about.md only.
-- Writing `$IS_LT` or `$HASH`; the introduction says they include `$IS_EQ`,
-  which is the surprise worth heading off.
+- Writing `$IS_LT`; the introduction says it includes `$IS_EQ`, which is
+  the surprise worth heading off.
+- `$HASH`, which also includes `$IS_EQ`, is left out of the docs entirely.
+  A full example needs `hash : INT` and its contract (equal objects have
+  equal hashes), a separate idea from `typecase`. It belongs in a later
+  concept where a class of the student's own becomes an `FMAP` or `FSET`
+  key, and can build on the `is_eq(other : $OB)` taught here.
 
 ## Concepts
 
