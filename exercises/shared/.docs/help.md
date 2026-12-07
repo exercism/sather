@@ -17,4 +17,4 @@ To ask a question, post in the [Exercism forum][forum].
 [tutorial]: https://www.gnu.org/software/sather/docs-1.2/tutorial/sather-tutorial.html
 [specification]: https://www.gnu.org/software/sather/docs-1.2/specification/sather-specification.html
 [builtin]: https://www.gnu.org/software/sather/docs-1.2/specification/builtinclasses.html
-[forum]: https://forum.exercism.org/
+[forum]: https://forum.exercism.org/c/programming/sather/1090

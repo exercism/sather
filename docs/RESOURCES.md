@@ -24,5 +24,5 @@
 [dr-dobbs]: https://steveomohundro.com/wp-content/uploads/2009/03/omohundro93_the_sather_programming_language.pdf
 [wikipedia]: https://en.wikipedia.org/wiki/Sather
 [gnu-ftp]: https://ftp.gnu.org/gnu/sather/
-[forum]: https://forum.exercism.org/
-[mentoring]: https://exercism.org/docs/using/feedback/mentoring
+[forum]: https://forum.exercism.org/c/programming/sather/1090
+[mentoring]: https://exercism.org/docs/using/feedback/mentor
