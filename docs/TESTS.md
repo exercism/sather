@@ -32,7 +32,7 @@ exercism test
 If your Exercism CLI says it can't run Sather tests, run this instead:
 
 ```shell
-podman run --rm --network none -v .:/solution:ro,Z --entrypoint /opt/test-runner/bin/run-local.sh docker.io/exercism/sather-test-runner
+podman run --rm --network none -v .:/solution:ro,Z --entrypoint /opt/test-runner/bin/run-local docker.io/exercism/sather-test-runner
 ```
 
 It compiles and runs the tests with the same compiler the Exercism website uses, in the `exercism/sather-test-runner` image.
