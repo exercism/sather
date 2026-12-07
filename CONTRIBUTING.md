@@ -2,38 +2,47 @@
 
 #### **Do you want to add an exercise?**
 
-- **Ensure that someone else isn't already adding it** by searching the [forum](https://forum.exercism.org/c/programming/sather) and the repository's [issues](https://github.com/exercism/sather/issues) and [pull requests](https://github.com/exercism/sather/pulls).
+- **Ensure that someone else isn't already adding it** by searching the [forum][forum] and the repository's [issues][issues] and [pull requests][pull-requests].
 
-- If nobody is yet adding the exercise, [open a conversation](https://forum.exercism.org/c/programming/sather) and indicate you'd like to add the exercise.
+- If nobody is yet adding the exercise, [open a conversation][forum] and indicate you'd like to add the exercise.
 
-- Follow the [Add a Practice Exercise docs](https://exercism.org/docs/building/tracks/practice-exercises/add).
+- Follow the [Add a Practice Exercise docs][add-practice-exercise].
 
 #### **Do you want to report a bug?**
 
-- **Ensure the bug was not already reported** by searching the [forum](https://forum.exercism.org/c/programming/sather).
+- **Ensure the bug was not already reported** by searching the [forum][forum].
 
-- If you're unable to find an open conversation addressing the problem, [open a new one](https://forum.exercism.org/new-topic?category=sather). Be sure to include a **title and clear description**, as much relevant information as possible, and (when possible) a **code sample**.
+- If you're unable to find an open conversation addressing the problem, [open a new one][new-topic]. Be sure to include a **title and clear description**, as much relevant information as possible, and (when possible) a **code sample**.
 
 #### **Do you want to fix a bug?**
 
-- **Ensure that the bug is [reported](#do-you-want-to-report-a-bug)**.
+- **Ensure that the bug is [reported][report-a-bug]**.
   Only start fixing the bug when there is agreement on whether (and how) it should be fixed.
 
-- Fix the bug and [submit a Pull Request](https://exercism.org/docs/building/github/contributors-pull-request-guide) to this repository.
+- Fix the bug and [submit a Pull Request][contributors-pr-guide] to this repository.
 
 - Ensure the PR description clearly describes the problem and solution.
   Include a link to the bug's corresponding forum conversation.
 
-- Before submitting, please read the [Contributors Pull Request Guide](https://exercism.org/docs/building/github/contributors-pull-request-guide) and [Pull Request Guide](https://exercism.org/docs/community/being-a-good-community-member/pull-requests).
+- Before submitting, please read the [Contributors Pull Request Guide][contributors-pr-guide] and [Pull Request Guide][pr-guide].
 
 #### **Do you intend to add a new feature or change an existing one?**
 
-- **Ensure that the feature or change is discussed on the [forum](https://forum.exercism.org/c/programming/sather).**
+- **Ensure that the feature or change is discussed on the [forum][forum].**
   Only start adding the feature or change when there is agreement on whether (and how) it should be added or changed.
 
-- Add the feature or change and [submit a Pull Request](https://exercism.org/docs/building/github/contributors-pull-request-guide) to this repository.
+- Add the feature or change and [submit a Pull Request][contributors-pr-guide] to this repository.
 
 - Ensure the PR description clearly describes the problem and solution.
   Include a link to the bug's corresponding forum conversation.
 
-- Before submitting, please read the [Contributors Pull Request Guide](https://exercism.org/docs/building/github/contributors-pull-request-guide) and [Pull Request Guide](https://exercism.org/docs/community/being-a-good-community-member/pull-requests).
+- Before submitting, please read the [Contributors Pull Request Guide][contributors-pr-guide] and [Pull Request Guide][pr-guide].
+
+[forum]: https://forum.exercism.org/c/programming/sather/1090
+[issues]: https://github.com/exercism/sather/issues
+[pull-requests]: https://github.com/exercism/sather/pulls
+[add-practice-exercise]: https://exercism.org/docs/building/tracks/practice-exercises/add
+[new-topic]: https://forum.exercism.org/new-topic?category=sather
+[report-a-bug]: #do-you-want-to-report-a-bug
+[contributors-pr-guide]: https://exercism.org/docs/building/github/contributors-pull-request-guide
+[pr-guide]: https://exercism.org/docs/community/being-a-good-community-member/pull-requests
