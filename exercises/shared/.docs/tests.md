@@ -16,7 +16,7 @@ exercism test
 If your Exercism CLI says it can't run Sather tests, run this instead:
 
 ```shell
-podman run --rm --network none -v .:/solution:ro,Z --entrypoint /opt/test-runner/bin/run-local.sh docker.io/exercism/sather-test-runner
+podman run --rm --network none -v .:/solution:ro,Z --entrypoint /opt/test-runner/bin/run-local docker.io/exercism/sather-test-runner
 ```
 
 You need Podman and the Sather image: see [Installation][installation].
