@@ -9,10 +9,9 @@
 
 ## The braces
 
-`ARRAY{STR}` is read "array of `STR`". The braces hold a **type parameter**:
-`ARRAY` on its own is not a type, because an array has to be an array of
-something. Much of the Sather library is built this way, and writing such a
-class yourself comes later.
+`ARRAY{STR}` is read "array of `STR`".
+The braces hold a **type parameter**: `ARRAY` on its own is not a type, because an array has to be an array of something.
+Much of the Sather library is built this way, and writing such a class yourself comes later.
 
 ## Positions
 
@@ -22,8 +21,8 @@ shelf[shelf.size - 1]    -- the last
 shelf.size               -- how many
 ```
 
-Positions run from `0` to `.size - 1`. An array knows its size and never
-changes it: there is no appending to an `ARRAY`.
+Positions run from `0` to `.size - 1`.
+An array knows its size and never changes it: there is no appending to an `ARRAY`.
 
 ## Making one without a literal
 
@@ -34,21 +33,17 @@ changes it: there is no appending to an `ARRAY`.
    loans[0] := 7;
 ```
 
-Assigning into a position uses the same square brackets on the left of
-`:=`.
+Assigning into a position uses the same square brackets on the left of `:=`.
 
 ## Out of range
 
-Reading or writing a position that does not exist is not checked in a normal
-build. It will not stop the program with a helpful message; it will read or
-write whatever happens to be next in memory. Two habits avoid it: use
-`.size - 1` rather than a counted-by-eye number, and end loops with
-`until!(i >= a.size)` rather than a literal.
+Reading or writing a position that does not exist is not checked in a normal build.
+It will not stop the program with a helpful message; it will read or write whatever happens to be next in memory.
+Two habits avoid it: use `.size - 1` rather than a counted-by-eye number, and end loops with `until!(i >= a.size)` rather than a literal.
 
 ## Printing one
 
-`.str` gives the contents in braces, which is handy while working something
-out:
+`.str` gives the contents in braces, which is handy while working something out:
 
 ```sather
    #OUT + shelf.str;      -- {Emma,Dracula,Kim}
@@ -56,8 +51,8 @@ out:
 
 ## Arrays of arrays
 
-An array can hold arrays. `ARRAY{ARRAY{INT}}` is an array whose values are
-each an `ARRAY{INT}`, which gives a grid or a triangle of numbers.
+An array can hold arrays.
+`ARRAY{ARRAY{INT}}` is an array whose values are each an `ARRAY{INT}`, which gives a grid or a triangle of numbers.
 
 ```sather
    seats : ARRAY{ARRAY{STR}} := | |"Lou", "Raj"|, |"Tess", "Kai", "Zoe"| |;
@@ -65,11 +60,10 @@ each an `ARRAY{INT}`, which gives a grid or a triangle of numbers.
    seats[1].size     -- 3
 ```
 
-Write a space between neighbouring `|` marks in a nested literal. Each row
-is an array of its own, so rows may differ in length.
+Write a space between neighbouring `|` marks in a nested literal.
+Each row is an array of its own, so rows may differ in length.
 
 `#ARRAY{ARRAY{INT}}(n)` makes `n` places for rows, each of them **void**.
-Each row has to be made, for example with `#ARRAY{INT}(m)`, before
-anything is read from it or written into it.
+Each row has to be made, for example with `#ARRAY{INT}(m)`, before anything is read from it or written into it.
 
 `.str` nests too: `seats.str` is `{{Lou,Raj},{Tess,Kai,Zoe}}`.

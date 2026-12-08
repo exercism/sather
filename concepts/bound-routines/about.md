@@ -7,9 +7,8 @@
 
 ## bind
 
-`bind` takes a call in which any part may be replaced by `_`. Everything not
-a `_` is evaluated **now** and kept; every `_` becomes an argument of the
-bound routine, in the order written.
+`bind` takes a call in which any part may be replaced by `_`.
+Everything not a `_` is evaluated **now** and kept; every `_` becomes an argument of the bound routine, in the order written.
 
 ```sather
    bind(price_tag(_, 250))        -- ROUT{STR}:STR
@@ -30,8 +29,8 @@ bound routine, in the order written.
 
 ## call
 
-`call` supplies the remaining arguments. A bound routine answering nothing
-is called the same way, as a statement.
+`call` supplies the remaining arguments.
+A bound routine answering nothing is called the same way, as a statement.
 
 ## bind goes on the right of an assignment
 
@@ -49,9 +48,8 @@ but it may not go straight into a `return`:
    return bind(jar_label(_));                    -- does not parse
 ```
 
-Put it in a variable and return that. The error message points at the
-`bind` and says an `end` was expected, which is not obvious from the line
-itself.
+Put it in a variable and return that.
+The error message points at the `bind` and says an `end` was expected, which is not obvious from the line itself.
 
 ## Where they are used
 
@@ -63,29 +61,26 @@ The library takes them wherever behaviour has to be supplied:
    scores.find_if(bind(is_even(_)));
 ```
 
-Sorting is the clearest case: `sort_by` knows how to sort and nothing about
-your idea of order, and the bound routine is how the two meet.
+Sorting is the clearest case: `sort_by` knows how to sort and nothing about your idea of order, and the bound routine is how the two meet.
 
 ## A limitation in this compiler
 
-Sather 1.2 does not implement **dispatched** bound routines — binding a
-routine on a variable of an abstract type. The compiler says so plainly:
+Sather 1.2 does not implement **dispatched** bound routines — binding a routine on a variable of an abstract type.
+The compiler says so plainly:
 
 ```
 Dispatched bound routines are not implemented yet
 ```
 
-Bind on a concrete type, or on a class, and all is well. This is why the
-track's own test harness writes its exception checks out by hand rather than
-taking a bound routine.
+Bind on a concrete type, or on a class, and all is well.
+This is why the track's own test harness writes its exception checks out by hand rather than taking a bound routine.
 
 ## Bound routines or abstract classes?
 
 Both let a caller supply behaviour.
 
-A bound routine is one routine, needs no class, and is written where it is
-used. An abstract class carries several routines and some state, and is
-worth the ceremony when the thing supplied has more than one part to it.
+A bound routine is one routine, needs no class, and is written where it is used.
+An abstract class carries several routines and some state, and is worth the ceremony when the thing supplied has more than one part to it.
 
-One routine to hand over: bind it. A collaborator with several: write a
-class.
+One routine to hand over: bind it.
+A collaborator with several: write a class.

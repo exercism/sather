@@ -29,15 +29,13 @@ These work on numbers, and `=` and `/=` work on strings too.
 | or | `a or b` | at least one is true |
 | not | `~a` | `a` is false |
 
-`and` and `or` are **short-circuiting**: `a and b` does not bother looking
-at `b` once `a` turns out false, because the answer is already settled.
-Likewise `a or b` stops if `a` is true. That matters when the right-hand
-side is expensive, or would go wrong if it ran.
+`and` and `or` are **short-circuiting**: `a and b` does not bother looking at `b` once `a` turns out false, because the answer is already settled.
+Likewise `a or b` stops if `a` is true.
+That matters when the right-hand side is expensive, or would go wrong if it ran.
 
 ## Returning a comparison directly
 
-A routine whose whole job is to ask a question should return the question,
-not pick an answer with a conditional:
+A routine whose whole job is to ask a question should return the question, not pick an answer with a conditional:
 
 ```sather
    -- say this
@@ -46,18 +44,16 @@ not pick an answer with a conditional:
    end;
 ```
 
-Writing `if days_out > 21 then return true else return false end` takes three
-lines to say what the comparison already said, and every experienced reader
-will notice.
+Writing `if days_out > 21 then return true else return false end` takes three lines to say what the comparison already said, and every experienced reader will notice.
 
 ## Precedence
 
-`~` binds tightest, then `and`, then `or`. So
+`~` binds tightest, then `and`, then `or`.
+So
 
 ```sather
 ~a and b or c
 ```
 
-means `((~a) and b) or c`. Brackets cost nothing to write, and are worth
-it whenever a reader would otherwise have to recall that order to follow
-the line.
+means `((~a) and b) or c`.
+Brackets cost nothing to write, and are worth it whenever a reader would otherwise have to recall that order to follow the line.

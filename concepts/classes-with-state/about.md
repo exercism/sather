@@ -26,9 +26,8 @@ end; -- class VENDING_MACHINE
 | `readonly attr x : INT` | yes | no |
 | `private attr x : INT` | no | no |
 
-`readonly` is the one to reach for by default. It lets anybody see the
-credit and insists that changing it goes through `insert`, which is where
-the rules about money live.
+`readonly` is the one to reach for by default.
+It lets anybody see the credit and insists that changing it goes through `insert`, which is where the rules about money live.
 
 ## const
 
@@ -37,27 +36,25 @@ the rules about money live.
    private const coin_slots : INT := 6;
 ```
 
-A `const` belongs to the class, not to any object, so
-`VENDING_MACHINE::max_credit` needs no machine. Nothing can assign to it,
-inside the class or out. `private` keeps it to the class's own routines.
+A `const` belongs to the class, not to any object, so `VENDING_MACHINE::max_credit` needs no machine.
+Nothing can assign to it, inside the class or out.
+`private` keeps it to the class's own routines.
 
-A `const` is declared among the class's features, next to `attr`. It cannot
-be declared inside a routine or a loop: a local is always a variable.
+A `const` is declared among the class's features, next to `attr`.
+It cannot be declared inside a routine or a loop: a local is always a variable.
 
 ## create and new
 
-`new` produces an object of this class with every attribute empty. It may
-only be used inside the class.
+`new` produces an object of this class with every attribute empty.
+It may only be used inside the class.
 
-`create` is an ordinary routine with an agreed name: `#C(args)` is exactly
-`C::create(args)`. A class may have several, told apart by their arguments,
-and a class with none simply cannot be made with `#`.
+`create` is an ordinary routine with an agreed name: `#C(args)` is exactly `C::create(args)`.
+A class may have several, told apart by their arguments, and a class with none simply cannot be made with `#`.
 
 ## SAME
 
-`SAME` stands for the class it is written in. In `create` it is the return
-type; it also serves in an argument, and it is what makes an inherited
-routine talk about the inheriting class rather than the one it came from.
+`SAME` stands for the class it is written in.
+In `create` it is the return type; it also serves in an argument, and it is what makes an inherited routine talk about the inheriting class rather than the one it came from.
 
 ## Routines with no return type
 
@@ -67,15 +64,15 @@ routine talk about the inheriting class rather than the one it came from.
    end;
 ```
 
-No `:` and no type. Such a routine is called as a statement and cannot
-appear in an expression. It is the sign that the point of the call is the
-change it makes.
+No `:` and no type.
+Such a routine is called as a statement and cannot appear in an expression.
+It is the sign that the point of the call is the change it makes.
 
 ## self
 
-Inside a routine, `self` is the object it was called on. It is rarely
-written, because an attribute or routine named on its own already means
-`self`'s. It is needed when the object has to be passed on or returned:
+Inside a routine, `self` is the object it was called on.
+It is rarely written, because an attribute or routine named on its own already means `self`'s.
+It is needed when the object has to be passed on or returned:
 
 ```sather
    with_dollar : SAME is
@@ -84,13 +81,12 @@ written, because an attribute or routine named on its own already means
    end;
 ```
 
-`self`, `new`, `void`, `result`, `value` and `out` are all words Sather has
-taken, and none can be used as a name of your own.
+`self`, `new`, `void`, `result`, `value` and `out` are all words Sather has taken, and none can be used as a name of your own.
 
 ## Reference, not value
 
-An object is reached through a reference. Two names for the same machine
-see the same credit:
+An object is reached through a reference.
+Two names for the same machine see the same credit:
 
 ```sather
    a ::= #VENDING_MACHINE("Crisps", 250);

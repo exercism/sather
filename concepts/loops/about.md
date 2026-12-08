@@ -6,13 +6,12 @@
    end;
 ```
 
-Sather has exactly one loop statement. There is no `while` and no `for`;
-both are built out of `loop` and something that ends it.
+Sather has exactly one loop statement.
+There is no `while` and no `for`; both are built out of `loop` and something that ends it.
 
 ## Variables
 
-A variable that counts or collects is made before the loop, so that it
-keeps its value from one time round to the next:
+A variable that counts or collects is made before the loop, so that it keeps its value from one time round to the next:
 
 ```sather
    total ::= 0;
@@ -22,9 +21,8 @@ keeps its value from one time round to the next:
    end;
 ```
 
-A `::=` inside the loop body runs every time round, so that variable is set
-afresh each time. A variable declared in the body without a value, as in
-`count : INT;`, is not: it carries on from the time before.
+A `::=` inside the loop body runs every time round, so that variable is set afresh each time.
+A variable declared in the body without a value, as in `count : INT;`, is not: it carries on from the time before.
 
 ## Ending a loop
 
@@ -50,14 +48,12 @@ All three may appear anywhere in the body, and a loop may use more than one.
 
 ## The exclamation mark
 
-`until!`, `while!` and `break!` end in `!` because they are **iterators** —
-things that may only appear inside a loop, and that can end it. Writing one
-outside a loop is an error rather than a warning. Later exercises use the
-library's other iterators, and eventually write new ones.
+`until!`, `while!` and `break!` end in `!` because they are **iterators** — things that may only appear inside a loop, and that can end it.
+Writing one outside a loop is an error rather than a warning.
+Later exercises use the library's other iterators, and eventually write new ones.
 
 ## Forever loops
 
-A loop with nothing to end it runs forever. That is occasionally what is
-wanted, but far more often it means the value the question asks about is
-never changed. If a program hangs, the first thing to check is whether
-something inside the loop moves it towards stopping.
+A loop with nothing to end it runs forever.
+That is occasionally what is wanted, but far more often it means the value the question asks about is never changed.
+If a program hangs, the first thing to check is whether something inside the loop moves it towards stopping.

@@ -21,11 +21,10 @@
    small.int                      -- back to an INT, if it fits
 ```
 
-`/` on two `INTI`s is integer division, discarding the remainder, exactly as
-it is on `INT`.
+`/` on two `INTI`s is integer division, discarding the remainder, exactly as it is on `INT`.
 
-`.int` on a value too large for an `INT` does not report the problem. Check
-first if it matters.
+`.int` on a value too large for an `INT` does not report the problem.
+Check first if it matters.
 
 ## RAT
 
@@ -41,27 +40,22 @@ first if it matters.
    r.str
 ```
 
-A `RAT` is always in lowest terms and always carries its sign on top:
-`#RAT(1, -2)` is `-1/2`. Two `RAT`s are equal exactly when they are the same
-fraction, so `=` does what you want — which is the whole difference from
-`FLTD`.
+A `RAT` is always in lowest terms and always carries its sign on top: `#RAT(1, -2)` is `-1/2`.
+Two `RAT`s are equal exactly when they are the same fraction, so `=` does what you want — which is the whole difference from `FLTD`.
 
-`RAT` is built on `INTI`, so its numerator and denominator have no size
-limit either. Adding many fractions with different denominators makes them
-grow, since each addition multiplies the denominators out before reducing.
+`RAT` is built on `INTI`, so its numerator and denominator have no size limit either.
+Adding many fractions with different denominators makes them grow, since each addition multiplies the denominators out before reducing.
 
-`ceiling` is declared but raises "not implemented". Use `floor` and adjust.
+`ceiling` is declared but raises "not implemented".
+Use `floor` and adjust.
 
 ## Choosing
 
-Reach for `INTI` when a count can exceed two billion: factorials,
-powers, combinations, running totals over a long time.
+Reach for `INTI` when a count can exceed two billion: factorials, powers, combinations, running totals over a long time.
 
-Reach for `RAT` when fractions must be exact and the denominators are
-small-ish: shares, probabilities, chess scores counted in half points,
-anything that would otherwise accumulate rounding error.
+Reach for `RAT` when fractions must be exact and the denominators are small-ish: shares, probabilities, chess scores counted in half points, anything that would otherwise accumulate rounding error.
 
-Reach for neither by default. `INT` and `FLTD` are far faster, and most
-arithmetic does not need more.
+Reach for neither by default.
+`INT` and `FLTD` are far faster, and most arithmetic does not need more.
 
 For money, neither is the usual answer: count whole cents in an `INT`.

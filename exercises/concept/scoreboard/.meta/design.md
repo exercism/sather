@@ -2,8 +2,7 @@
 
 ## Goal
 
-Introduce objects: `attr`, `create`, `new`, `SAME`, and routines that change
-the object rather than answering.
+Introduce objects: `attr`, `create`, `new`, `SAME`, and routines that change the object rather than answering.
 
 ## Learning objectives
 
@@ -15,9 +14,7 @@ the object rather than answering.
 
 ## Out of scope
 
-- `readonly` and `private`, which the concept page covers but which the stub
-  does not use: making the scores settable is one fewer thing in the way,
-  and `contracts` is where guarding a change gets its own exercise.
+- `readonly` and `private`, which the concept page covers but which the stub does not use: making the scores settable is one fewer thing in the way, and `contracts` is where guarding a change gets its own exercise.
 - `self`, which nothing here needs written out.
 - Several classes in one file, which starts at `contracts`.
 
@@ -31,6 +28,5 @@ the object rather than answering.
 
 ## Analyzer
 
-None yet. Worth catching: `create` setting `home_score := 0` explicitly,
-which is harmless but suggests the student has not taken in that attributes
-start empty.
+None yet.
+Worth catching: `create` setting `home_score := 0` explicitly, which is harmless but suggests the student has not taken in that attributes start empty.

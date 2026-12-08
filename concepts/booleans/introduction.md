@@ -1,7 +1,7 @@
 # Booleans
 
-Some questions have only two answers: yes or no. Sather's type for such an
-answer is `BOOL`, and the two answers are written `true` and `false`.
+Some questions have only two answers: yes or no.
+Sather's type for such an answer is `BOOL`, and the two answers are written `true` and `false`.
 
 ```sather
    ready : BOOL is

@@ -10,17 +10,17 @@
 
 ## How it matches
 
-The value after `case` is compared with each `when` value using `=`, top to
-bottom. The first match runs, and only that one. The remaining `when` parts
-are skipped, and execution continues after the `end`.
+The value after `case` is compared with each `when` value using `=`, top to bottom.
+The first match runs, and only that one.
+The remaining `when` parts are skipped, and execution continues after the `end`.
 
 Any type that supports `=` may be used: `INT`, `CHAR`, `STR`, `BOOL`.
 
 ## The else
 
-An unmatched `case` with no `else` raises a fatal error at run time. Always
-write one. When the remaining cases genuinely should not happen, say so
-there rather than leaving it out:
+An unmatched `case` with no `else` raises a fatal error at run time.
+Always write one.
+When the remaining cases genuinely should not happen, say so there rather than leaving it out:
 
 ```sather
    else
@@ -32,7 +32,8 @@ there rather than leaving it out:
 
 ## When to prefer if
 
-`case` compares one value against constants. Anything else wants `if`:
+`case` compares one value against constants.
+Anything else wants `if`:
 
 ```sather
    -- ranges
@@ -42,8 +43,7 @@ there rather than leaving it out:
    if paid and minutes < 120 then ... end;
 ```
 
-Trying to force a range into a `case` produces something longer and worse
-than the `if` it replaced.
+Trying to force a range into a `case` produces something longer and worse than the `if` it replaced.
 
 ## Case as an expression
 

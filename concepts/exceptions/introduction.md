@@ -1,9 +1,7 @@
 # Exceptions
 
-Some routines cannot answer. Asked how long a drink takes to make, when the
-café has never heard of that drink, a routine has no number to give — and
-nought would be a lie, because nought means "ready at once", not "there is
-no such drink".
+Some routines cannot answer.
+Asked how long a drink takes to make, when the café has never heard of that drink, a routine has no number to give — and nought would be a lie, because nought means "ready at once", not "there is no such drink".
 
 An **exception** is how a routine says it cannot answer.
 
@@ -19,8 +17,8 @@ An **exception** is how a routine says it cannot answer.
    end;
 ```
 
-Nothing after a `raise` runs. The routine does not return, so there is no
-answer to check and no way for the caller to carry on as though there were.
+Nothing after a `raise` runs.
+The routine does not return, so there is no answer to check and no way for the caller to carry on as though there were.
 
 The value raised is usually a string saying what went wrong.
 
@@ -37,21 +35,19 @@ The value raised is usually a string saying what went wrong.
    end;
 ```
 
-If nothing raises, the part after `protect` runs and the `when` arm is
-skipped. If something raises, the rest of the `protect` part is abandoned
-and the matching `when` runs instead.
+If nothing raises, the part after `protect` runs and the `when` arm is skipped.
+If something raises, the rest of the `protect` part is abandoned and the matching `when` runs instead.
 
-`when $STR then` catches a raised string. `exception` is the value that was
-raised, available inside the arm.
+`when $STR then` catches a raised string.
+`exception` is the value that was raised, available inside the arm.
 
-Both parts are ordinary code. Either may `return` from the routine, just as
-the code outside a `protect` can.
+Both parts are ordinary code.
+Either may `return` from the routine, just as the code outside a `protect` can.
 
 ## Passing through
 
-A routine that does not catch an exception does not have to do anything
-about it. It travels outward, through every caller, until something catches
-it:
+A routine that does not catch an exception does not have to do anything about it.
+It travels outward, through every caller, until something catches it:
 
 ```sather
    table_minutes(first, second : STR) : INT is
@@ -61,6 +57,5 @@ it:
    end;
 ```
 
-That is the point of exceptions. The routine that notices the problem and
-the routine that knows what to do about it are usually not the same routine,
-and everything in between can ignore it.
+That is the point of exceptions.
+The routine that notices the problem and the routine that knows what to do about it are usually not the same routine, and everything in between can ignore it.
