@@ -6,13 +6,43 @@
 
 - If nobody is yet adding the exercise, [open a conversation][forum] and indicate you'd like to add the exercise.
 
-- Follow the [Add a Practice Exercise docs][add-practice-exercise].
+- Follow the [Add a Practice Exercise docs][add-practice-exercise], and use
+
+```shell
+bin/add-practice-exercise <exercise-slug>
+```
+
+- Each `uuid` is generated using
+
+```shell
+bin/configlet uuid
+```
+
+- An exercise should include a `.meta/tests.toml` file if, and only if, the exercise has a `canonical-data.json` in [problem-specifications][problem-specifications].
+  Such an exercise's test file is generated from its `.meta/template.j2` by `bin/generate-tests`, as the [generator README][generator] describes.
+
+#### **Are you writing Markdown?**
+
+- Write one sentence per line in all track-specific Markdown files, as the [Markdown style guide][markdown-style-guide] recommends.
+- Use reference-style links.
+
+#### **Do you want to verify an exercise's example solution?**
+
+- Run
+
+```shell
+bin/verify-exercises-in-docker <exercise-slug>   # omit the slug to verify every exercise
+```
+
+- This runs the exercise in the same test runner image the Exercism website uses, so only Docker is needed.
+  See the [README][testing] for `bin/verify-exercises`, which shows the compiler's errors and each test's result directly.
 
 #### **Do you want to report a bug?**
 
 - **Ensure the bug was not already reported** by searching the [forum][forum].
 
-- If you're unable to find an open conversation addressing the problem, [open a new one][new-topic]. Be sure to include a **title and clear description**, as much relevant information as possible, and (when possible) a **code sample**.
+- If you're unable to find an open conversation addressing the problem, [open a new one][new-topic].
+  Be sure to include a **title and clear description**, as much relevant information as possible, and (when possible) a **code sample**.
 
 #### **Do you want to fix a bug?**
 
@@ -38,11 +68,15 @@
 
 - Before submitting, please read the [Contributors Pull Request Guide][contributors-pr-guide] and [Pull Request Guide][pr-guide].
 
-[forum]: https://forum.exercism.org/c/programming/sather/1090
-[issues]: https://github.com/exercism/sather/issues
-[pull-requests]: https://github.com/exercism/sather/pulls
 [add-practice-exercise]: https://exercism.org/docs/building/tracks/practice-exercises/add
-[new-topic]: https://forum.exercism.org/new-topic?category=sather
-[report-a-bug]: #do-you-want-to-report-a-bug
 [contributors-pr-guide]: https://exercism.org/docs/building/github/contributors-pull-request-guide
+[forum]: https://forum.exercism.org/c/programming/sather/1090
+[generator]: generator/README.md
+[issues]: https://github.com/exercism/sather/issues
+[markdown-style-guide]: https://exercism.org/docs/building/markdown/style-guide
+[new-topic]: https://forum.exercism.org/new-topic?category=sather
 [pr-guide]: https://exercism.org/docs/community/being-a-good-community-member/pull-requests
+[problem-specifications]: https://github.com/exercism/problem-specifications/tree/main/exercises
+[pull-requests]: https://github.com/exercism/sather/pulls
+[report-a-bug]: #do-you-want-to-report-a-bug
+[testing]: README.md#testing
