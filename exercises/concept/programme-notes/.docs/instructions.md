@@ -1,7 +1,6 @@
 # Instructions
 
-Your string group is playing a recital, and somebody has to write the
-programme.
+Your string group is playing a recital, and somebody has to write the programme.
 
 All five tasks go in the `PROGRAMME_NOTES` class.
 
@@ -43,8 +42,7 @@ PROGRAMME_NOTES::closing_letters("Nocturne", 4)
 
 ## 5. Shorten a long title
 
-Titles that will not fit are cut to their first six letters, with three
-full stops after them.
+Titles that will not fit are cut to their first six letters, with three full stops after them.
 
 ```sather
 PROGRAMME_NOTES::short_title("Nocturne in E flat")

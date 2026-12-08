@@ -2,8 +2,7 @@
 
 ## Goal
 
-Introduce `loop`, the two ways of ending one, and the local variable that
-every loop needs.
+Introduce `loop`, the two ways of ending one, and the local variable that every loop needs.
 
 ## Learning objectives
 
@@ -14,13 +13,12 @@ every loop needs.
 
 ## Out of scope
 
-- Arrays and iterators. Nothing here has a collection to walk, so every
-  loop is driven by a counter the student maintains. `bird-survey` later
-  shows how much of that the library does already.
-- `while!`, which is `until!` with the question the other way round and adds
-  nothing new to think about. It is in the concept page, not in a task.
-- Building strings in a loop, which needs `FSTR` and waits for
-  `rehearsal-script`.
+- Arrays and iterators.
+  Nothing here has a collection to walk, so every loop is driven by a counter the student maintains.
+  `bird-survey` later shows how much of that the library does already.
+- `while!`, which is `until!` with the question the other way round and adds nothing new to think about.
+  It is in the concept page, not in a task.
+- Building strings in a loop, which needs `FSTR` and waits for `rehearsal-script`.
 
 ## Concepts
 
@@ -34,5 +32,5 @@ every loop needs.
 
 ## Analyzer
 
-None yet. Worth catching later: solving task 1 with the arithmetic series
-formula, which is correct but sidesteps the exercise.
+None yet.
+Worth catching later: solving task 1 with the arithmetic series formula, which is correct but sidesteps the exercise.

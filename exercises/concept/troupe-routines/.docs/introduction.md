@@ -1,10 +1,9 @@
 # Code Inclusion
 
-`circus-acts` used `<` to say that a class *can do* what an abstract class
-blurbs. It said nothing about how.
+`circus-acts` used `<` to say that a class *can do* what an abstract class blurbs.
+It said nothing about how.
 
-`include` is the other half: it takes the actual code from another class and
-puts a copy of it in this one.
+`include` is the other half: it takes the actual code from another class and puts a copy of it in this one.
 
 ```sather
 class ROBOT_BASE is
@@ -30,17 +29,16 @@ end; -- class DELIVERY_ROBOT
 
 ## These are two separate decisions
 
-Most languages join them: one `extends` both hands down the code and makes
-the subclass usable wherever the superclass is. Sather keeps them apart.
+Most languages join them: one `extends` both hands down the code and makes the subclass usable wherever the superclass is.
+Sather keeps them apart.
 
 | Written | Says |
 | --- | --- |
 | `class A < $B` | an `A` can be used wherever a `$B` is wanted |
 | `class A is include B` | `A` starts with a copy of `B`'s code |
 
-Either without the other, or both. Including a class does **not** make it a
-subtype: after `include ROBOT_BASE`, a `DELIVERY_ROBOT` still cannot be
-used where a `ROBOT_BASE` is wanted, and nothing pretends otherwise.
+Either without the other, or both.
+Including a class does **not** make it a subtype: after `include ROBOT_BASE`, a `DELIVERY_ROBOT` still cannot be used where a `ROBOT_BASE` is wanted, and nothing pretends otherwise.
 
 ## Renaming
 
@@ -56,9 +54,8 @@ Several are separated by commas:
    include ROBOT_BASE wheels -> base_wheels, blurb -> base_blurb;
 ```
 
-Only the name changes. The copied `blurb` still calls `wheels` by that
-name, so after either of these the class needs a `wheels` of its own, or
-the compiler refuses.
+Only the name changes.
+The copied `blurb` still calls `wheels` by that name, so after either of these the class needs a `wheels` of its own, or the compiler refuses.
 
 ## Leaving one out
 
@@ -74,13 +71,9 @@ class TRACKED_ROBOT is
 end; -- class TRACKED_ROBOT
 ```
 
-`wheels` comes in as usual; `blurb` does not, so the one written here is
-the only one.
+`wheels` comes in as usual; `blurb` does not, so the one written here is the only one.
 
-This compiler would in fact let a routine written in the class win over an
-included one of the same name even without the `blurb -> ;`, and it would
-say nothing. Write the `-> ;` anyway. It announces the replacement on the
-include line, where a reader looks to see what came from `ROBOT_BASE`,
-rather than leaving it implied. Between two includes there is no such
-leniency: two included routines of the same name and arguments in one class
-is an error, and Sather will not guess which you meant.
+This compiler would in fact let a routine written in the class win over an included one of the same name even without the `blurb -> ;`, and it would say nothing.
+Write the `-> ;` anyway.
+It announces the replacement on the include line, where a reader looks to see what came from `ROBOT_BASE`, rather than leaving it implied.
+Between two includes there is no such leniency: two included routines of the same name and arguments in one class is an error, and Sather will not guess which you meant.

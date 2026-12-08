@@ -1,7 +1,7 @@
 # Instructions
 
-A violin is tuned by ear against a reference note. The strings sit a long
-way apart in pitch, and the numbers involved are not whole ones.
+A violin is tuned by ear against a reference note.
+The strings sit a long way apart in pitch, and the numbers involved are not whole ones.
 
 All five tasks go in the `TUNING_THE_STRINGS` class.
 
@@ -34,8 +34,8 @@ TUNING_THE_STRINGS::midpoint(440.0d, 442.0d)
 
 ## 4. How far out?
 
-When two notes are close but not the same, you hear a beat once a second
-for every cycle they differ by. Return how far apart the frequencies are.
+When two notes are close but not the same, you hear a beat once a second for every cycle they differ by.
+Return how far apart the frequencies are.
 The answer is never negative, whichever note is higher.
 
 ```sather
@@ -45,9 +45,8 @@ TUNING_THE_STRINGS::beats_per_second(441.5d, 440.0d)
 
 ## 5. Sharing out practice
 
-Given a number of minutes and a number of players, how many minutes does
-each get? The minutes and the players are whole numbers, but the answer may
-not be.
+Given a number of minutes and a number of players, how many minutes does each get?
+The minutes and the players are whole numbers, but the answer may not be.
 
 ```sather
 TUNING_THE_STRINGS::minutes_each(45, 2)

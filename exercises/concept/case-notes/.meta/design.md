@@ -2,9 +2,7 @@
 
 ## Goal
 
-Introduce `FLIST{T}` — a collection that grows, and that answers the list
-to use from now on, which must be assigned back — and `as_array`, the way to
-hand the finished list on as an `ARRAY`.
+Introduce `FLIST{T}` — a collection that grows, and that answers the list to use from now on, which must be assigned back — and `as_array`, the way to hand the finished list on as an `ARRAY`.
 
 ## Learning objectives
 
@@ -18,23 +16,19 @@ hand the finished list on as an `ARRAY`.
 ## Out of scope
 
 - `insert_before`, `copy`, `delete` and the rest, in the concept page only.
-- `LIST{T}`, the in-place version, which is mentioned on the concept page
-  only. Teaching both would mix two habits that look alike.
-- `ARRAY{T}::create_from`, which works on an `FLIST` but copies everything
-  twice. `as_array` is the one to use.
-- The cost of appending and of removing from the front, which is explained
-  rather than measured.
-- Writing a growable list. The point here is to read the library's, now that
-  `lost-property` has shown what the braces mean.
+- `LIST{T}`, the in-place version, which is mentioned on the concept page only.
+  Teaching both would mix two habits that look alike.
+- `ARRAY{T}::create_from`, which works on an `FLIST` but copies everything twice.
+  `as_array` is the one to use.
+- The cost of appending and of removing from the front, which is explained rather than measured.
+- Writing a growable list.
+  The point here is to read the library's, now that `lost-property` has shown what the braces mean.
 
 ## Why this comes after generic-classes
 
-`FLIST{T}` could have been taught right after `arrays`, and pedagogically it
-belongs there. It is here because `{T}` would have been unexplained
-machinery at that point, and the syllabus rule is that nothing appears
-before it is taught. The cost is that students write ordinary programs for
-sixteen exercises with only fixed arrays; the alternative was hand-waving
-the braces.
+`FLIST{T}` could have been taught right after `arrays`, and pedagogically it belongs there.
+It is here because `{T}` would have been unexplained machinery at that point, and the syllabus rule is that nothing appears before it is taught.
+The cost is that students write ordinary programs for sixteen exercises with only fixed arrays; the alternative was hand-waving the braces.
 
 ## Concepts
 
@@ -48,7 +42,7 @@ the braces.
 
 ## Analyzer
 
-None yet. Worth catching: `notes.push(clue);` or `notes.delete_ordered(i);`
-with the answer thrown away. The `push` one does not compile, but the
-`delete_ordered` one does: the library also has a form that answers nothing.
+None yet.
+Worth catching: `notes.push(clue);` or `notes.delete_ordered(i);` with the answer thrown away.
+The `push` one does not compile, but the `delete_ordered` one does: the library also has a form that answers nothing.
 Also worth catching: `delete` where `delete_ordered` was meant.

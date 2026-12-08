@@ -6,7 +6,8 @@ All four tasks go in the `NETBALL_LADDER` class.
 
 ## 1. Ladder points
 
-A win is worth 4 points and a draw 2. Losses are worth nothing.
+A win is worth 4 points and a draw 2.
+Losses are worth nothing.
 
 ```sather
 NETBALL_LADDER::ladder_points(3, 1)
@@ -15,7 +16,8 @@ NETBALL_LADDER::ladder_points(3, 1)
 
 ## 2. Goal difference
 
-Goals scored minus goals let in. It may be negative.
+Goals scored minus goals let in.
+It may be negative.
 
 ```sather
 NETBALL_LADDER::goal_difference(180, 205)
@@ -24,8 +26,8 @@ NETBALL_LADDER::goal_difference(180, 205)
 
 ## 3. Whole quarters played
 
-A quarter is 15 minutes. Given a number of minutes, how many whole quarters
-is that?
+A quarter is 15 minutes.
+Given a number of minutes, how many whole quarters is that?
 
 ```sather
 NETBALL_LADDER::whole_quarters(38)

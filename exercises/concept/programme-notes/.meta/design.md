@@ -2,8 +2,7 @@
 
 ## Goal
 
-Introduce `STR`, joining with `+`, and the three routines a beginner needs
-most: `.size`, `.head` and `.tail`.
+Introduce `STR`, joining with `+`, and the three routines a beginner needs most: `.size`, `.head` and `.tail`.
 
 ## Learning objectives
 
@@ -14,12 +13,11 @@ most: `.size`, `.head` and `.tail`.
 
 ## Out of scope
 
-- Indexing a single character out of a string. `CHAR` has no meaning to the
-  student yet; it arrives in `cipher-wheel`.
-- Building a string in a loop, which is what `rehearsal-script` is for. Every
-  task here joins a fixed number of pieces.
-- `.upper`, `.lower` and comparison, which are mentioned in the concept page
-  but not needed by any task.
+- Indexing a single character out of a string.
+  `CHAR` has no meaning to the student yet; it arrives in `cipher-wheel`.
+- Building a string in a loop, which is what `rehearsal-script` is for.
+  Every task here joins a fixed number of pieces.
+- `.upper`, `.lower` and comparison, which are mentioned in the concept page but not needed by any task.
 
 ## Concepts
 
@@ -31,6 +29,5 @@ most: `.size`, `.head` and `.tail`.
 
 ## Analyzer
 
-None yet. The mistake worth catching later is task 5 spelling out
-`title.head(6)` as six separate calls, or using `.tail` where `.head` is
-meant, which the tests already catch.
+None yet.
+The mistake worth catching later is task 5 spelling out `title.head(6)` as six separate calls, or using `.tail` where `.head` is meant, which the tests already catch.

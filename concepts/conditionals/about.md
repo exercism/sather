@@ -8,9 +8,8 @@
    end;
 ```
 
-The question between `if` and `then` must be a `BOOL`. Sather will not
-accept a number there, so there is no C-style habit of treating zero as
-false.
+The question between `if` and `then` must be a `BOOL`.
+Sather will not accept a number there, so there is no C-style habit of treating zero as false.
 
 ## The shape
 
@@ -26,12 +25,12 @@ false.
    end;
 ```
 
-Questions are asked from the top down, and the first one that answers true
-wins. Everything below it is skipped without being asked. That is why a
-chain must go from the most specific test to the least: putting
-`grams <= 500` above `grams <= 100` means the second is never reached.
+Questions are asked from the top down, and the first one that answers true wins.
+Everything below it is skipped without being asked.
+That is why a chain must go from the most specific test to the least: putting `grams <= 500` above `grams <= 100` means the second is never reached.
 
-`else` is optional. `elsif` may be repeated as often as needed.
+`else` is optional.
+`elsif` may be repeated as often as needed.
 
 ## Conditionals are statements, not values
 
@@ -42,8 +41,7 @@ chain must go from the most specific test to the least: putting
    size := if grams > 500 then "large" else "small" end;
 ```
 
-Either return from inside each branch, or assign to a variable inside each
-branch.
+Either return from inside each branch, or assign to a variable inside each branch.
 
 ## When not to use one
 
@@ -65,8 +63,8 @@ The second says nothing the first does not, at three times the length.
 
 ## Nesting
 
-An `if` may hold another `if`. Often it does not need to: two questions that
-both have to hold can be joined with `and` instead, which reads better.
+An `if` may hold another `if`.
+Often it does not need to: two questions that both have to hold can be joined with `and` instead, which reads better.
 
 ```sather
    if raining and windy then

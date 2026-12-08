@@ -1,8 +1,7 @@
 # Iterators
 
-An iterator is a routine whose name ends in `!` and which may only be called
-inside a `loop`. Each time round the loop it produces its next value; when
-it runs out, the loop ends at once.
+An iterator is a routine whose name ends in `!` and which may only be called inside a `loop`.
+Each time round the loop it produces its next value; when it runs out, the loop ends at once.
 
 ```sather
    loop
@@ -11,13 +10,11 @@ it runs out, the loop ends at once.
    end;
 ```
 
-Take the value into a variable first, as here. An iterator that runs out
-ends the loop part way through its line, and anything earlier on that line
-has already happened: `#OUT + "Sow " + crops.elt!` prints a stray `Sow ` on
-the last turn.
+Take the value into a variable first, as here.
+An iterator that runs out ends the loop part way through its line, and anything earlier on that line has already happened: `#OUT + "Sow " + crops.elt!` prints a stray `Sow ` on the last turn.
 
-Sather has no `for` statement. This is what replaces it, and it is the
-feature the language is known for.
+Sather has no `for` statement.
+This is what replaces it, and it is the feature the language is known for.
 
 ## The ones worth knowing early
 
@@ -31,13 +28,12 @@ feature the language is known for.
 | `n.up!` | `n`, `n+1`, … and never ends |
 | `s.elt!` | each character of a string |
 
-`until!`, `while!` and `break!` are iterators too. That is why they end in
-`!` and why they only work inside a loop.
+`until!`, `while!` and `break!` are iterators too.
+That is why they end in `!` and why they only work inside a loop.
 
 ## Where the call goes
 
-An iterator call may appear anywhere an expression may, including in the
-middle of a condition:
+An iterator call may appear anywhere an expression may, including in the middle of a condition:
 
 ```sather
    loop
@@ -45,9 +41,8 @@ middle of a condition:
    end;
 ```
 
-Each *place* in the program where an iterator is written keeps its own
-position. Writing `crops.elt!` twice in one loop body makes two independent
-walks of the array, which is almost never what is wanted:
+Each *place* in the program where an iterator is written keeps its own position.
+Writing `crops.elt!` twice in one loop body makes two independent walks of the array, which is almost never what is wanted:
 
 ```sather
    loop
@@ -59,20 +54,18 @@ Ask once and put the value in a variable instead.
 
 ## Ending the loop
 
-The loop ends as soon as *any* iterator in it runs out — not when all of
-them do. With one iterator that is obvious. With several it is the rule that
-catches everybody, and it is what Duet Practice is about.
+The loop ends as soon as *any* iterator in it runs out — not when all of them do.
+With one iterator that is obvious.
+With several it is the rule that catches everybody, and it is what Duet Practice is about.
 
 ## Which to reach for
 
 Prefer `elt!` when the values are wanted and `ind!` when the positions are.
-Fall back to `upto!` over `0 .. a.size - 1` only when both are needed at
-once, or when the answer is a position rather than a value.
+Fall back to `upto!` over `0 .. a.size - 1` only when both are needed at once, or when the answer is a position rather than a value.
 
 ## Splitting a string
 
-`(s + c).split!(c)` gives the pieces of `s` separated by the character `c`,
-with every piece ending in `c`:
+`(s + c).split!(c)` gives the pieces of `s` separated by the character `c`, with every piece ending in `c`:
 
 ```sather
    ("who am i" + ' ').split!(' ')      -- "who ", "am ", "i "

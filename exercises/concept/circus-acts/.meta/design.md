@@ -2,9 +2,7 @@
 
 ## Goal
 
-Introduce abstract classes, conformance with `<`, and dispatch — and the
-payoff, which is code that does not have to be changed when a new kind
-arrives.
+Introduce abstract classes, conformance with `<`, and dispatch — and the payoff, which is code that does not have to be changed when a new kind arrives.
 
 ## Learning objectives
 
@@ -15,13 +13,12 @@ arrives.
 
 ## Out of scope
 
-- `typecase`, which is in the concept page and which the tasks are shaped to
-  make unnecessary. A student who reaches for it here has missed the point.
-- Conforming to several abstract classes, and abstract classes extending one
-  another.
-- `include`. Keeping conformance and code reuse apart is the whole reason
-  Sather has both, and running them together here would blur it. It is
-  `troupe-routines`, two exercises later.
+- `typecase`, which is in the concept page and which the tasks are shaped to make unnecessary.
+  A student who reaches for it here has missed the point.
+- Conforming to several abstract classes, and abstract classes extending one another.
+- `include`.
+  Keeping conformance and code reuse apart is the whole reason Sather has both, and running them together here would blur it.
+  It is `troupe-routines`, two exercises later.
 
 ## Concepts
 
@@ -34,5 +31,5 @@ arrives.
 
 ## Analyzer
 
-None yet. The one to catch is a `typecase` in `CIRCUS_ACTS`, which passes
-every test and is exactly what the exercise exists to avoid.
+None yet.
+The one to catch is a `typecase` in `CIRCUS_ACTS`, which passes every test and is exactly what the exercise exists to avoid.

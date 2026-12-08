@@ -2,8 +2,7 @@
 
 ## Goal
 
-Introduce `immutable class`, and with it the difference between a value and
-a reference.
+Introduce `immutable class`, and with it the difference between a value and a reference.
 
 ## Learning objectives
 
@@ -16,10 +15,8 @@ a reference.
 
 ## Out of scope
 
-- The storage and copying consequences, which the concept page describes and
-  which nothing here can show.
-- `$STR` conformance, which writing `str` gives for free and which nothing
-  needs to be said about at this point.
+- The storage and copying consequences, which the concept page describes and which nothing here can show.
+- `$STR` conformance, which writing `str` gives for free and which nothing needs to be said about at this point.
 
 ## Concepts
 
@@ -32,7 +29,6 @@ a reference.
 
 ## Analyzer
 
-None yet. Worth catching: a `create` that tries to use `new`, which does not
-compile, and `turned` written as though it changed the object, which does
-not either. Both fail loudly, which is the argument for immutability in
-miniature.
+None yet.
+Worth catching: a `create` that tries to use `new`, which does not compile, and `turned` written as though it changed the object, which does not either.
+Both fail loudly, which is the argument for immutability in miniature.

@@ -2,10 +2,8 @@
 
 ## General
 
-- Each routine takes whole numbers in and gives a whole number back, so both
-  the arguments and the answer are `INT`.
-- Two arguments of the same type can share a declaration:
-  `dose(kilos, per_kilo : INT) : INT`.
+- Each routine takes whole numbers in and gives a whole number back, so both the arguments and the answer are `INT`.
+- Two arguments of the same type can share a declaration: `dose(kilos, per_kilo : INT) : INT`.
 
 ## 1. Ladder points
 
@@ -13,12 +11,12 @@
 
 ## 2. Goal difference
 
-- Subtraction. Sather is happy with a negative answer.
+- Subtraction.
+  Sather is happy with a negative answer.
 
 ## 3. Whole quarters played
 
-- `/` between two `INT`s already throws the remainder away, so no rounding
-  is needed.
+- `/` between two `INT`s already throws the remainder away, so no rounding is needed.
 
 ## 4. Minutes into the quarter
 

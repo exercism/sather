@@ -1,6 +1,6 @@
 # Exercism Sather Track
 
-[![Configlet](https://github.com/exercism/sather/actions/workflows/configlet.yml/badge.svg)](https://github.com/exercism/sather/actions/workflows/configlet.yml) [![Test](https://github.com/exercism/sather/actions/workflows/test.yml/badge.svg)](https://github.com/exercism/sather/actions/workflows/test.yml)
+[![Configlet][configlet-badge]][configlet-workflow] [![Test][test-badge]][test-workflow]
 
 Exercism exercises in Sather.
 
@@ -23,13 +23,14 @@ It prints the compiler's errors and each test's result directly, so it's handier
 
 ### Linting
 
-[`configlet`](https://exercism.org/docs/building/configlet) is an Exercism-wide tool for working with tracks. You can download it by running:
+[`configlet`][configlet] is an Exercism-wide tool for working with tracks.
+You can download it by running:
 
 ```shell
 $ ./bin/fetch-configlet
 ```
 
-Run its [`lint` command](https://exercism.org/docs/building/configlet/lint) to verify if exercises have the required files and if config files are correct:
+Run its [`lint` command][configlet-lint] to verify if exercises have the required files and if config files are correct:
 
 ```shell
 $ ./bin/configlet lint
@@ -79,7 +80,7 @@ bin/generate-tests leap         # one exercise
 bin/generate-tests --check      # report test files that are out of date
 ```
 
-See [generator/README.md](generator/README.md) for how templates are written.
+See [generator/README.md][generator] for how templates are written.
 
 ## Track checks
 
@@ -89,9 +90,17 @@ These scripts enforce the track's own rules:
 | --- | --- |
 | `bin/check-syllabus` | each concept exercise teaches one concept, introductions match, and exercises follow their prerequisites (run in CI) |
 | `bin/check-answer-leaks` | concept docs and hints don't give away an exemplar's code |
-| `bin/check-accretive` | a student who finishes the first *K* tasks of a concept exercise sees those tasks' tests pass (see [accretive-audit.md](accretive-audit.md)) |
+| `bin/check-accretive` | a student who finishes the first *K* tasks of a concept exercise sees those tasks' tests pass (see [accretive-audit.md][accretive-audit]) |
 | `bin/reorder-exercises` | sorts practice exercises in `config.json` by difficulty, then name (order checked in CI) |
 
-[test-runner]: https://github.com/exercism/sather-test-runner
-[tests]: docs/TESTS.md
+[accretive-audit]: accretive-audit.md
+[configlet]: https://exercism.org/docs/building/configlet
+[configlet-badge]: https://github.com/exercism/sather/actions/workflows/configlet.yml/badge.svg
+[configlet-lint]: https://exercism.org/docs/building/configlet/lint
+[configlet-workflow]: https://github.com/exercism/sather/actions/workflows/configlet.yml
+[generator]: generator/README.md
 [problem-specifications]: https://github.com/exercism/problem-specifications
+[test-badge]: https://github.com/exercism/sather/actions/workflows/test.yml/badge.svg
+[test-runner]: https://github.com/exercism/sather-test-runner
+[test-workflow]: https://github.com/exercism/sather/actions/workflows/test.yml
+[tests]: docs/TESTS.md

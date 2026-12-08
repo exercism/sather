@@ -1,7 +1,7 @@
 # Math Functions
 
-`FLTD` carries the usual mathematical functions as routines. Each is called
-on the number it works on:
+`FLTD` carries the usual mathematical functions as routines.
+Each is called on the number it works on:
 
 ```sather
    x.sqrt          -- not sqrt(x)
@@ -17,8 +17,7 @@ on the number it works on:
 | `FLTD::half_pi` | π / 2 |
 | `FLTD::sqrt_2` | √2 |
 
-The class name goes in front because a constant belongs to no particular
-number.
+The class name goes in front because a constant belongs to no particular number.
 
 ## Roots and powers
 
@@ -38,17 +37,17 @@ number.
 | `x.asin` `x.acos` `x.atan` | the angle, in radians, whose sine, cosine or tangent is `x` |
 | `y.atan2(x)` | the angle, in radians, from the positive `x` direction to the point (`x`, `y`) |
 
-Every angle is in **radians**: a whole turn is 2π, not 360. Convert at the
-edges and work in radians in between:
+Every angle is in **radians**: a whole turn is 2π, not 360.
+Convert at the edges and work in radians in between:
 
 ```sather
    radians ::= degrees * FLTD::pi / 180.0d;
    degrees ::= radians * 180.0d / FLTD::pi;
 ```
 
-`.atan2` is better than `.atan` for finding a direction. `(y / x).atan` cannot
-tell (1, 1) from (−1, −1), since both divide to `1.0`, and fails when `x` is
-zero. `y.atan2(x)` looks at both signs and answers anywhere from −π to π.
+`.atan2` is better than `.atan` for finding a direction.
+`(y / x).atan` cannot tell (1, 1) from (−1, −1), since both divide to `1.0`, and fails when `x` is zero.
+`y.atan2(x)` looks at both signs and answers anywhere from −π to π.
 
 ## Exponentials and logarithms
 
@@ -60,19 +59,15 @@ zero. `y.atan2(x)` looks at both signs and answers anywhere from −π to π.
 | `x.log2` | the logarithm base 2 |
 | `x.exp2` `x.exp10` | 2 or 10 to the power `x` |
 
-`exp` and `log` undo each other, as do `exp10` and `log10`, and `exp2` and
-`log2`. The introduction shows `exp10` and `log10` worked through for a run
-of powers of ten.
+`exp` and `log` undo each other, as do `exp10` and `log10`, and `exp2` and `log2`.
+The introduction shows `exp10` and `log10` worked through for a run of powers of ten.
 
-Something that shrinks by the same fraction each step follows
-`start * (-rate * t).exp`; the time it takes to fall from `start` to
-`level` is `(start / level).log / rate`.
+Something that shrinks by the same fraction each step follows `start * (-rate * t).exp`; the time it takes to fall from `start` to `level` is `(start / level).log / rate`.
 
 ## When the answer does not exist
 
-None of these raise an exception. A question with no real answer gives one of
-the special `FLTD` values instead, which then spreads through any arithmetic
-it touches:
+None of these raise an exception.
+A question with no real answer gives one of the special `FLTD` values instead, which then spreads through any arithmetic it touches:
 
 ```sather
    (-1.0d).sqrt         -- NaN, "not a number"; prints as -nan
@@ -80,14 +75,12 @@ it touches:
    (-1.0d).log          -- NaN
 ```
 
-`x.is_nan` and `x.is_inf` test for them. Check an argument before the call
-when a bad one is possible; a `NaN` found three calculations later is hard to
-trace back.
+`x.is_nan` and `x.is_inf` test for them.
+Check an argument before the call when a bad one is possible; a `NaN` found three calculations later is hard to trace back.
 
 ## Rounding is approximate here too
 
-These routines answer the nearest `FLTD`, not the exact value, so the usual
-rule applies: compare results with a tolerance, never with `=`.
+These routines answer the nearest `FLTD`, not the exact value, so the usual rule applies: compare results with a tolerance, never with `=`.
 
 ```sather
    (FLTD::pi / 6.0d).sin      -- 0.5, or very nearly

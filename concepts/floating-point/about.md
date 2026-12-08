@@ -1,7 +1,7 @@
 # Floating-point Numbers
 
-`FLTD` holds a number that may have a fraction. A literal needs a decimal
-point and a `d`:
+`FLTD` holds a number that may have a fraction.
+A literal needs a decimal point and a `d`:
 
 ```sather
    24.5d
@@ -9,8 +9,8 @@ point and a `d`:
    -2.25d
 ```
 
-`FLT` is the same idea with half the precision. This track uses `FLTD`
-throughout; there is no reason to reach for `FLT` unless memory is tight.
+`FLT` is the same idea with half the precision.
+This track uses `FLTD` throughout; there is no reason to reach for `FLT` unless memory is tight.
 
 ## Arithmetic
 
@@ -21,9 +21,8 @@ throughout; there is no reason to reach for `FLT` unless memory is tight.
 
 There is no `%` for `FLTD`.
 
-Both operands must be `FLTD`. Mixing an `INT` in is a compile error, not a
-silent conversion — which is a feature: the one place this bites is exactly
-the place people get it wrong.
+Both operands must be `FLTD`.
+Mixing an `INT` in is a compile error, not a silent conversion — which is a feature: the one place this bites is exactly the place people get it wrong.
 
 ## Converting
 
@@ -35,8 +34,7 @@ the place people get it wrong.
    7.5d.ceiling      -- 8.0, up to a whole number
 ```
 
-Convert before dividing, never after: `cubic_cm.fltd / 1000.0d` keeps the
-fraction, `(cubic_cm / 1000).fltd` has already lost it.
+Convert before dividing, never after: `cubic_cm.fltd / 1000.0d` keeps the fraction, `(cubic_cm / 1000).fltd` has already lost it.
 
 ## Useful routines
 
@@ -50,9 +48,9 @@ Powers, trigonometry, `exp` and `log` are covered in Math Functions.
 
 ## Floating-point is approximate
 
-An `FLTD` holds a very close approximation, not the exact value. Most
-decimal fractions cannot be stored exactly, in the same way that a third
-cannot be written exactly in decimal. So:
+An `FLTD` holds a very close approximation, not the exact value.
+Most decimal fractions cannot be stored exactly, in the same way that a third cannot be written exactly in decimal.
+So:
 
 ```sather
 0.1d + 0.2d          -- very nearly 0.3, but not exactly
@@ -60,24 +58,22 @@ cannot be written exactly in decimal. So:
 
 Two consequences worth remembering:
 
-**Do not compare with `=`.** Two calculations that should give the same
-answer often differ in the last few digits. Ask whether they are close
-instead:
+**Do not compare with `=`.**
+Two calculations that should give the same answer often differ in the last few digits.
+Ask whether they are close instead:
 
 ```sather
    (a - b).abs < 0.0001d
 ```
 
-**Adding many small values loses accuracy.** Each addition rounds a little,
-and the errors build up.
+**Adding many small values loses accuracy.**
+Each addition rounds a little, and the errors build up.
 
-When values must be exact — money, in particular — count in whole units
-with `INT` (cents rather than dollars) instead.
+When values must be exact — money, in particular — count in whole units with `INT` (cents rather than dollars) instead.
 
 ## Printing
 
-`.str` shows about six significant digits, which is short of the precision
-actually held:
+`.str` shows about six significant digits, which is short of the precision actually held:
 
 ```sather
    #OUT + (1.0d / 3.0d).str;      -- 0.333333

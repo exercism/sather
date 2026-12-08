@@ -1,14 +1,12 @@
 # Instructions
 
-The stage manager wants the rehearsal script typed up, and several parts of
-it are built by repeating or joining things together.
+The stage manager wants the rehearsal script typed up, and several parts of it are built by repeating or joining things together.
 
 All four tasks go in the `REHEARSAL_SCRIPT` class.
 
 ## 1. Repeat a cue
 
-Given a cue and a number, return the cue that many times over, with nothing
-between.
+Given a cue and a number, return the cue that many times over, with nothing between.
 
 ```sather
 REHEARSAL_SCRIPT::repeat_cue("Ha", 3)
@@ -35,8 +33,8 @@ REHEARSAL_SCRIPT::numbered_lines(|"Enter", "Exit"|)
 -- => "1. Enter\n2. Exit"
 ```
 
-There is a new line *between* the lines and none after the last. A scene
-with no lines is the empty string.
+There is a new line *between* the lines and none after the last.
+A scene with no lines is the empty string.
 
 ## 4. Shout a line
 

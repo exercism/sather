@@ -1,8 +1,7 @@
 # Instructions
 
 Nobody gets on the trapeze at the circus until the safety checks pass.
-You are writing the checks down, so that the same rules apply to
-everybody.
+You are writing the checks down, so that the same rules apply to everybody.
 
 All five tasks go in the `SAFETY_CHECK` class.
 
@@ -17,8 +16,8 @@ SAFETY_CHECK::mat_ready(true, false)
 
 ## 2. Is there something to land on?
 
-There has to be a mat below, or a net below. Either will do, and having
-both is fine.
+There has to be a mat below, or a net below.
+Either will do, and having both is fine.
 
 ```sather
 SAFETY_CHECK::something_below(false, true)
@@ -45,13 +44,11 @@ SAFETY_CHECK::old_enough(13)
 
 ## 5. Put it all together
 
-A performer is cleared for the trapeze when they are old enough, they
-have been briefed, and the mat is ready.
+A performer is cleared for the trapeze when they are old enough, they have been briefed, and the mat is ready.
 
 ```sather
 SAFETY_CHECK::cleared(14, true, true, true)
 -- => true
 ```
 
-The four arguments are the age, whether they have been briefed, whether
-the mat is down, and whether the mat is clean.
+The four arguments are the age, whether they have been briefed, whether the mat is down, and whether the mat is clean.

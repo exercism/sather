@@ -2,8 +2,7 @@
 
 ## Goal
 
-Introduce `INT`, routine arguments, and the five arithmetic operators, with
-particular attention to `/` and `%` as a pair.
+Introduce `INT`, routine arguments, and the five arithmetic operators, with particular attention to `/` and `%` as a pair.
 
 ## Learning objectives
 
@@ -13,9 +12,10 @@ particular attention to `/` and `%` as a pair.
 
 ## Out of scope
 
-- `FLTD`. Tasks 3 and 4 are chosen so that integer division is the right
-  answer rather than a limitation to apologise for.
-- `.str`. Nothing here builds a sentence, so numbers never meet strings.
+- `FLTD`.
+  Tasks 3 and 4 are chosen so that integer division is the right answer rather than a limitation to apologise for.
+- `.str`.
+  Nothing here builds a sentence, so numbers never meet strings.
 - Negative-number edge cases in `%`, which are not needed for the story.
 
 ## Concepts

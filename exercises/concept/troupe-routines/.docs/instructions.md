@@ -1,10 +1,9 @@
 # Instructions
 
-Every routine the dance troupe performs is built on the same warm-up, and
-then goes its own way.
+Every routine the dance troupe performs is built on the same warm-up, and then goes its own way.
 
-The stub gives you `WARM_UP`, and three more classes with placeholder
-routines. Replace each class's placeholders with the real body.
+The stub gives you `WARM_UP`, and three more classes with placeholder routines.
+Replace each class's placeholders with the real body.
 
 ## 1. The jazz routine
 
@@ -19,8 +18,8 @@ JAZZ_ROUTINE::describe
 
 ## 2. The tap routine
 
-`TAP_ROUTINE` takes `counts` from `WARM_UP` but describes itself its own
-way. Leave `describe` out of the include and write a new one.
+`TAP_ROUTINE` takes `counts` from `WARM_UP` but describes itself its own way.
+Leave `describe` out of the include and write a new one.
 
 ```sather
 TAP_ROUTINE::counts
@@ -31,9 +30,8 @@ TAP_ROUTINE::describe
 
 ## 3. The finale
 
-`FINALE` takes `counts` from `WARM_UP` under the name `warm_up_counts`, and
-leaves `describe` out. It then has its own `counts`, which is twice the
-warm-up's, and its own `describe`.
+`FINALE` takes `counts` from `WARM_UP` under the name `warm_up_counts`, and leaves `describe` out.
+It then has its own `counts`, which is twice the warm-up's, and its own `describe`.
 
 ```sather
 FINALE::warm_up_counts
@@ -44,5 +42,4 @@ FINALE::describe
 -- => "Finale: 16 counts"
 ```
 
-Note what this shows: `FINALE::counts` is not `WARM_UP::counts`, and both
-are available under different names in the same class.
+Note what this shows: `FINALE::counts` is not `WARM_UP::counts`, and both are available under different names in the same class.

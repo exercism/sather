@@ -1,7 +1,6 @@
 # Instructions
 
-The dance troupe lines up in rows, and you are keeping track of who stands
-where.
+The dance troupe lines up in rows, and you are keeping track of who stands where.
 
 All five tasks go in the `DANCE_FORMATION` class.
 
@@ -32,7 +31,8 @@ DANCE_FORMATION::back_marker(|"Mia", "Ana", "Ben"|)
 
 ## 4. The opening formation
 
-The troupe always opens in the same order: Mia, Ana, Ben. Return that row.
+The troupe always opens in the same order: Mia, Ana, Ben.
+Return that row.
 
 ```sather
 DANCE_FORMATION::opening_row
@@ -43,7 +43,8 @@ This routine takes no arguments.
 
 ## 5. Count the steps
 
-Each dancer has a number of steps to do. Add them up.
+Each dancer has a number of steps to do.
+Add them up.
 
 ```sather
 DANCE_FORMATION::total_steps(|8, 16, 8|)

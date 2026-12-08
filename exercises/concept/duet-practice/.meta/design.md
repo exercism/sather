@@ -2,8 +2,7 @@
 
 ## Goal
 
-Teach that a loop ends when the first of its iterators runs out, and that an
-endless iterator is useful because of it.
+Teach that a loop ends when the first of its iterators runs out, and that an endless iterator is useful because of it.
 
 ## Learning objectives
 
@@ -14,11 +13,9 @@ endless iterator is useful because of it.
 
 ## Out of scope
 
-- Reaching the elements the shorter array does not cover, which needs
-  positions and a guard and belongs to no concept here.
+- Reaching the elements the shorter array does not cover, which needs positions and a guard and belongs to no concept here.
 - Writing an iterator, which is `bush-walk`.
-- Building a string from the loop, which needs `FSTR` and is the next
-  exercise; every answer here is a number.
+- Building a string from the loop, which needs `FSTR` and is the next exercise; every answer here is a number.
 
 ## Concepts
 
@@ -30,5 +27,5 @@ endless iterator is useful because of it.
 
 ## Analyzer
 
-None yet. The mistake to catch is calling the same iterator twice in one
-body, which the tests catch only by accident.
+None yet.
+The mistake to catch is calling the same iterator twice in one body, which the tests catch only by accident.

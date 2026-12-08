@@ -1,16 +1,15 @@
 # Bits
 
-An `INT` is 32 bits. Bit `0` is the lowest, worth 1; bit `i` is worth 2 to
-the power `i`. The top bit, bit `31`, is the sign: when it is set the number
-is negative.
+An `INT` is 32 bits.
+Bit `0` is the lowest, worth 1; bit `i` is worth 2 to the power `i`.
+The top bit, bit `31`, is the sign: when it is set the number is negative.
 
-A number used this way is a set of flags: each bit says yes or no to one
-thing, and one number holds 32 of them.
+A number used this way is a set of flags: each bit says yes or no to one thing, and one number holds 32 of them.
 
 ## Binary literals
 
-`0b` starts a number written in binary: `0b101` is `5`. Underscores may be
-used to group digits.
+`0b` starts a number written in binary: `0b101` is `5`.
+Underscores may be used to group digits.
 
 ## Reading and changing one bit
 
@@ -22,8 +21,8 @@ used to group digits.
 5.set_bit(1, false)   -- 5:     set_bit with a BOOL sets or clears
 ```
 
-These are built from the routines below. A mask with only bit `i` set is
-`1.lshift(i)`.
+These are built from the routines below.
+A mask with only bit `i` set is `1.lshift(i)`.
 
 | Wanted | Built from |
 | --- | --- |
@@ -41,11 +40,10 @@ These are built from the routines below. A mask with only bit `i` set is
 | `a.bxor(b)` | `1` where exactly one is `1` |
 | `a.bnot` | the opposite of `a`'s bit |
 
-`a.bnot` is always `-a - 1`, so `0.bnot` is `-1`, the number with all 32
-bits set.
+`a.bnot` is always `-a - 1`, so `0.bnot` is `-1`, the number with all 32 bits set.
 
-Sather writes these as routines, not operators. There is no `&`, `|` or
-`^`; `and`, `or` and `~` work only on `BOOL`.
+Sather writes these as routines, not operators.
+There is no `&`, `|` or `^`; `and`, `or` and `~` work only on `BOOL`.
 
 ## Shifts
 
@@ -56,21 +54,19 @@ Sather writes these as routines, not operators. There is no `&`, `|` or
 | `a.urshift(n)` | right | `0`s on the left |
 
 `lshift(n)` multiplies by 2 to the power `n`, until bits fall off the top.
-`rshift(n)` divides by it, and agrees with `/` even for negative numbers,
-since both round down:
+`rshift(n)` divides by it, and agrees with `/` even for negative numbers, since both round down:
 
 ```sather
 (-7).rshift(1)     -- -4
 -7 / 2             -- -4
 ```
 
-`urshift` treats the number as if it had no sign, so on a negative number
-it gives a large positive answer: `(-1).urshift(28)` is `15`.
+`urshift` treats the number as if it had no sign, so on a negative number it gives a large positive answer: `(-1).urshift(28)` is `15`.
 
 ## Fields of bits
 
-Several bits side by side can hold a small number. To read the field at
-bits `4` to `7`, shift it down and keep the bottom four bits:
+Several bits side by side can hold a small number.
+To read the field at bits `4` to `7`, shift it down and keep the bottom four bits:
 
 ```sather
 x.rshift(4).band(0b1111)

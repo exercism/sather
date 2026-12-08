@@ -2,8 +2,7 @@
 
 ## Goal
 
-Write an iterator: `yield`, `quit`, `once`, and the fact that the thing
-suspends and resumes.
+Write an iterator: `yield`, `quit`, `once`, and the fact that the thing suspends and resumes.
 
 ## Learning objectives
 
@@ -15,11 +14,10 @@ suspends and resumes.
 
 ## Out of scope
 
-- Iterators on an object rather than a class. Every one here is called on
-  the class, so `self` never comes up.
+- Iterators on an object rather than a class.
+  Every one here is called on the class, so `self` never comes up.
 - Iterators with no return type, in the concept page only.
-- Nested-structure walking, which the concept page shows and which needs
-  `ARRAY{ARRAY{T}}` — a type the syllabus has never used.
+- Nested-structure walking, which the concept page shows and which needs `ARRAY{ARRAY{T}}` — a type the syllabus has never used.
 
 ## Concepts
 
@@ -31,6 +29,5 @@ suspends and resumes.
 
 ## Analyzer
 
-None yet. Worth catching: task 2 yielding before the `quit`, which the tests
-do catch, and an iterator written with `return` instead of `yield`, which
-does not compile.
+None yet.
+Worth catching: task 2 yielding before the `quit`, which the tests do catch, and an iterator written with `return` instead of `yield`, which does not compile.

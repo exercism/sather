@@ -2,16 +2,15 @@
 
 ## General
 
-- Inside the class, `T` is used exactly where a type name would go: in an
-  attribute, an argument, or a return type.
-- The tests use `LOST_BOX{STR}` and `LOST_BOX{INT}`, so nothing may assume
-  the thing is a string.
+- Inside the class, `T` is used exactly where a type name would go: in an attribute, an argument, or a return type.
+- The tests use `LOST_BOX{STR}` and `LOST_BOX{INT}`, so nothing may assume the thing is a string.
 
 ## 1. Take something in
 
 - Three attributes: the item, whose it is, and whether it has been claimed.
   The item's type is `T`; the other two are `STR` and `BOOL`.
-- `claimed` starts false without being set. A `BOOL` attribute starts false.
+- `claimed` starts false without being set.
+  A `BOOL` attribute starts false.
 
 ## 2. Claim it
 
@@ -19,7 +18,8 @@
 
 ## 3. Is it still waiting?
 
-- `~` turns true into false and false into true. No `if` needed.
+- `~` turns true into false and false into true.
+  No `if` needed.
 
 ## 4. Swap the contents
 
@@ -29,7 +29,5 @@
 
 ## 5. Write it up
 
-- Both `STR` and `INT` have a `str` routine, so `item.str` turns the item
-  into a string whichever type the box holds.
-- The item comes first in the line, then the words from the instructions,
-  then the name.
+- Both `STR` and `INT` have a `str` routine, so `item.str` turns the item into a string whichever type the box holds.
+- The item comes first in the line, then the words from the instructions, then the name.
