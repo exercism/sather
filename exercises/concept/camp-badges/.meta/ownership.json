@@ -1,0 +1,10 @@
+{
+  "tasks": {
+    "BADGE::reset": 1,
+    "BADGE::issued": 1,
+    "BADGE::create": 2,
+    "BADGE::set_camp": 3,
+    "BADGE::label": 3,
+    "BADGE::is_latest": 4
+  }
+}

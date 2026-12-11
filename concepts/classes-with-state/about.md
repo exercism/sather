@@ -43,6 +43,8 @@ Nothing can assign to it, inside the class or out.
 A `const` is declared among the class's features, next to `attr`.
 It cannot be declared inside a routine or a loop: a local is always a variable.
 
+For a value that belongs to the class and does change, see Shared Attributes.
+
 ## create and new
 
 `new` produces an object of this class with every attribute empty.

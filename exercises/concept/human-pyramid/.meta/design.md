@@ -17,7 +17,7 @@ Several practice exercises (dominoes, zebra-puzzle, alphametics, killer-sudoku-h
 
 - Backtracking with a loop over candidates and mark/recurse/unmark, which is what dominoes does. about.md describes it.
   Task 3 gives the "try one choice, then the other" idea without the bookkeeping.
-- `shared` state kept across calls, which alphametics and zebra-puzzle use.
+- `shared` state kept across calls, which alphametics uses and `shared-attributes` teaches.
 - Memoisation and tail calls. about.md mentions why deep recursion can run out of stack.
 
 ## Concepts
