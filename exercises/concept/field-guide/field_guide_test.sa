@@ -74,6 +74,25 @@ class FIELD_GUIDE_TEST is
       test("no habitats in an empty guide",
            FIELD_GUIDE::all_habitats(#FMAP{STR,STR}).size, 0);
 
+      -- Task 6
+      -- Leaving out, from a guide built for the purpose, which has to be
+      -- the same afterwards.
+      full ::= #FMAP{STR,STR};
+      full := full.insert("emu", "grassland");
+      full := full.insert("wombat", "forest");
+      full := full.insert("kangaroo", "grassland");
+      visitors ::= FIELD_GUIDE::without(full, "wombat");
+      test("the wombat is left out", visitors.has_ind("wombat"), false);
+      test("the other animals are kept", visitors.has_ind("emu"), true);
+      test("one fewer than before", visitors.size, 2);
+      test("the original still lists the wombat",
+           full.has_ind("wombat"), true);
+      test("the original is the size it was", full.size, 3);
+      test("leaving out an animal never listed",
+           FIELD_GUIDE::without(full, "moa").size, 3);
+      test("leaving an animal out of an empty guide",
+           FIELD_GUIDE::without(#FMAP{STR,STR}, "emu").size, 0);
+
       finish;
    end;
 end; -- class FIELD_GUIDE_TEST

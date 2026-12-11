@@ -57,7 +57,8 @@ The exercise has to be on the right side of that line:
   Bearings 0 and 30 are fine: `sin 0` is exactly 0, and `10 * sin 30°` prints as `5`.
 - `STR` has no `is_eq` taking `$OB`, so `"swell" = flipped("swell")` does not compile.
   The test checks a flipped remark with a `typecase` helper.
-- `FLTD::mod` fails in the C compile step with this compiler ("too few arguments to function"), so the exemplar and hints use a subtraction for the bearing that passes 360.
+- The exemplar and hints use `FLTD::mod`, taught in `math-functions`, for the bearing that passes 360.
+  No test flips a negative bearing, where `mod` would answer a negative one.
 
 ## Analyzer
 

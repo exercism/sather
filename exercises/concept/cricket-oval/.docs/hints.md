@@ -12,7 +12,8 @@
 
 ## 2. How far from the pitch?
 
-- Work out x² + y² first, in brackets, then call `.sqrt` on the bracket.
+- `.hypot` works out the square root of x² + y² in one call.
+- It is called on one of the two distances, with the other as its argument.
 
 ## 3. Which way did it go?
 

@@ -5,7 +5,7 @@ class CRICKET_OVAL is
    end;
 
    distance_from_pitch(x, y : FLTD) : FLTD is
-      return (x * x + y * y).sqrt;
+      return x.hypot(y);
    end;
 
    shot_angle(x, y : FLTD) : FLTD is

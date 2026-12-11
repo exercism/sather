@@ -23,4 +23,8 @@ class FIELD_GUIDE is
       raise "unimplemented";
    end;
 
+   without(guide : FMAP{STR,STR}, animal : STR) : FMAP{STR,STR} is
+      raise "unimplemented";
+   end;
+
 end; -- class FIELD_GUIDE

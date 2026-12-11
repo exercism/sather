@@ -63,17 +63,16 @@ The library takes them wherever behaviour has to be supplied:
 
 Sorting is the clearest case: `sort_by` knows how to sort and nothing about your idea of order, and the bound routine is how the two meet.
 
-## A limitation in this compiler
+## Binding through an abstract type
 
-Sather 1.2 does not implement **dispatched** bound routines — binding a routine on a variable of an abstract type.
-The compiler says so plainly:
+A routine can be bound on a variable of an abstract type.
+The bound routine is **dispatched**: calling it runs the routine of whichever class the object belongs to.
 
+```sather
+   s : $SHAPE := #SQUARE;
+   b ::= bind(s.scaled(_));
+   b.call(10)                 -- SQUARE's scaled
 ```
-Dispatched bound routines are not implemented yet
-```
-
-Bind on a concrete type, or on a class, and all is well.
-This is why the track's own test harness writes its exception checks out by hand rather than taking a bound routine.
 
 ## Bound routines or abstract classes?
 

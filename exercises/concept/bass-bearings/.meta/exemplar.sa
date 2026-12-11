@@ -126,9 +126,8 @@ class BASS_BEARINGS is
          else
          end;
       when POLAR then
-         -- A bearing is under 360, so one subtraction brings it back round.
-         turned ::= report.bearing + 180.0d;
-         if turned >= 360.0d then turned := turned - 360.0d; end;
+         -- mod brings a bearing that has passed 360 back round.
+         turned ::= (report.bearing + 180.0d).mod(360.0d);
          return #POLAR(report.magnitude, turned);
       when RELATIVE then
          case report.side

@@ -16,8 +16,8 @@ Introduce `bind`, the `ROUT` types, and `call` — passing behaviour rather than
 
 - `ITER{...}`, the bound-iterator counterpart, in the concept page only.
 - The parser's refusal to accept `return bind(...)`, which is recorded in the concept page and the hints because every student will hit it and the error message does not explain itself.
-- Dispatched bound routines, which this compiler does not implement.
-  The concept page says so, because a student who tries it deserves to know it is the compiler and not their code.
+- Dispatched bound routines — binding on a variable of an abstract type — in the concept page only.
+  `abstract-classes` is not a prerequisite.
 - The library routines that take bound routines — `sort_by`, `count_if` — which are shown in the concept page.
   Using them would make the exercise about the library rather than about binding.
 
