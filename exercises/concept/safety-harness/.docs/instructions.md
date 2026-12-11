@@ -10,7 +10,7 @@ The last task is a contract for the whole class.
 ## 1. Rig a harness
 
 `create` takes the load the harness is rated for and hands back a harness.
-A rating of nought or less is not a harness at all, so that is a `pre`.
+A rating of zero or less is not a harness at all, so that is a `pre`.
 
 ```sather
 harness ::= #SAFETY_HARNESS(120);
@@ -51,7 +51,7 @@ harness.is_safe(200)
 
 ## 5. Always rated
 
-A harness's rating is more than one routine's business: it must be above nought for as long as the harness exists.
+A harness's rating is more than one routine's business: it must be above zero for as long as the harness exists.
 Say so once, for the whole class, with a routine named `invariant` that answers a `BOOL`.
 When contracts are checked, it is checked on entry to and exit from every public routine.
 

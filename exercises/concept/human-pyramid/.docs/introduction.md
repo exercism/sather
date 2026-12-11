@@ -45,7 +45,7 @@ A recursive case can make more than one call.
 A delivery rider is `east` blocks west of the shop and `south` blocks north of it, and only ever rides east or south.
 How many different routes are there?
 
-If either distance is nought, the rider has to go in a straight line, so there is only one route.
+If either distance is zero, the rider has to go in a straight line, so there is only one route.
 Otherwise the first block is either east or south, and the routes after each of those are a smaller problem:
 
 ```sather

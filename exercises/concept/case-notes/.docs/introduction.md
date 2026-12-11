@@ -60,13 +60,13 @@ As with `FSTR`, a size can be given when the list is made:
 
 That sets aside room for a hundred values, so the first hundred pushes never have to copy anything.
 It is worth doing when the size is known, or roughly known.
-The list is still **empty**: its size is nought, and there is no `squares[0]` until something has been pushed.
+The list is still **empty**: its size is zero, and there is no `squares[0]` until something has been pushed.
 This is the difference from `#ARRAY{INT}(100)`, which makes a hundred positions ready to use.
 `#FLIST{INT}(0)` is void, just like `#FLIST{INT}`.
 
 ## Reading and writing
 
-Square brackets, counting from nought, exactly as for an array:
+Square brackets, counting from zero, exactly as for an array:
 
 ```sather
    shopping[0]                  -- "flour"

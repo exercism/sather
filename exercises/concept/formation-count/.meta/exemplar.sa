@@ -1,7 +1,7 @@
 class FORMATION_COUNT is
 
    line_ups(dancers : INT) : INTI is
-      -- factorial of nought is one, which is the answer wanted, so there is
+      -- factorial of zero is one, which is the answer wanted, so there is
       -- no special case to write.
       return #INTI(dancers).factorial;
    end;

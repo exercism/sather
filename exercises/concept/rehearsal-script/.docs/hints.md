@@ -9,7 +9,7 @@
 
 - `times!` on the number runs the loop that many times.
   It gives nothing, so there is nothing to name: `count.times!;` is a statement on its own.
-- Nought needs no special handling: `0.times!` ends the loop before the body runs.
+- Zero needs no special handling: `0.times!` ends the loop before the body runs.
 
 ## 2. The cast initials
 

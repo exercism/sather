@@ -1,0 +1,49 @@
+class SIGNAL_FLAGS_TEST is
+   include EXERCISM_TEST;
+
+   main is
+      class_name("SIGNAL_FLAGS");
+
+      -- Task 1
+      empty ::= HOIST::create("Kestrel", 4);
+      test("the hoist knows its ship", empty.ship, "Kestrel");
+      test("it has room for four flags", empty.asize, 4);
+
+      short ::= HOIST::create("Tui", 2);
+      test("another hoist has its own ship", short.ship, "Tui");
+      test("and its own number of flags", short.asize, 2);
+      test("the first hoist is unchanged", empty.asize, 4);
+
+      bare ::= HOIST::create("Albatross", 0);
+      test("a hoist can have no flags at all", bare.asize, 0);
+
+      -- Task 2
+      sos ::= HOIST::spell("Kestrel", "SOS");
+      test("spelling a word remembers the ship", sos.ship, "Kestrel");
+      test("one flag per letter", sos.asize, 3);
+      test("the first flag", sos[0], 'S');
+      test("the middle flag", sos[1], 'O');
+      test("the last flag", sos[2], 'S');
+
+      ahoy ::= HOIST::spell("Tui", "AHOY");
+      test("a longer word needs more flags", ahoy.asize, 4);
+      test("its last flag", ahoy[3], 'Y');
+
+      one ::= HOIST::spell("Albatross", "K");
+      test("a single flag", one.asize, 1);
+      test("is the letter", one[0], 'K');
+
+      -- Task 3
+      test("the message reads back", sos.message, "SOS");
+      test("a longer message", ahoy.message, "AHOY");
+      test("a one-flag message", one.message, "K");
+      test("no flags, no message", HOIST::spell("Tui", "").message, "");
+
+      sail ::= HOIST::spell("Kestrel", "SAIL");
+      sail[0] := 'R';
+      test("changing a flag changes the message", sail.message, "RAIL");
+      test("but not how many flags there are", sail.asize, 4);
+
+      finish;
+   end;
+end; -- class SIGNAL_FLAGS_TEST

@@ -11,7 +11,7 @@
       -- the actual one otherwise, so a failure shows the real number
       -- rather than just "false". Floating-point results here are not
       -- exact: e raised to i times pi has an imaginary part of about
-      -- 1.2e-16 rather than nought.
+      -- 1.2e-16 rather than zero.
       if (actual - wanted).abs <= 0.000001d then return wanted.str; end;
       return actual.str;
    end;

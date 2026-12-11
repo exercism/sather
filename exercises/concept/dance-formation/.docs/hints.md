@@ -15,7 +15,7 @@
 
 ## 3. Who is at the back?
 
-- The last position is one less than the size, because counting starts at nought.
+- The last position is one less than the size, because counting starts at zero.
 - Work it out from `.size` rather than writing `2`.
   The tests use rows of several different lengths.
 
@@ -28,4 +28,4 @@
 
 - A running total and a loop, as in Warm Up Laps.
 - Count a position variable from `0` upwards, and end the loop once it reaches the array's `.size`.
-- Starting the total at `0` is what makes the empty row answer nought without any special handling.
+- Starting the total at `0` is what makes the empty row answer zero without any special handling.

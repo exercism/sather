@@ -1,0 +1,8 @@
+{
+  "tasks": {
+    "HOIST::create": 1,
+    "HOIST::spell": 2,
+    "HOIST::message": 3
+  },
+  "requires-task1-to-compile": true
+}

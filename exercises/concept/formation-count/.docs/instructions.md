@@ -8,7 +8,7 @@ All five tasks go in the `FORMATION_COUNT` class.
 
 With `n` dancers there are `n` factorial ways to line them up: `n` choices for the front, then `n-1` for the next, and so on.
 Return that as an `INTI`.
-Nought dancers have exactly one line-up — the empty one.
+Zero dancers have exactly one line-up — the empty one.
 
 ```sather
 FORMATION_COUNT::line_ups(5)

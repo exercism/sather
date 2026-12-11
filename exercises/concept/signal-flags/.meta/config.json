@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "keiravillekode"
+  ],
+  "files": {
+    "solution": [
+      "signal_flags.sa"
+    ],
+    "test": [
+      "signal_flags_test.sa"
+    ],
+    "exemplar": [
+      ".meta/exemplar.sa"
+    ]
+  },
+  "blurb": "Learn about array portions by hoisting signal flags on a ship."
+}

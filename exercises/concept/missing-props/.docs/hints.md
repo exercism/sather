@@ -11,7 +11,7 @@
 
 - Call `count_of` for the number.
   If the prop is unknown, that call raises and `take_one` raises too — you do not have to write anything for it, and should not.
-- Then check for nought and raise the second message, built the same way.
+- Then check for zero and raise the second message, built the same way.
 - Otherwise return one less.
   Leave the map alone: nothing is inserted, and the answer is just a number.
 

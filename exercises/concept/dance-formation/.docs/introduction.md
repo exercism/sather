@@ -22,7 +22,7 @@ shelf[1]    -- "Dracula"
 shelf[2]    -- "Kim"
 ```
 
-Counting starts at **nought**, not one.
+Counting starts at **zero**, not one.
 So the first value is at `0`, and the last one in a row of three is at `2`.
 
 ## How many?
@@ -33,7 +33,7 @@ So the first value is at `0`, and the last one in a row of three is at `2`.
 shelf.size  -- 3
 ```
 
-Because counting starts at nought, the last position is always `.size - 1`:
+Because counting starts at zero, the last position is always `.size - 1`:
 
 ```sather
 shelf[shelf.size - 1]     -- "Kim"
@@ -99,6 +99,6 @@ Make each one before using it:
 
 ```sather
    grid ::= #ARRAY{ARRAY{INT}}(3);
-   grid[0] := #ARRAY{INT}(4);     -- row 0 is now four noughts
+   grid[0] := #ARRAY{INT}(4);     -- row 0 is now four zeroes
    grid[0][1] := 7;
 ```

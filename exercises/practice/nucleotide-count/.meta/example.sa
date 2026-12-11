@@ -2,7 +2,7 @@ class NUCLEOTIDE_COUNT is
 
    counts(strand : STR) : FMAP{CHAR,INT} is
       -- All four keys exist from the start, so an absent nucleotide reads
-      -- as nought rather than as missing.
+      -- as zero rather than as missing.
       tally : FMAP{CHAR,INT} := #FMAP{CHAR,INT};
       tally := tally.insert('A', 0);
       tally := tally.insert('C', 0);

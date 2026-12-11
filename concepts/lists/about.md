@@ -101,7 +101,7 @@ When the backing array fills, a new one twice the size is taken and everything i
 Over many pushes that averages out to a constant each, which is why the doubling is done rather than growing by one each time.
 
 When the number of values is known in advance, `#FLIST{T}(n)` sets aside room for `n` of them, and those pushes never copy at all.
-The list still starts empty — `size` is nought — unlike `#ARRAY{T}(n)`, which has `n` positions ready.
+The list still starts empty — `size` is zero — unlike `#ARRAY{T}(n)`, which has `n` positions ready.
 `#FLIST{T}(0)` is void.
 
 `delete_ordered` is not cheap: everything after the removed position shifts up by one.

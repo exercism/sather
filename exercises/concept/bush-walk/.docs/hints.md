@@ -12,7 +12,7 @@
 
 - A `loop` inside the iterator, driven by `upto!`, yielding one distance each time round.
   Each distance is worked out from the spacing and how many markers along it is.
-- Nothing special is needed for a count of nought: counting up to nought from one gives nothing, so the inner loop ends at once and the iterator is over.
+- Nothing special is needed for a count of zero: counting up to zero from one gives nothing, so the inner loop ends at once and the iterator is over.
 
 ## 2. Until the track ends
 

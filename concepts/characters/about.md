@@ -49,11 +49,11 @@ The useful facts about the numbering are that `'a'` to `'z'` run consecutively, 
 ## Wrapping round
 
 A knitting pattern repeats.
-Counting stitches from nought, stitch 9 of a row worked from `"K2P2"` is the same as stitch 1, because the pattern is four stitches long and starts again after each four.
+Counting stitches from zero, stitch 9 of a row worked from `"K2P2"` is the same as stitch 1, because the pattern is four stitches long and starts again after each four.
 `%` does exactly that:
 
 ```sather
-   pattern[stitch % pattern.size]      -- stitches counted from nought
+   pattern[stitch % pattern.size]      -- stitches counted from zero
 ```
 
 Sather's `%` never answers negative when the right-hand side is positive: `-1 % 4` is 3, not -1.

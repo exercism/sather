@@ -10,7 +10,7 @@
 
 - Start the running total at 0 and the lap counter at 1.
 - Put the `until!` at the top, asking whether the counter has gone past the number of laps.
-  Then nought laps runs the body no times and leaves the total at 0.
+  Then zero laps runs the body no times and leaves the total at 0.
 - Add the length of the lap to the total, then add 1 to `lap`.
   Forgetting the second of those is what makes a loop run forever.
 

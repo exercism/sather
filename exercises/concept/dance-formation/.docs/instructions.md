@@ -51,4 +51,4 @@ DANCE_FORMATION::total_steps(|8, 16, 8|)
 -- => 32
 ```
 
-An empty row is nought steps.
+An empty row is zero steps.

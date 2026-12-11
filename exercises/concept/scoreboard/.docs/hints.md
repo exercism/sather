@@ -11,7 +11,7 @@
 - `create` returns `SAME`, and starts by making the object with `new`.
 - Set the two team names from the arguments and return the object.
 - The scores need no setting.
-  An `INT` attribute starts at nought already.
+  An `INT` attribute starts at zero already.
 
 ## 2. Score a goal
 

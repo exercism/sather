@@ -53,7 +53,7 @@ The three answers are `"Weekend"`, `"Weekday"` and `"Unknown"`.
 ## 4. The daily cap
 
 However many trams you take, you never pay more than the cap for that day: 1100 on a weekday and 700 at the weekend.
-A day nobody recognises has no cap, which is nought.
+A day nobody recognises has no cap, which is zero.
 
 ```sather
 TRAM_FARES::daily_cap("Sat")

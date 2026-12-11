@@ -22,8 +22,8 @@ MISSING_PROPS::count_of(props, "sword")
 -- raises "Unknown prop: sword"
 ```
 
-Note the difference between nought of something and no such thing.
-A prop listed with nought is known about; it has simply run out.
+Note the difference between zero of something and no such thing.
+A prop listed with zero is known about; it has simply run out.
 
 ## 2. Can one be taken?
 

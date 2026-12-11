@@ -1,7 +1,7 @@
 # Exceptions
 
 Some routines cannot answer.
-Asked how long a drink takes to make, when the café has never heard of that drink, a routine has no number to give — and nought would be a lie, because nought means "ready at once", not "there is no such drink".
+Asked how long a drink takes to make, when the café has never heard of that drink, a routine has no number to give — and zero would be a lie, because zero means "ready at once", not "there is no such drink".
 
 An **exception** is how a routine says it cannot answer.
 

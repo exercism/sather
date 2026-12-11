@@ -42,7 +42,7 @@ For the see-saw act, a group of acrobats on one end has to weigh exactly as much
 
 `can_balance` takes the acrobats' weights, a position `from`, and a target weight.
 It answers whether some of the acrobats at position `from` or later weigh exactly `target` between them.
-Each acrobat can only be used once, and a target of nought needs nobody.
+Each acrobat can only be used once, and a target of zero needs nobody.
 
 ```sather
 HUMAN_PYRAMID::can_balance(|50, 40, 30|, 0, 70)

@@ -1,0 +1,19 @@
+class HOIST is
+
+   attr ship : STR;
+
+   -- Replace each `raise "unimplemented";` with the real body.
+
+   create(ship : STR, flags : INT) : SAME is
+      raise "unimplemented";
+   end;
+
+   spell(ship, word : STR) : SAME is
+      raise "unimplemented";
+   end;
+
+   message : STR is
+      raise "unimplemented";
+   end;
+
+end; -- class HOIST

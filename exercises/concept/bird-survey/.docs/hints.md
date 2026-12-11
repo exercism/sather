@@ -26,7 +26,7 @@
 
 - Nothing is being walked here, so `elt!` is no use.
   `upto!` counts for you.
-- Counting up to nought from one gives nothing at all, which is the right answer for nought days.
+- Counting up to zero from one gives nothing at all, which is the right answer for zero days.
 
 ## 5. The first busy day
 

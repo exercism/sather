@@ -83,7 +83,7 @@ Call it as a statement:
 
 ## Attributes start empty
 
-An attribute nobody has set holds nought for an `INT`, `false` for a `BOOL`, and void for a string or object.
+An attribute nobody has set holds zero for an `INT`, `false` for a `BOOL`, and void for a string or object.
 So a new machine holds no credit without anything having to say so.
 
 ## Constants

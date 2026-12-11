@@ -14,12 +14,12 @@ BIRD_SURVEY::total_seen(|3, 0, 7|)
 -- => 10
 ```
 
-A survey with no days at all counts nought birds.
+A survey with no days at all counts zero birds.
 
 ## 2. The best day
 
 Return the largest count.
-If there were no days, the answer is nought.
+If there were no days, the answer is zero.
 
 ```sather
 BIRD_SURVEY::busiest_day(|3, 0, 7|)
@@ -52,7 +52,7 @@ That is 1 + 2 + 3 + 4.
 ## 5. The first busy day
 
 Which day was the first with a count above some number?
-Days are numbered from nought, the way array positions are.
+Days are numbered from zero, the way array positions are.
 If no day was that busy, the answer is `-1`.
 
 ```sather
@@ -64,7 +64,7 @@ BIRD_SURVEY::first_busy_day(|3, 0, 7|, 9)
 
 ## 6. The last busy day
 
-Now the last day with a count above some number, numbered from nought as before.
+Now the last day with a count above some number, numbered from zero as before.
 If no day was that busy, the answer is `-1`.
 
 ```sather

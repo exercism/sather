@@ -20,7 +20,7 @@
 ## 1. Rig a harness
 
 - A `pre` on `create`, about its argument.
-  Nought is not allowed, so the comparison is a strict one.
+  Zero is not allowed, so the comparison is a strict one.
 - The body is the usual `new`, set the attribute, return it.
 
 ## 2. How much is spare?

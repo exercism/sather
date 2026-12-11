@@ -26,10 +26,10 @@ An array knows its size and never changes it: there is no appending to an `ARRAY
 
 ## Making one without a literal
 
-`#ARRAY{INT}(n)` makes an array of `n` values, each nought:
+`#ARRAY{INT}(n)` makes an array of `n` values, each zero:
 
 ```sather
-   loans ::= #ARRAY{INT}(5);      -- five noughts
+   loans ::= #ARRAY{INT}(5);      -- five zeroes
    loans[0] := 7;
 ```
 

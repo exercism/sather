@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://www.gnu.org/software/sather/docs-1.2/tutorial/arrays.html",
+    "description": "Array classes: including AREF and calling new"
+  },
+  {
+    "url": "https://www.gnu.org/software/sather/docs-1.2/specification/builtinclasses.html",
+    "description": "Built-in classes, including AREF and AVAL"
+  }
+]

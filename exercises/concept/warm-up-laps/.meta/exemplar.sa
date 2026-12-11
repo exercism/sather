@@ -4,7 +4,7 @@ class WARM_UP_LAPS is
       total ::= 0;
       lap ::= 1;
       loop
-         -- At the top, so that nought laps runs the body no times.
+         -- At the top, so that zero laps runs the body no times.
          until!(lap > laps);
          total := total + 90 + 10 * lap;
          lap := lap + 1;
