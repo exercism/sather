@@ -26,7 +26,7 @@ Every call-out carries a distance in nautical miles, the radio's included, so no
 - Writing `$IS_LT`; the introduction says it includes `$IS_EQ`, which is the surprise worth heading off.
 - `$HASH`, which also includes `$IS_EQ`, is left out of the docs entirely.
   A full example needs `hash : INT` and its contract (equal objects have equal hashes), a separate idea from `typecase`.
-  It belongs in a later concept where a class of the student's own becomes an `FMAP` or `FSET` key, and can build on the `is_eq(other : $OB)` taught here.
+  It belongs to `hash-functions`, where a class of the student's own becomes an `FMAP` or `FSET` key, building on the `is_eq(other : $OB)` taught here.
 
 ## Concepts
 

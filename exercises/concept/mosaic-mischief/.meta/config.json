@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "keiravillekode"
+  ],
+  "files": {
+    "solution": [
+      "mosaic_mischief.sa"
+    ],
+    "test": [
+      "mosaic_mischief_test.sa"
+    ],
+    "exemplar": [
+      ".meta/exemplar.sa"
+    ]
+  },
+  "blurb": "Learn about hash functions by keeping track of a mosaic's tiles while a magpie steals them."
+}

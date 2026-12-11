@@ -1,0 +1,7 @@
+{
+  "blurb": "A class that promises $HASH writes hash and is_eq, so its objects can be keys of a map and elements of a set.",
+  "authors": [
+    "keiravillekode"
+  ],
+  "contributors": []
+}

@@ -1,0 +1,11 @@
+{
+  "tasks": {
+    "TILE::is_eq": 1,
+    "TILE::hash": 2,
+    "MOSAIC::lay": 3,
+    "MOSAIC::colour_at": 3,
+    "MOSAIC::steal": 4,
+    "MOSAIC::is_gap": 4,
+    "MOSAIC::gaps": 4
+  }
+}

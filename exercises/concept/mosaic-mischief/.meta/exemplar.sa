@@ -1,0 +1,57 @@
+class TILE < $HASH is
+
+   readonly attr row, column : INT;
+
+   create(row, column : INT) : SAME is
+      t ::= new;
+      t.row := row;
+      t.column := column;
+      return t;
+   end;
+
+   is_eq(other : $OB) : BOOL is
+      typecase other
+      when TILE then return row = other.row and column = other.column;
+      else return false;
+      end;
+   end;
+
+   -- Built from the two attributes is_eq compares. A mosaic is four
+   -- across, so no two of its positions share a hash.
+   hash : INT is
+      return row * 4 + column;
+   end;
+
+end; -- class TILE
+
+class MOSAIC is
+
+   private attr colours : FMAP{TILE,STR};
+   private attr stolen : FSET{TILE};
+
+   create : SAME is
+      return new;
+   end;
+
+   lay(tile : TILE, colour : STR) is
+      colours := colours.insert(tile, colour);
+   end;
+
+   colour_at(tile : TILE) : STR is
+      if colours.has_ind(tile) then return colours.get(tile); end;
+      return "bare";
+   end;
+
+   steal(tile : TILE) is
+      stolen := stolen.insert(tile);
+   end;
+
+   is_gap(tile : TILE) : BOOL is
+      return stolen.has(tile);
+   end;
+
+   gaps : INT is
+      return stolen.size;
+   end;
+
+end; -- class MOSAIC

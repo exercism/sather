@@ -14,65 +14,89 @@ class BUCKET_RESULT is
 
 end; -- class BUCKET_RESULT
 
+class BUCKETS < $HASH is
+
+   -- How much is in each bucket. Two of these with the same amounts are
+   -- the same state, however they were reached, so they are equal and
+   -- hash alike, and a set of them holds each state once.
+
+   readonly attr one, two : INT;
+
+   create(one, two : INT) : SAME is
+      b ::= new;
+      b.one := one;
+      b.two := two;
+      return b;
+   end;
+
+   is_eq(other : $OB) : BOOL is
+      typecase other
+      when BUCKETS then return one = other.one and two = other.two;
+      else return false;
+      end;
+   end;
+
+   hash : INT is
+      return one.hash.mtimes(31).mplus(two);
+   end;
+
+end; -- class BUCKETS
+
 class TWO_BUCKET is
 
    measure(one, two, goal : INT, start : STR) : BUCKET_RESULT is
       -- Breadth-first over the states, so the first time the goal appears
-      -- is by definition in the fewest moves. A state is (a, b), the
-      -- amounts in the two buckets, and there are at most (one+1)(two+1)
-      -- of them.
-      states ::= (one + 1) * (two + 1);
-      seen : ARRAY{BOOL} := #ARRAY{BOOL}(states);
-      queue : ARRAY{INT} := #ARRAY{INT}(states);
-      depth : ARRAY{INT} := #ARRAY{INT}(states);
+      -- is by definition in the fewest moves.
+      first : BUCKETS;
+      if start = "one" then first := #BUCKETS(one, 0);
+      else first := #BUCKETS(0, two);
+      end;
 
-      a ::= 0; b ::= 0;
-      if start = "one" then a := one; else b := two; end;
-      first ::= a * (two + 1) + b;
-      seen[first] := true;
-      queue[0] := first;
-      depth[0] := 1;
+      seen ::= #FSET{BUCKETS};
+      seen := seen.insert(first);
+      queue ::= #FLIST{BUCKETS};
+      queue := queue.push(first);
+      depth ::= #FLIST{INT};
+      depth := depth.push(1);
       head ::= 0;
-      tail ::= 1;
 
       loop
-         until!(head >= tail);
-         code ::= queue[head];
+         until!(head >= queue.size);
+         here ::= queue[head];
          moves ::= depth[head];
          head := head + 1;
-         here_a ::= code / (two + 1);
-         here_b ::= code % (two + 1);
-         if here_a = goal then
-            return #BUCKET_RESULT(moves, "one", here_b);
+         if here.one = goal then
+            return #BUCKET_RESULT(moves, "one", here.two);
          end;
-         if here_b = goal then
-            return #BUCKET_RESULT(moves, "two", here_a);
+         if here.two = goal then
+            return #BUCKET_RESULT(moves, "two", here.one);
          end;
 
-         -- The six moves, as pairs of new amounts.
-         pour_to_two ::= (two - here_b).min(here_a);
-         pour_to_one ::= (one - here_a).min(here_b);
-         next_a : ARRAY{INT} := |one, here_a, 0, here_a,
-                                 here_a - pour_to_two, here_a + pour_to_one|;
-         next_b : ARRAY{INT} := |here_b, two, here_b, 0,
-                                 here_b + pour_to_two, here_b - pour_to_one|;
+         -- The six moves: fill either, empty either, pour either way.
+         pour_to_two ::= (two - here.two).min(here.one);
+         pour_to_one ::= (one - here.one).min(here.two);
+         nexts : ARRAY{BUCKETS} := |
+            #BUCKETS(one, here.two),
+            #BUCKETS(here.one, two),
+            #BUCKETS(0, here.two),
+            #BUCKETS(here.one, 0),
+            #BUCKETS(here.one - pour_to_two, here.two + pour_to_two),
+            #BUCKETS(here.one + pour_to_one, here.two - pour_to_one)|;
          loop
-            k ::= 0.upto!(5);
-            na ::= next_a[k];
-            nb ::= next_b[k];
+            next ::= nexts.elt!;
             -- The forbidden state: the starting bucket empty and the other
             -- one full.
             allowed ::= true;
-            if start = "one" and na = 0 and nb = two then allowed := false; end;
-            if start = "two" and nb = 0 and na = one then allowed := false; end;
-            if allowed then
-               code_next ::= na * (two + 1) + nb;
-               if ~seen[code_next] then
-                  seen[code_next] := true;
-                  queue[tail] := code_next;
-                  depth[tail] := moves + 1;
-                  tail := tail + 1;
-               end;
+            if start = "one" and next = #BUCKETS(0, two) then
+               allowed := false;
+            end;
+            if start = "two" and next = #BUCKETS(one, 0) then
+               allowed := false;
+            end;
+            if allowed and ~seen.has(next) then
+               seen := seen.insert(next);
+               queue := queue.push(next);
+               depth := depth.push(moves + 1);
             end;
          end;
       end;
