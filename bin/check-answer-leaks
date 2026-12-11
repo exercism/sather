@@ -47,6 +47,14 @@ ALLOW = {
         "typecase other",
         "else return false;",
     },
+    # The same shape again, which $HASH demands, and the name of the routine
+    # $HASH asks for. What goes in the `when` arm and in hash is the student's.
+    "mosaic-mischief": {
+        "is_eq(other : $OB) : BOOL is",
+        "typecase other",
+        "else return false;",
+        "hash",
+    },
 }
 
 

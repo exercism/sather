@@ -398,6 +398,20 @@
         "status": "beta"
       },
       {
+        "slug": "mosaic-mischief",
+        "name": "Mosaic Mischief",
+        "uuid": "61f6b2db-3374-43b6-a6ca-19408bf8b21a",
+        "concepts": [
+          "hash-functions"
+        ],
+        "prerequisites": [
+          "maps-and-sets",
+          "typecase",
+          "sorting"
+        ],
+        "status": "beta"
+      },
+      {
         "slug": "formation-count",
         "name": "Formation Count",
         "uuid": "062aaa09-6388-4c48-8fc0-6f5c0f04f7ff",
@@ -1230,12 +1244,14 @@
         "name": "Circular Buffer",
         "uuid": "1b2e994f-1af7-40b5-b07f-96417a2f21bb",
         "practices": [
-          "generic-classes"
+          "generic-classes",
+          "array-portions"
         ],
         "prerequisites": [
           "classes-with-state",
           "exceptions",
-          "generic-classes"
+          "generic-classes",
+          "array-portions"
         ],
         "difficulty": 6
       },
@@ -1435,9 +1451,13 @@
         "slug": "two-bucket",
         "name": "Two Bucket",
         "uuid": "a601bd7a-53ba-47b5-ac02-c3146a6f5444",
-        "practices": [],
+        "practices": [
+          "hash-functions"
+        ],
         "prerequisites": [
-          "exceptions"
+          "exceptions",
+          "lists",
+          "hash-functions"
         ],
         "difficulty": 6
       },
@@ -1753,6 +1773,11 @@
       "uuid": "8e8c20cc-1868-4150-8e12-1a6a6b05fe94",
       "slug": "sorting",
       "name": "Sorting"
+    },
+    {
+      "uuid": "e059abd0-0597-4663-9327-aec77c66252c",
+      "slug": "hash-functions",
+      "name": "Hash Functions"
     },
     {
       "uuid": "664a42f9-b7c0-4d19-b42f-c1c9c380cf96",

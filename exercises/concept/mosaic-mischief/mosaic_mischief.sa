@@ -1,0 +1,53 @@
+class TILE is
+
+   readonly attr row, column : INT;
+
+   create(row, column : INT) : SAME is
+      t ::= new;
+      t.row := row;
+      t.column := column;
+      return t;
+   end;
+
+   -- Replace each `raise "unimplemented";` with the real body.
+
+   is_eq(other : $OB) : BOOL is
+      raise "unimplemented";
+   end;
+
+   hash : INT is
+      raise "unimplemented";
+   end;
+
+end; -- class TILE
+
+class MOSAIC is
+
+   private attr colours : FMAP{TILE,STR};
+   private attr stolen : FSET{TILE};
+
+   create : SAME is
+      return new;
+   end;
+
+   lay(tile : TILE, colour : STR) is
+      raise "unimplemented";
+   end;
+
+   colour_at(tile : TILE) : STR is
+      raise "unimplemented";
+   end;
+
+   steal(tile : TILE) is
+      raise "unimplemented";
+   end;
+
+   is_gap(tile : TILE) : BOOL is
+      raise "unimplemented";
+   end;
+
+   gaps : INT is
+      raise "unimplemented";
+   end;
+
+end; -- class MOSAIC

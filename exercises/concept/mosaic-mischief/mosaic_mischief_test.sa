@@ -1,0 +1,98 @@
+class MOSAIC_MISCHIEF_TEST is
+   include EXERCISM_TEST;
+
+   main is
+      class_name("MOSAIC_MISCHIEF");
+
+      -- Task 1
+      test("a tile equals itself", #TILE(1, 2) = #TILE(1, 2), true);
+      test("the corner tile equals itself", #TILE(0, 0) = #TILE(0, 0), true);
+      test("a different row is a different tile",
+           #TILE(1, 2) = #TILE(3, 2), false);
+      test("a different column is a different tile",
+           #TILE(1, 2) = #TILE(1, 3), false);
+      test("row and column are not interchangeable",
+           #TILE(1, 2) = #TILE(2, 1), false);
+      test("a tile is not a number", #TILE(1, 2) = 12, false);
+      test("a tile is not a string", #TILE(1, 2) = "1, 2", false);
+
+      -- Task 2
+      test("equal tiles have equal hashes",
+           #TILE(1, 2).hash = #TILE(1, 2).hash, true);
+      test("the same goes for the far corner",
+           #TILE(3, 3).hash = #TILE(3, 3).hash, true);
+      test("swapping row and column changes the hash",
+           #TILE(1, 2).hash = #TILE(2, 1).hash, false);
+      test("so does swapping them at the edge",
+           #TILE(0, 3).hash = #TILE(3, 0).hash, false);
+
+      hashes ::= #FSET{INT};
+      loop
+         r ::= 0.upto!(3);
+         loop
+            c ::= 0.upto!(3);
+            hashes := hashes.insert(#TILE(r, c).hash);
+         end;
+      end;
+      test("sixteen positions have sixteen hashes", hashes.size, 16);
+
+      -- Task 3
+      floor ::= #MOSAIC;
+      floor.lay(#TILE(0, 0), "red");
+      floor.lay(#TILE(0, 1), "blue");
+      floor.lay(#TILE(1, 0), "yellow");
+      test("a laid tile has its colour", floor.colour_at(#TILE(0, 0)), "red");
+      test("its neighbour has its own",
+           floor.colour_at(#TILE(0, 1)), "blue");
+      test("row and column are told apart",
+           floor.colour_at(#TILE(1, 0)), "yellow");
+      test("nothing laid there yet", floor.colour_at(#TILE(3, 3)), "bare");
+
+      floor.lay(#TILE(0, 0), "green");
+      test("laying over a tile replaces it",
+           floor.colour_at(#TILE(0, 0)), "green");
+      test("and leaves its neighbour alone",
+           floor.colour_at(#TILE(0, 1)), "blue");
+
+      other ::= #MOSAIC;
+      test("another mosaic starts bare",
+           other.colour_at(#TILE(0, 0)), "bare");
+
+      -- Task 4
+      test("no gaps to begin with", floor.gaps, 0);
+      test("nothing stolen yet", floor.is_gap(#TILE(0, 0)), false);
+
+      floor.steal(#TILE(0, 0));
+      test("one tile gone", floor.gaps, 1);
+      test("that position is a gap", floor.is_gap(#TILE(0, 0)), true);
+      test("its neighbour is not", floor.is_gap(#TILE(0, 1)), false);
+
+      floor.steal(#TILE(0, 0));
+      test("a tile cannot be stolen twice", floor.gaps, 1);
+
+      -- The magpie works along the top two rows.
+      loop
+         c ::= 0.upto!(3);
+         floor.steal(#TILE(0, c));
+         floor.steal(#TILE(1, c));
+      end;
+      test("eight tiles gone", floor.gaps, 8);
+      test("the end of the top row is a gap",
+           floor.is_gap(#TILE(0, 3)), true);
+      test("so is the end of the second",
+           floor.is_gap(#TILE(1, 3)), true);
+      test("the third row is untouched",
+           floor.is_gap(#TILE(2, 0)), false);
+      test("and the far corner", floor.is_gap(#TILE(3, 3)), false);
+
+      loop
+         c ::= 0.upto!(3);
+         floor.steal(#TILE(1, c));
+      end;
+      test("stealing the second row again changes nothing", floor.gaps, 8);
+
+      test("the other mosaic lost nothing", other.gaps, 0);
+
+      finish;
+   end;
+end; -- class MOSAIC_MISCHIEF_TEST
