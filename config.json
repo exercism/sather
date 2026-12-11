@@ -1021,6 +1021,22 @@
         "difficulty": 4
       },
       {
+        "slug": "curling",
+        "name": "Curling",
+        "uuid": "56c6520a-d59d-406c-88f4-74443d80caa7",
+        "practices": [
+          "sorting"
+        ],
+        "prerequisites": [
+          "classes-with-state",
+          "exceptions",
+          "lists",
+          "sorting",
+          "string-builders"
+        ],
+        "difficulty": 5
+      },
+      {
         "slug": "resistor-color-tolerance",
         "name": "Resistor Color Ultimate",
         "uuid": "1665a101-7351-434f-bf92-e84820429f3b",

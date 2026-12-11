@@ -1,0 +1,60 @@
+class STONE is
+
+   -- A stone at rest. `x' and `y' are centimetres from the button.
+   -- This class is complete.
+
+   readonly attr team : STR;
+   readonly attr x, y : INT;
+
+   create(team : STR, x, y : INT) : SAME is
+      stone ::= new;
+      stone.team := team;
+      stone.x := x;
+      stone.y := y;
+      return stone;
+   end;
+
+   str : STR is
+      return team + "(" + x + "," + y + ")";
+   end;
+
+end; -- class STONE
+
+class CURLING is
+
+   create(hammer : STR) : SAME is
+      return new;
+   end;
+
+   shot_order(stones : ARRAY{STONE}) : ARRAY{STONE} is
+      return #ARRAY{STONE}(0);
+   end;
+
+   play_end(stones : ARRAY{STONE}) is
+   end;
+
+   score(team : STR) : INT is
+      return 0;
+   end;
+
+   line_score(team : STR) : STR is
+      return "";
+   end;
+
+   hammer : STR is
+      return "";
+   end;
+
+   ends_played : INT is
+      return 0;
+   end;
+
+   is_over : BOOL is
+      return false;
+   end;
+
+   winner : STR is
+      return "";
+   end;
+
+end; -- class CURLING

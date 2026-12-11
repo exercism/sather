@@ -1,0 +1,19 @@
+{
+  "authors": [
+    "keiravillekode"
+  ],
+  "files": {
+    "solution": [
+      "curling.sa"
+    ],
+    "test": [
+      "curling_test.sa"
+    ],
+    "example": [
+      ".meta/example.sa"
+    ]
+  },
+  "blurb": "Score a game of curling, end by end.",
+  "source": "The Rules of Curling, World Curling",
+  "source_url": "https://worldcurling.org/rules/"
+}

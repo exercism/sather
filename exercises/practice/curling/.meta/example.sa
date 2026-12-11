@@ -1,0 +1,141 @@
+class STONE is
+
+   readonly attr team : STR;
+   readonly attr x, y : INT;
+
+   create(team : STR, x, y : INT) : SAME is
+      stone ::= new;
+      stone.team := team;
+      stone.x := x;
+      stone.y := y;
+      return stone;
+   end;
+
+   str : STR is
+      return team + "(" + x + "," + y + ")";
+   end;
+
+end; -- class STONE
+
+class CURLING is
+
+   -- One entry per end played, for each team.
+   private attr red_ends, yellow_ends : FLIST{INT};
+
+   readonly attr hammer : STR;
+
+   create(hammer : STR) : SAME is
+      game ::= new;
+      game.hammer := hammer;
+      return game;
+   end;
+
+   -- Distances are compared squared, so they stay whole numbers and no
+   -- square root is ever taken.
+   private far(stone : STONE) : INT is
+      return stone.x * stone.x + stone.y * stone.y;
+   end;
+
+   private in_house(stone : STONE) : BOOL is
+      -- The 183 cm ring plus the stone's own 14 cm radius.
+      return far(stone) <= 197 * 197;
+   end;
+
+   private nearer(a, b : STONE) : BOOL is
+      return far(a) < far(b);
+   end;
+
+   shot_order(stones : ARRAY{STONE}) : ARRAY{STONE} is
+      kept ::= #FLIST{STONE};
+      loop
+         stone ::= stones.elt!;
+         if in_house(stone) then kept := kept.push(stone); end;
+      end;
+      order ::= #ARRAY{STONE}(kept.size);
+      loop
+         order.set!(kept.elt!);
+      end;
+      order.insertion_sort_by(bind(nearer(_, _)));
+      return order;
+   end;
+
+   private other(team : STR) : STR is
+      if team = "red" then return "yellow"; end;
+      return "red";
+   end;
+
+   play_end(stones : ARRAY{STONE}) is
+      if is_over then raise "game over"; end;
+      order ::= shot_order(stones);
+      scorer ::= "";
+      points ::= 0;
+      if order.size > 0 then
+         scorer := order[0].team;
+         -- The other team's nearest stone is the bar to get under. With
+         -- none in the house, every one of the scorer's stones counts.
+         bar ::= 197 * 197 + 1;
+         loop
+            stone ::= order.elt!;
+            if stone.team /= scorer then
+               bar := far(stone);
+               break!;
+            end;
+         end;
+         loop
+            stone ::= order.elt!;
+            if stone.team = scorer and far(stone) < bar then
+               points := points + 1;
+            end;
+         end;
+      end;
+      red_points ::= 0;
+      yellow_points ::= 0;
+      if points > 0 then
+         if scorer = "red" then red_points := points;
+         else yellow_points := points;
+         end;
+         hammer := other(scorer);
+      end;
+      red_ends := red_ends.push(red_points);
+      yellow_ends := yellow_ends.push(yellow_points);
+   end;
+
+   private ends_of(team : STR) : FLIST{INT} is
+      if team = "red" then return red_ends; end;
+      return yellow_ends;
+   end;
+
+   score(team : STR) : INT is
+      total ::= 0;
+      loop
+         total := total + ends_of(team).elt!;
+      end;
+      return total;
+   end;
+
+   line_score(team : STR) : STR is
+      line ::= #FSTR;
+      loop
+         place ::= 1.up!;
+         points ::= ends_of(team).elt!;
+         if place > 1 then line := line + " "; end;
+         line := line + points.str;
+      end;
+      return line.str;
+   end;
+
+   ends_played : INT is
+      return red_ends.size;
+   end;
+
+   is_over : BOOL is
+      return ends_played >= 10 and score("red") /= score("yellow");
+   end;
+
+   winner : STR is
+      if ~is_over then raise "game not over"; end;
+      if score("red") > score("yellow") then return "red"; end;
+      return "yellow";
+   end;
+
+end; -- class CURLING

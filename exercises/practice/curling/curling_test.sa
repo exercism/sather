@@ -1,0 +1,168 @@
+class CURLING_TEST is
+   include EXERCISM_TEST;
+
+   private show(stones : ARRAY{STONE}) : STR is
+      -- The stones in order, with a space between each.
+      line ::= "";
+      loop
+         stone ::= stones.elt!;
+         if line.size > 0 then line := line + " "; end;
+         line := line + stone.str;
+      end;
+      return line;
+   end;
+
+   private button(team : STR) : ARRAY{STONE} is
+      -- An end with one stone, on the button.
+      return |#STONE(team, 0, 0)|;
+   end;
+
+   private blank : ARRAY{STONE} is
+      -- An end with nothing in the house.
+      return #ARRAY{STONE}(0);
+   end;
+
+   main is
+      class_name("CURLING");
+
+      -- A new game
+      game_1 ::= #CURLING("red");
+      test("a new game has no score for red", game_1.score("red"), 0);
+      test("a new game has no score for yellow", game_1.score("yellow"), 0);
+      test("a new game has played no ends", game_1.ends_played, 0);
+      test("a new game has an empty line score", game_1.line_score("red"), "");
+      test("a new game is not over", game_1.is_over, false);
+      test("the hammer starts where it was given", game_1.hammer, "red");
+      test("the hammer can start with yellow", #CURLING("yellow").hammer, "yellow");
+
+      game_2 ::= #CURLING("red");
+      protect
+         seen_2 ::= game_2.winner;
+         test("a new game has no winner", "no exception raised", "game not over");
+      when $STR then
+         test("a new game has no winner", exception.str, "game not over");
+      end;
+
+      -- Shot order
+      rules ::= #CURLING("red");
+      test("an empty house has no shot order", show(rules.shot_order(blank)), "");
+      test("one stone on the button", show(rules.shot_order(button("red"))), "red(0,0)");
+
+      mixed : ARRAY{STONE} := |#STONE("yellow", 0, 60), #STONE("red", 30, 40), #STONE("red", -10, 0)|;
+      test("stones are ordered nearest the button first", show(rules.shot_order(mixed)), "red(-10,0) red(30,40) yellow(0,60)");
+      test("the stones handed in are left as they were", show(mixed), "yellow(0,60) red(30,40) red(-10,0)");
+
+      edge : ARRAY{STONE} := |#STONE("red", 198, 0), #STONE("yellow", 197, 0), #STONE("red", 140, 140), #STONE("yellow", -139, -139)|;
+      test("stones outside the house are left out", show(rules.shot_order(edge)), "yellow(-139,-139) yellow(197,0)");
+
+      -- Scoring an end
+      game_3 ::= #CURLING("red");
+      game_3.play_end(button("yellow"));
+      test("a stone on the button scores one", game_3.score("yellow"), 1);
+      test("the other team scores nothing", game_3.score("red"), 0);
+
+      game_4 ::= #CURLING("red");
+      game_4.play_end(|#STONE("red", 10, 0), #STONE("red", 0, -20), #STONE("yellow", 30, 30), #STONE("red", 50, 50)|);
+      test("every stone nearer than the other team's nearest counts", game_4.score("red"), 2);
+      test("only one team scores in an end", game_4.score("yellow"), 0);
+
+      game_5 ::= #CURLING("red");
+      game_5.play_end(|#STONE("red", 10, 0), #STONE("yellow", 0, 20), #STONE("red", 30, 0)|);
+      test("the other team's stone cuts the count", game_5.score("red"), 1);
+
+      game_6 ::= #CURLING("red");
+      game_6.play_end(|#STONE("red", 10, 0), #STONE("yellow", 0, 200), #STONE("red", 100, 0)|);
+      test("a stone outside the house does not cut the count", game_6.score("red"), 2);
+
+      game_7 ::= #CURLING("red");
+      game_7.play_end(|#STONE("yellow", 0, -197)|);
+      test("a stone just touching the house scores", game_7.score("yellow"), 1);
+
+      game_8 ::= #CURLING("red");
+      game_8.play_end(|#STONE("red", 0, 198), #STONE("yellow", 150, 150)|);
+      test("stones outside the house score nothing for red", game_8.score("red"), 0);
+      test("stones outside the house score nothing for yellow", game_8.score("yellow"), 0);
+      test("a blank end is still an end", game_8.ends_played, 1);
+
+      game_9 ::= #CURLING("red");
+      game_9.play_end(|#STONE("red", 30, 40), #STONE("yellow", -50, 0), #STONE("red", 60, 0)|);
+      test("level nearest stones score nothing for red", game_9.score("red"), 0);
+      test("level nearest stones score nothing for yellow", game_9.score("yellow"), 0);
+
+      game_10 ::= #CURLING("red");
+      game_10.play_end(|#STONE("red", 10, 0), #STONE("red", 0, 50), #STONE("yellow", -50, 0)|);
+      test("a stone level with the other team's nearest does not count", game_10.score("red"), 1);
+
+      game_11 ::= #CURLING("red");
+      game_11.play_end(|#STONE("yellow", 0, 10), #STONE("yellow", 20, 0), #STONE("yellow", 0, -30), #STONE("yellow", -40, 0), #STONE("yellow", 50, 0), #STONE("yellow", 0, 60), #STONE("yellow", 70, 0), #STONE("yellow", 0, -80)|);
+      test("all eight stones can count", game_11.score("yellow"), 8);
+
+      -- The hammer
+      game_12 ::= #CURLING("red");
+      game_12.play_end(button("red"));
+      test("the team that scores loses the hammer", game_12.hammer, "yellow");
+      game_12.play_end(button("yellow"));
+      test("and gets it back when the other team scores", game_12.hammer, "red");
+      game_12.play_end(blank);
+      test("a blank end leaves the hammer where it was", game_12.hammer, "red");
+      game_12.play_end(button("yellow"));
+      test("a team scoring without the hammer does not gain it", game_12.hammer, "red");
+
+      -- The line score
+      game_13 ::= #CURLING("yellow");
+      game_13.play_end(|#STONE("red", 10, 0), #STONE("red", 0, -20)|);
+      game_13.play_end(blank);
+      game_13.play_end(button("yellow"));
+      game_13.play_end(button("red"));
+      test("red's line score has one entry per end", game_13.line_score("red"), "2 0 0 1");
+      test("yellow's line score has one entry per end", game_13.line_score("yellow"), "0 0 1 0");
+      test("red's score is the total of its ends", game_13.score("red"), 3);
+      test("yellow's score is the total of its ends", game_13.score("yellow"), 1);
+      test("four ends have been played", game_13.ends_played, 4);
+      test("the game is not over after four ends", game_13.is_over, false);
+
+      -- Finishing
+      game_14 ::= #CURLING("red");
+      loop 9.times!; game_14.play_end(button("red")); end;
+      test("nine ends are not a game", game_14.is_over, false);
+      protect
+         seen_14 ::= game_14.winner;
+         test("there is no winner after nine ends", "no exception raised", "game not over");
+      when $STR then
+         test("there is no winner after nine ends", exception.str, "game not over");
+      end;
+      game_14.play_end(button("yellow"));
+      test("the game is over after ten ends", game_14.is_over, true);
+      test("ten ends have been played", game_14.ends_played, 10);
+      test("the team with more points wins", game_14.winner, "red");
+      test("the final line score", game_14.line_score("red"), "1 1 1 1 1 1 1 1 1 0");
+      protect
+         game_14.play_end(button("yellow"));
+         test("no end can be played after the game is over", "no exception raised", "game over");
+      when $STR then
+         test("no end can be played after the game is over", exception.str, "game over");
+      end;
+      test("the refused end is not counted", game_14.ends_played, 10);
+
+      -- Extra ends
+      game_15 ::= #CURLING("red");
+      loop 5.times!; game_15.play_end(button("red")); end;
+      loop 5.times!; game_15.play_end(button("yellow")); end;
+      test("level after ten ends is not over", game_15.is_over, false);
+      protect
+         seen_15 ::= game_15.winner;
+         test("a level game has no winner yet", "no exception raised", "game not over");
+      when $STR then
+         test("a level game has no winner yet", exception.str, "game not over");
+      end;
+      game_15.play_end(blank);
+      test("a blank extra end settles nothing", game_15.is_over, false);
+      test("the extra end is counted", game_15.ends_played, 11);
+      game_15.play_end(button("yellow"));
+      test("the first score in an extra end finishes the game", game_15.is_over, true);
+      test("and decides the winner", game_15.winner, "yellow");
+      test("the line score runs past ten ends", game_15.line_score("yellow"), "0 0 0 0 0 1 1 1 1 1 0 1");
+
+      finish;
+   end;
+end; -- class CURLING_TEST
