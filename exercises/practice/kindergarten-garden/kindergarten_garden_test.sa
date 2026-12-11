@@ -1,0 +1,60 @@
+class KINDERGARTEN_GARDEN_TEST is
+   include EXERCISM_TEST;
+
+   main is
+      class_name("KINDERGARTEN_GARDEN");
+
+      expected_1 : ARRAY{STR} := |"radishes", "clover", "grass", "grass"|;
+      test("partial garden - garden with single student", KINDERGARTEN_GARDEN::plants("RC\nGG", "Alice").str, expected_1.str);
+
+      expected_2 : ARRAY{STR} := |"violets", "clover", "radishes", "clover"|;
+      test("partial garden - different garden with single student", KINDERGARTEN_GARDEN::plants("VC\nRC", "Alice").str, expected_2.str);
+
+      expected_3 : ARRAY{STR} := |"clover", "grass", "radishes", "clover"|;
+      test("partial garden - garden with two students", KINDERGARTEN_GARDEN::plants("VVCG\nVVRC", "Bob").str, expected_3.str);
+
+      expected_4 : ARRAY{STR} := |"clover", "clover", "clover", "clover"|;
+      test("partial garden - multiple students for the same garden with three students - second student's garden", KINDERGARTEN_GARDEN::plants("VVCCGG\nVVCCGG", "Bob").str, expected_4.str);
+
+      expected_5 : ARRAY{STR} := |"grass", "grass", "grass", "grass"|;
+      test("partial garden - multiple students for the same garden with three students - third student's garden", KINDERGARTEN_GARDEN::plants("VVCCGG\nVVCCGG", "Charlie").str, expected_5.str);
+
+      expected_6 : ARRAY{STR} := |"violets", "radishes", "violets", "radishes"|;
+      test("full garden - for Alice, first student's garden", KINDERGARTEN_GARDEN::plants("VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV", "Alice").str, expected_6.str);
+
+      expected_7 : ARRAY{STR} := |"clover", "grass", "clover", "clover"|;
+      test("full garden - for Bob, second student's garden", KINDERGARTEN_GARDEN::plants("VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV", "Bob").str, expected_7.str);
+
+      expected_8 : ARRAY{STR} := |"violets", "violets", "clover", "grass"|;
+      test("full garden - for Charlie", KINDERGARTEN_GARDEN::plants("VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV", "Charlie").str, expected_8.str);
+
+      expected_9 : ARRAY{STR} := |"radishes", "violets", "clover", "radishes"|;
+      test("full garden - for David", KINDERGARTEN_GARDEN::plants("VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV", "David").str, expected_9.str);
+
+      expected_10 : ARRAY{STR} := |"clover", "grass", "radishes", "grass"|;
+      test("full garden - for Eve", KINDERGARTEN_GARDEN::plants("VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV", "Eve").str, expected_10.str);
+
+      expected_11 : ARRAY{STR} := |"grass", "clover", "violets", "clover"|;
+      test("full garden - for Fred", KINDERGARTEN_GARDEN::plants("VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV", "Fred").str, expected_11.str);
+
+      expected_12 : ARRAY{STR} := |"clover", "grass", "grass", "clover"|;
+      test("full garden - for Ginny", KINDERGARTEN_GARDEN::plants("VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV", "Ginny").str, expected_12.str);
+
+      expected_13 : ARRAY{STR} := |"violets", "radishes", "radishes", "violets"|;
+      test("full garden - for Harriet", KINDERGARTEN_GARDEN::plants("VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV", "Harriet").str, expected_13.str);
+
+      expected_14 : ARRAY{STR} := |"grass", "clover", "violets", "clover"|;
+      test("full garden - for Ileana", KINDERGARTEN_GARDEN::plants("VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV", "Ileana").str, expected_14.str);
+
+      expected_15 : ARRAY{STR} := |"violets", "clover", "violets", "grass"|;
+      test("full garden - for Joseph", KINDERGARTEN_GARDEN::plants("VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV", "Joseph").str, expected_15.str);
+
+      expected_16 : ARRAY{STR} := |"grass", "clover", "clover", "grass"|;
+      test("full garden - for Kincaid, second to last student's garden", KINDERGARTEN_GARDEN::plants("VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV", "Kincaid").str, expected_16.str);
+
+      expected_17 : ARRAY{STR} := |"grass", "violets", "clover", "violets"|;
+      test("full garden - for Larry, last student's garden", KINDERGARTEN_GARDEN::plants("VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV", "Larry").str, expected_17.str);
+
+      finish;
+   end;
+end; -- class KINDERGARTEN_GARDEN_TEST

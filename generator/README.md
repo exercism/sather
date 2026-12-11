@@ -119,6 +119,7 @@ The statement macros emit whole, indented lines, so call them at the start of a 
 | `m.test_error(case, call, returns=false)`   | the same, for a call that returns no value                                                  |
 | `m.test_any_error(case, call)`              | a `protect` block expecting `call` to raise any STR, whatever its message                   |
 | `m.map_str()`                               | a `map_str(FMAP{CHAR,INT}) : STR` helper routine, for `m.begin()`'s call block              |
+| `m.map_str("STR")`                          | the same helper for an `FMAP{STR,INT}`                                                      |
 
 ## Track-specific cases
 

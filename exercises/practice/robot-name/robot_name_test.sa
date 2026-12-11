@@ -1,0 +1,89 @@
+class ROBOT_NAME_TEST is
+   include EXERCISM_TEST;
+
+   private well_formed(name : STR) : BOOL is
+      -- Two capital letters, then three digits.
+      if void(name) or name.size /= 5 then return false end;
+      loop
+         i ::= 0.upto!(4);
+         c ::= name[i];
+         if i < 2 then
+            if c < 'A' or c > 'Z' then return false end;
+         elsif ~c.is_digit then
+            return false;
+         end;
+      end;
+      return true;
+   end;
+
+   private text(name : STR) : STR is
+      -- A name that is safe to compare and to keep in a set.
+      if void(name) then return "<void>" end;
+      return name;
+   end;
+
+   main is
+      class_name("ROBOT_NAME");
+
+      ROBOT_NAME::forget_all;
+      first ::= #ROBOT_NAME;
+      test("a name is two capital letters then three digits",
+           well_formed(first.name), true);
+      earlier ::= text(first.name);
+      test("a robot keeps its name", text(first.name), earlier);
+
+      second ::= #ROBOT_NAME;
+      test("a second robot has a well formed name",
+           well_formed(second.name), true);
+      test("two robots have different names",
+           text(second.name) /= text(first.name), true);
+
+      ROBOT_NAME::forget_all;
+      wiped ::= #ROBOT_NAME;
+      bystander ::= #ROBOT_NAME;
+      before ::= text(wiped.name);
+      untouched ::= text(bystander.name);
+      wiped.reset;
+      test("a reset robot has a well formed name",
+           well_formed(wiped.name), true);
+      test("a reset robot has a new name", text(wiped.name) /= before, true);
+      test("a reset robot keeps its new name",
+           text(wiped.name), text(wiped.name));
+      test("resetting one robot leaves another alone",
+           text(bystander.name), untouched);
+
+      -- With 676,000 names to choose from, five thousand chosen at random
+      -- would almost certainly include a repeat.
+      ROBOT_NAME::forget_all;
+      seen ::= #FSET{STR};
+      all_well_formed ::= true;
+      loop
+         5000.times!;
+         robot ::= #ROBOT_NAME;
+         if ~well_formed(robot.name) then all_well_formed := false end;
+         seen := seen.insert(text(robot.name));
+      end;
+      test("five thousand robots all have well formed names",
+           all_well_formed, true);
+      test("five thousand robots all have different names", seen.size, 5000);
+
+      ROBOT_NAME::forget_all;
+      wanderer ::= #ROBOT_NAME;
+      worn ::= #FSET{STR};
+      worn := worn.insert(text(wanderer.name));
+      loop
+         5000.times!;
+         wanderer.reset;
+         worn := worn.insert(text(wanderer.name));
+      end;
+      test("a robot reset five thousand times never repeats a name",
+           worn.size, 5001);
+
+      ROBOT_NAME::forget_all;
+      latest ::= #ROBOT_NAME;
+      test("robots can still be made after the names are forgotten",
+           well_formed(latest.name), true);
+
+      finish;
+   end;
+end; -- class ROBOT_NAME_TEST

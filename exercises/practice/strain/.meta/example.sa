@@ -1,0 +1,30 @@
+class STRAIN{T} is
+
+   -- Nothing here asks anything of T: the predicate is the only thing
+   -- that looks inside an element.
+
+   private strained(list : ARRAY{T}, predicate : ROUT{T}:BOOL,
+                    wanted : BOOL) : ARRAY{T} is
+      -- The elements for which the predicate answers `wanted', in order.
+      found ::= #FLIST{T};
+      loop
+         element ::= list.elt!;
+         if predicate.call(element) = wanted then
+            found := found.push(element);
+         end;
+      end;
+      -- as_array on a void list answers void, so the array is built here.
+      res ::= #ARRAY{T}(found.size);
+      loop res.set!(found.elt!) end;
+      return res;
+   end;
+
+   keep(list : ARRAY{T}, predicate : ROUT{T}:BOOL) : ARRAY{T} is
+      return strained(list, predicate, true);
+   end;
+
+   discard(list : ARRAY{T}, predicate : ROUT{T}:BOOL) : ARRAY{T} is
+      return strained(list, predicate, false);
+   end;
+
+end; -- class STRAIN{T}

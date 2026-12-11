@@ -89,17 +89,18 @@ end; -- class {{ test_class }}
 {% endmacro %}
 
 {#
-  map_str(): a helper routine for the class, to be placed with
+  map_str(key="CHAR"): a helper routine for the class, to be placed with
   {% call m.begin() %}{{ m.map_str() }}{% endcall %}. It renders an
   FMAP{CHAR,INT} as "key=value" pairs in ascending key order, joined by
   commas, so a result can be compared with `expected | map_str | sa_str`.
+  Pass key="STR" for an FMAP{STR,INT}.
 #}
-{% macro map_str() %}
-   private map_str(m : FMAP{CHAR,INT}) : STR is
+{% macro map_str(key="CHAR") %}
+   private map_str(m : FMAP{{ "{" ~ key }},INT}) : STR is
       -- Keys ascending, "key=value" joined by commas. FMAP iterates in
       -- hash order, which is not comparable.
       if void(m) or m.size = 0 then return "" end;
-      keys : ARRAY{CHAR} := #ARRAY{CHAR}(m.size);
+      keys : ARRAY{{ "{" ~ key ~ "}" }} := #ARRAY{{ "{" ~ key ~ "}" }}(m.size);
       i ::= 0;
       loop
          p ::= m.pair!;

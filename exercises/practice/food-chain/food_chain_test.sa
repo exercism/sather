@@ -1,0 +1,155 @@
+class FOOD_CHAIN_TEST is
+   include EXERCISM_TEST;
+
+   main is
+      class_name("FOOD_CHAIN");
+
+      expected_1 : ARRAY{STR} := |
+         "I know an old lady who swallowed a fly.",
+         "I don't know why she swallowed the fly. Perhaps she'll die."
+      |;
+      test("fly", FOOD_CHAIN::recite(1, 1).str, expected_1.str);
+
+      expected_2 : ARRAY{STR} := |
+         "I know an old lady who swallowed a spider.",
+         "It wriggled and jiggled and tickled inside her.",
+         "She swallowed the spider to catch the fly.",
+         "I don't know why she swallowed the fly. Perhaps she'll die."
+      |;
+      test("spider", FOOD_CHAIN::recite(2, 2).str, expected_2.str);
+
+      expected_3 : ARRAY{STR} := |
+         "I know an old lady who swallowed a bird.",
+         "How absurd to swallow a bird!",
+         "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.",
+         "She swallowed the spider to catch the fly.",
+         "I don't know why she swallowed the fly. Perhaps she'll die."
+      |;
+      test("bird", FOOD_CHAIN::recite(3, 3).str, expected_3.str);
+
+      expected_4 : ARRAY{STR} := |
+         "I know an old lady who swallowed a cat.",
+         "Imagine that, to swallow a cat!",
+         "She swallowed the cat to catch the bird.",
+         "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.",
+         "She swallowed the spider to catch the fly.",
+         "I don't know why she swallowed the fly. Perhaps she'll die."
+      |;
+      test("cat", FOOD_CHAIN::recite(4, 4).str, expected_4.str);
+
+      expected_5 : ARRAY{STR} := |
+         "I know an old lady who swallowed a dog.",
+         "What a hog, to swallow a dog!",
+         "She swallowed the dog to catch the cat.",
+         "She swallowed the cat to catch the bird.",
+         "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.",
+         "She swallowed the spider to catch the fly.",
+         "I don't know why she swallowed the fly. Perhaps she'll die."
+      |;
+      test("dog", FOOD_CHAIN::recite(5, 5).str, expected_5.str);
+
+      expected_6 : ARRAY{STR} := |
+         "I know an old lady who swallowed a goat.",
+         "Just opened her throat and swallowed a goat!",
+         "She swallowed the goat to catch the dog.",
+         "She swallowed the dog to catch the cat.",
+         "She swallowed the cat to catch the bird.",
+         "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.",
+         "She swallowed the spider to catch the fly.",
+         "I don't know why she swallowed the fly. Perhaps she'll die."
+      |;
+      test("goat", FOOD_CHAIN::recite(6, 6).str, expected_6.str);
+
+      expected_7 : ARRAY{STR} := |
+         "I know an old lady who swallowed a cow.",
+         "I don't know how she swallowed a cow!",
+         "She swallowed the cow to catch the goat.",
+         "She swallowed the goat to catch the dog.",
+         "She swallowed the dog to catch the cat.",
+         "She swallowed the cat to catch the bird.",
+         "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.",
+         "She swallowed the spider to catch the fly.",
+         "I don't know why she swallowed the fly. Perhaps she'll die."
+      |;
+      test("cow", FOOD_CHAIN::recite(7, 7).str, expected_7.str);
+
+      expected_8 : ARRAY{STR} := |
+         "I know an old lady who swallowed a horse.",
+         "She's dead, of course!"
+      |;
+      test("horse", FOOD_CHAIN::recite(8, 8).str, expected_8.str);
+
+      expected_9 : ARRAY{STR} := |
+         "I know an old lady who swallowed a fly.",
+         "I don't know why she swallowed the fly. Perhaps she'll die.",
+         "",
+         "I know an old lady who swallowed a spider.",
+         "It wriggled and jiggled and tickled inside her.",
+         "She swallowed the spider to catch the fly.",
+         "I don't know why she swallowed the fly. Perhaps she'll die.",
+         "",
+         "I know an old lady who swallowed a bird.",
+         "How absurd to swallow a bird!",
+         "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.",
+         "She swallowed the spider to catch the fly.",
+         "I don't know why she swallowed the fly. Perhaps she'll die."
+      |;
+      test("multiple verses", FOOD_CHAIN::recite(1, 3).str, expected_9.str);
+
+      expected_10 : ARRAY{STR} := |
+         "I know an old lady who swallowed a fly.",
+         "I don't know why she swallowed the fly. Perhaps she'll die.",
+         "",
+         "I know an old lady who swallowed a spider.",
+         "It wriggled and jiggled and tickled inside her.",
+         "She swallowed the spider to catch the fly.",
+         "I don't know why she swallowed the fly. Perhaps she'll die.",
+         "",
+         "I know an old lady who swallowed a bird.",
+         "How absurd to swallow a bird!",
+         "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.",
+         "She swallowed the spider to catch the fly.",
+         "I don't know why she swallowed the fly. Perhaps she'll die.",
+         "",
+         "I know an old lady who swallowed a cat.",
+         "Imagine that, to swallow a cat!",
+         "She swallowed the cat to catch the bird.",
+         "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.",
+         "She swallowed the spider to catch the fly.",
+         "I don't know why she swallowed the fly. Perhaps she'll die.",
+         "",
+         "I know an old lady who swallowed a dog.",
+         "What a hog, to swallow a dog!",
+         "She swallowed the dog to catch the cat.",
+         "She swallowed the cat to catch the bird.",
+         "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.",
+         "She swallowed the spider to catch the fly.",
+         "I don't know why she swallowed the fly. Perhaps she'll die.",
+         "",
+         "I know an old lady who swallowed a goat.",
+         "Just opened her throat and swallowed a goat!",
+         "She swallowed the goat to catch the dog.",
+         "She swallowed the dog to catch the cat.",
+         "She swallowed the cat to catch the bird.",
+         "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.",
+         "She swallowed the spider to catch the fly.",
+         "I don't know why she swallowed the fly. Perhaps she'll die.",
+         "",
+         "I know an old lady who swallowed a cow.",
+         "I don't know how she swallowed a cow!",
+         "She swallowed the cow to catch the goat.",
+         "She swallowed the goat to catch the dog.",
+         "She swallowed the dog to catch the cat.",
+         "She swallowed the cat to catch the bird.",
+         "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.",
+         "She swallowed the spider to catch the fly.",
+         "I don't know why she swallowed the fly. Perhaps she'll die.",
+         "",
+         "I know an old lady who swallowed a horse.",
+         "She's dead, of course!"
+      |;
+      test("full song", FOOD_CHAIN::recite(1, 8).str, expected_10.str);
+
+      finish;
+   end;
+end; -- class FOOD_CHAIN_TEST

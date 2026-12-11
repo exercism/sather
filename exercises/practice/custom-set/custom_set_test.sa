@@ -1,0 +1,226 @@
+class CUSTOM_SET_TEST is
+   include EXERCISM_TEST;
+
+   main is
+      class_name("CUSTOM_SET");
+
+      test("Returns true if the set contains no elements - sets with no elements are empty", #CUSTOM_SET{INT}(#ARRAY{INT}(0)).is_empty, true);
+
+      test("Returns true if the set contains no elements - sets with elements are not empty", #CUSTOM_SET{INT}(|1|).is_empty, false);
+
+      test("Sets can report if they contain an element - nothing is contained in an empty set", #CUSTOM_SET{INT}(#ARRAY{INT}(0)).contains(1), false);
+
+      test("Sets can report if they contain an element - when the element is in the set", #CUSTOM_SET{INT}(|1, 2, 3|).contains(1), true);
+
+      test("Sets can report if they contain an element - when the element is not in the set", #CUSTOM_SET{INT}(|1, 2, 3|).contains(4), false);
+
+      test("A set is a subset if all of its elements are contained in the other set - empty set is a subset of another empty set", #CUSTOM_SET{INT}(#ARRAY{INT}(0)).is_subset_of(#CUSTOM_SET{INT}(#ARRAY{INT}(0))), true);
+
+      test("A set is a subset if all of its elements are contained in the other set - empty set is a subset of non-empty set", #CUSTOM_SET{INT}(#ARRAY{INT}(0)).is_subset_of(#CUSTOM_SET{INT}(|1|)), true);
+
+      test("A set is a subset if all of its elements are contained in the other set - non-empty set is not a subset of empty set", #CUSTOM_SET{INT}(|1|).is_subset_of(#CUSTOM_SET{INT}(#ARRAY{INT}(0))), false);
+
+      test("A set is a subset if all of its elements are contained in the other set - set is a subset of set with exact same elements", #CUSTOM_SET{INT}(|1, 2, 3|).is_subset_of(#CUSTOM_SET{INT}(|1, 2, 3|)), true);
+
+      test("A set is a subset if all of its elements are contained in the other set - set is a subset of larger set with same elements", #CUSTOM_SET{INT}(|1, 2, 3|).is_subset_of(#CUSTOM_SET{INT}(|4, 1, 2, 3|)), true);
+
+      test("A set is a subset if all of its elements are contained in the other set - set is not a subset of set that does not contain its elements", #CUSTOM_SET{INT}(|1, 2, 3|).is_subset_of(#CUSTOM_SET{INT}(|4, 1, 3|)), false);
+
+      test("Sets are disjoint if they share no elements - the empty set is disjoint with itself", #CUSTOM_SET{INT}(#ARRAY{INT}(0)).is_disjoint_from(#CUSTOM_SET{INT}(#ARRAY{INT}(0))), true);
+
+      test("Sets are disjoint if they share no elements - empty set is disjoint with non-empty set", #CUSTOM_SET{INT}(#ARRAY{INT}(0)).is_disjoint_from(#CUSTOM_SET{INT}(|1|)), true);
+
+      test("Sets are disjoint if they share no elements - non-empty set is disjoint with empty set", #CUSTOM_SET{INT}(|1|).is_disjoint_from(#CUSTOM_SET{INT}(#ARRAY{INT}(0))), true);
+
+      test("Sets are disjoint if they share no elements - sets are not disjoint if they share an element", #CUSTOM_SET{INT}(|1, 2|).is_disjoint_from(#CUSTOM_SET{INT}(|2, 3|)), false);
+
+      test("Sets are disjoint if they share no elements - sets are disjoint if they share no elements", #CUSTOM_SET{INT}(|1, 2|).is_disjoint_from(#CUSTOM_SET{INT}(|3, 4|)), true);
+
+      test("Sets with the same elements are equal - empty sets are equal", #CUSTOM_SET{INT}(#ARRAY{INT}(0)) = #CUSTOM_SET{INT}(#ARRAY{INT}(0)), true);
+
+      test("Sets with the same elements are equal - empty set is not equal to non-empty set", #CUSTOM_SET{INT}(#ARRAY{INT}(0)) = #CUSTOM_SET{INT}(|1, 2, 3|), false);
+
+      test("Sets with the same elements are equal - non-empty set is not equal to empty set", #CUSTOM_SET{INT}(|1, 2, 3|) = #CUSTOM_SET{INT}(#ARRAY{INT}(0)), false);
+
+      test("Sets with the same elements are equal - sets with the same elements are equal", #CUSTOM_SET{INT}(|1, 2|) = #CUSTOM_SET{INT}(|2, 1|), true);
+
+      test("Sets with the same elements are equal - sets with different elements are not equal", #CUSTOM_SET{INT}(|1, 2, 3|) = #CUSTOM_SET{INT}(|1, 2, 4|), false);
+
+      test("Sets with the same elements are equal - set is not equal to larger set with same elements", #CUSTOM_SET{INT}(|1, 2, 3|) = #CUSTOM_SET{INT}(|1, 2, 3, 4|), false);
+
+      test("Sets with the same elements are equal - set is equal to a set constructed from an array with duplicates", #CUSTOM_SET{INT}(|1|) = #CUSTOM_SET{INT}(|1, 1|), true);
+
+      set_24 ::= #CUSTOM_SET{INT}(#ARRAY{INT}(0));
+      set_24.add(3);
+      test("Unique elements can be added to a set - add to empty set", set_24 = #CUSTOM_SET{INT}(|3|), true);
+
+      set_25 ::= #CUSTOM_SET{INT}(|1, 2, 4|);
+      set_25.add(3);
+      test("Unique elements can be added to a set - add to non-empty set", set_25 = #CUSTOM_SET{INT}(|1, 2, 3, 4|), true);
+
+      set_26 ::= #CUSTOM_SET{INT}(|1, 2, 3|);
+      set_26.add(3);
+      test("Unique elements can be added to a set - adding an existing element does not change the set", set_26 = #CUSTOM_SET{INT}(|1, 2, 3|), true);
+
+      set_27 ::= #CUSTOM_SET{INT}(#ARRAY{INT}(0)).intersection(#CUSTOM_SET{INT}(#ARRAY{INT}(0)));
+      test("Intersection returns a set of all shared elements - intersection of two empty sets is an empty set", set_27 = #CUSTOM_SET{INT}(#ARRAY{INT}(0)), true);
+
+      set_28 ::= #CUSTOM_SET{INT}(#ARRAY{INT}(0)).intersection(#CUSTOM_SET{INT}(|3, 2, 5|));
+      test("Intersection returns a set of all shared elements - intersection of an empty set and non-empty set is an empty set", set_28 = #CUSTOM_SET{INT}(#ARRAY{INT}(0)), true);
+
+      set_29 ::= #CUSTOM_SET{INT}(|1, 2, 3, 4|).intersection(#CUSTOM_SET{INT}(#ARRAY{INT}(0)));
+      test("Intersection returns a set of all shared elements - intersection of a non-empty set and an empty set is an empty set", set_29 = #CUSTOM_SET{INT}(#ARRAY{INT}(0)), true);
+
+      set_30 ::= #CUSTOM_SET{INT}(|1, 2, 3|).intersection(#CUSTOM_SET{INT}(|4, 5, 6|));
+      test("Intersection returns a set of all shared elements - intersection of two sets with no shared elements is an empty set", set_30 = #CUSTOM_SET{INT}(#ARRAY{INT}(0)), true);
+
+      set_31 ::= #CUSTOM_SET{INT}(|1, 2, 3, 4|).intersection(#CUSTOM_SET{INT}(|3, 2, 5|));
+      test("Intersection returns a set of all shared elements - intersection of two sets with shared elements is a set of the shared elements", set_31 = #CUSTOM_SET{INT}(|2, 3|), true);
+
+      set_32 ::= #CUSTOM_SET{INT}(#ARRAY{INT}(0)).difference(#CUSTOM_SET{INT}(#ARRAY{INT}(0)));
+      test("Difference (or Complement) of a set is a set of all elements that are only in the first set - difference of two empty sets is an empty set", set_32 = #CUSTOM_SET{INT}(#ARRAY{INT}(0)), true);
+
+      set_33 ::= #CUSTOM_SET{INT}(#ARRAY{INT}(0)).difference(#CUSTOM_SET{INT}(|3, 2, 5|));
+      test("Difference (or Complement) of a set is a set of all elements that are only in the first set - difference of empty set and non-empty set is an empty set", set_33 = #CUSTOM_SET{INT}(#ARRAY{INT}(0)), true);
+
+      set_34 ::= #CUSTOM_SET{INT}(|1, 2, 3, 4|).difference(#CUSTOM_SET{INT}(#ARRAY{INT}(0)));
+      test("Difference (or Complement) of a set is a set of all elements that are only in the first set - difference of a non-empty set and an empty set is the non-empty set", set_34 = #CUSTOM_SET{INT}(|1, 2, 3, 4|), true);
+
+      set_35 ::= #CUSTOM_SET{INT}(|3, 2, 1|).difference(#CUSTOM_SET{INT}(|2, 4|));
+      test("Difference (or Complement) of a set is a set of all elements that are only in the first set - difference of two non-empty sets is a set of elements that are only in the first set", set_35 = #CUSTOM_SET{INT}(|1, 3|), true);
+
+      set_36 ::= #CUSTOM_SET{INT}(|1, 1|).difference(#CUSTOM_SET{INT}(|1|));
+      test("Difference (or Complement) of a set is a set of all elements that are only in the first set - difference removes all duplicates in the first set", set_36 = #CUSTOM_SET{INT}(#ARRAY{INT}(0)), true);
+
+      set_37 ::= #CUSTOM_SET{INT}(#ARRAY{INT}(0)).union(#CUSTOM_SET{INT}(#ARRAY{INT}(0)));
+      test("Union returns a set of all elements in either set - union of empty sets is an empty set", set_37 = #CUSTOM_SET{INT}(#ARRAY{INT}(0)), true);
+
+      set_38 ::= #CUSTOM_SET{INT}(#ARRAY{INT}(0)).union(#CUSTOM_SET{INT}(|2|));
+      test("Union returns a set of all elements in either set - union of an empty set and non-empty set is the non-empty set", set_38 = #CUSTOM_SET{INT}(|2|), true);
+
+      set_39 ::= #CUSTOM_SET{INT}(|1, 3|).union(#CUSTOM_SET{INT}(#ARRAY{INT}(0)));
+      test("Union returns a set of all elements in either set - union of a non-empty set and empty set is the non-empty set", set_39 = #CUSTOM_SET{INT}(|1, 3|), true);
+
+      set_40 ::= #CUSTOM_SET{INT}(|1, 3|).union(#CUSTOM_SET{INT}(|2, 3|));
+      test("Union returns a set of all elements in either set - union of non-empty sets contains all unique elements", set_40 = #CUSTOM_SET{INT}(|3, 2, 1|), true);
+
+      test("sets of strings - an empty set is empty", #CUSTOM_SET{STR}(#ARRAY{STR}(0)).is_empty, true);
+
+      test("sets of strings - a set with an element is not empty", #CUSTOM_SET{STR}(|"emu"|).is_empty, false);
+
+      test("sets of strings - an element in the set is contained", #CUSTOM_SET{STR}(|"emu", "wombat", "quokka"|).contains("wombat"), true);
+
+      test("sets of strings - an element not in the set is not contained", #CUSTOM_SET{STR}(|"emu", "wombat", "quokka"|).contains("numbat"), false);
+
+      test("sets of strings - a smaller set is a subset", #CUSTOM_SET{STR}(|"emu", "wombat"|).is_subset_of(#CUSTOM_SET{STR}(|"quokka", "wombat", "emu"|)), true);
+
+      test("sets of strings - a set with an extra element is not a subset", #CUSTOM_SET{STR}(|"emu", "wombat", "numbat"|).is_subset_of(#CUSTOM_SET{STR}(|"emu", "wombat", "quokka"|)), false);
+
+      test("sets of strings - sets with nothing in common are disjoint", #CUSTOM_SET{STR}(|"emu", "wombat"|).is_disjoint_from(#CUSTOM_SET{STR}(|"quokka", "numbat"|)), true);
+
+      test("sets of strings - sets that share an element are not disjoint", #CUSTOM_SET{STR}(|"emu", "wombat"|).is_disjoint_from(#CUSTOM_SET{STR}(|"wombat", "quokka"|)), false);
+
+      test("sets of strings - the order of elements does not matter", #CUSTOM_SET{STR}(|"emu", "wombat", "quokka"|) = #CUSTOM_SET{STR}(|"quokka", "emu", "wombat"|), true);
+
+      test("sets of strings - a repeated element counts once", #CUSTOM_SET{STR}(|"emu", "wombat", "wombat", "emu"|) = #CUSTOM_SET{STR}(|"emu", "wombat"|), true);
+
+      test("sets of strings - sets with different elements are not equal", #CUSTOM_SET{STR}(|"emu", "wombat", "quokka"|) = #CUSTOM_SET{STR}(|"emu", "wombat", "numbat"|), false);
+
+      set_52 ::= #CUSTOM_SET{STR}(|"emu", "wombat"|);
+      set_52.add("quokka");
+      test("sets of strings - adding a new element", set_52 = #CUSTOM_SET{STR}(|"emu", "wombat", "quokka"|), true);
+
+      set_53 ::= #CUSTOM_SET{STR}(|"emu", "wombat"|);
+      set_53.add("wombat");
+      test("sets of strings - adding an element already there changes nothing", set_53 = #CUSTOM_SET{STR}(|"emu", "wombat"|), true);
+
+      set_54 ::= #CUSTOM_SET{STR}(|"emu", "wombat", "quokka"|).intersection(#CUSTOM_SET{STR}(|"wombat", "quokka", "numbat"|));
+      test("sets of strings - the intersection holds the shared elements", set_54 = #CUSTOM_SET{STR}(|"wombat", "quokka"|), true);
+
+      set_55 ::= #CUSTOM_SET{STR}(|"emu", "wombat", "quokka"|).difference(#CUSTOM_SET{STR}(|"wombat", "numbat"|));
+      test("sets of strings - the difference holds the elements only in the first", set_55 = #CUSTOM_SET{STR}(|"emu", "quokka"|), true);
+
+      set_56 ::= #CUSTOM_SET{STR}(|"emu", "wombat"|).union(#CUSTOM_SET{STR}(|"wombat", "quokka", "bilby"|));
+      test("sets of strings - the union holds the elements of both", set_56 = #CUSTOM_SET{STR}(|"emu", "wombat", "quokka", "bilby"|), true);
+
+      test("sets of characters - an empty set is empty", #CUSTOM_SET{CHAR}(#ARRAY{CHAR}(0)).is_empty, true);
+
+      test("sets of characters - a set with an element is not empty", #CUSTOM_SET{CHAR}(|'s'|).is_empty, false);
+
+      test("sets of characters - an element in the set is contained", #CUSTOM_SET{CHAR}(|'s', 'a', 't'|).contains('a'), true);
+
+      test("sets of characters - an element not in the set is not contained", #CUSTOM_SET{CHAR}(|'s', 'a', 't'|).contains('h'), false);
+
+      test("sets of characters - a smaller set is a subset", #CUSTOM_SET{CHAR}(|'s', 'a'|).is_subset_of(#CUSTOM_SET{CHAR}(|'t', 'a', 's'|)), true);
+
+      test("sets of characters - a set with an extra element is not a subset", #CUSTOM_SET{CHAR}(|'s', 'a', 'h'|).is_subset_of(#CUSTOM_SET{CHAR}(|'s', 'a', 't'|)), false);
+
+      test("sets of characters - sets with nothing in common are disjoint", #CUSTOM_SET{CHAR}(|'s', 'a'|).is_disjoint_from(#CUSTOM_SET{CHAR}(|'t', 'h'|)), true);
+
+      test("sets of characters - sets that share an element are not disjoint", #CUSTOM_SET{CHAR}(|'s', 'a'|).is_disjoint_from(#CUSTOM_SET{CHAR}(|'a', 't'|)), false);
+
+      test("sets of characters - the order of elements does not matter", #CUSTOM_SET{CHAR}(|'s', 'a', 't'|) = #CUSTOM_SET{CHAR}(|'t', 's', 'a'|), true);
+
+      test("sets of characters - a repeated element counts once", #CUSTOM_SET{CHAR}(|'s', 'a', 'a', 's'|) = #CUSTOM_SET{CHAR}(|'s', 'a'|), true);
+
+      test("sets of characters - sets with different elements are not equal", #CUSTOM_SET{CHAR}(|'s', 'a', 't'|) = #CUSTOM_SET{CHAR}(|'s', 'a', 'h'|), false);
+
+      set_68 ::= #CUSTOM_SET{CHAR}(|'s', 'a'|);
+      set_68.add('t');
+      test("sets of characters - adding a new element", set_68 = #CUSTOM_SET{CHAR}(|'s', 'a', 't'|), true);
+
+      set_69 ::= #CUSTOM_SET{CHAR}(|'s', 'a'|);
+      set_69.add('a');
+      test("sets of characters - adding an element already there changes nothing", set_69 = #CUSTOM_SET{CHAR}(|'s', 'a'|), true);
+
+      set_70 ::= #CUSTOM_SET{CHAR}(|'s', 'a', 't'|).intersection(#CUSTOM_SET{CHAR}(|'a', 't', 'h'|));
+      test("sets of characters - the intersection holds the shared elements", set_70 = #CUSTOM_SET{CHAR}(|'a', 't'|), true);
+
+      set_71 ::= #CUSTOM_SET{CHAR}(|'s', 'a', 't'|).difference(#CUSTOM_SET{CHAR}(|'a', 'h'|));
+      test("sets of characters - the difference holds the elements only in the first", set_71 = #CUSTOM_SET{CHAR}(|'s', 't'|), true);
+
+      set_72 ::= #CUSTOM_SET{CHAR}(|'s', 'a'|).union(#CUSTOM_SET{CHAR}(|'a', 't', 'e'|));
+      test("sets of characters - the union holds the elements of both", set_72 = #CUSTOM_SET{CHAR}(|'s', 'a', 't', 'e'|), true);
+
+      test("sets of floating-point numbers - an empty set is empty", #CUSTOM_SET{FLTD}(#ARRAY{FLTD}(0)).is_empty, true);
+
+      test("sets of floating-point numbers - a set with an element is not empty", #CUSTOM_SET{FLTD}(|1.5d|).is_empty, false);
+
+      test("sets of floating-point numbers - an element in the set is contained", #CUSTOM_SET{FLTD}(|1.5d, 2.25d, 3.0d|).contains(2.25d), true);
+
+      test("sets of floating-point numbers - an element not in the set is not contained", #CUSTOM_SET{FLTD}(|1.5d, 2.25d, 3.0d|).contains(4.75d), false);
+
+      test("sets of floating-point numbers - a smaller set is a subset", #CUSTOM_SET{FLTD}(|1.5d, 2.25d|).is_subset_of(#CUSTOM_SET{FLTD}(|3.0d, 2.25d, 1.5d|)), true);
+
+      test("sets of floating-point numbers - a set with an extra element is not a subset", #CUSTOM_SET{FLTD}(|1.5d, 2.25d, 4.75d|).is_subset_of(#CUSTOM_SET{FLTD}(|1.5d, 2.25d, 3.0d|)), false);
+
+      test("sets of floating-point numbers - sets with nothing in common are disjoint", #CUSTOM_SET{FLTD}(|1.5d, 2.25d|).is_disjoint_from(#CUSTOM_SET{FLTD}(|3.0d, 4.75d|)), true);
+
+      test("sets of floating-point numbers - sets that share an element are not disjoint", #CUSTOM_SET{FLTD}(|1.5d, 2.25d|).is_disjoint_from(#CUSTOM_SET{FLTD}(|2.25d, 3.0d|)), false);
+
+      test("sets of floating-point numbers - the order of elements does not matter", #CUSTOM_SET{FLTD}(|1.5d, 2.25d, 3.0d|) = #CUSTOM_SET{FLTD}(|3.0d, 1.5d, 2.25d|), true);
+
+      test("sets of floating-point numbers - a repeated element counts once", #CUSTOM_SET{FLTD}(|1.5d, 2.25d, 2.25d, 1.5d|) = #CUSTOM_SET{FLTD}(|1.5d, 2.25d|), true);
+
+      test("sets of floating-point numbers - sets with different elements are not equal", #CUSTOM_SET{FLTD}(|1.5d, 2.25d, 3.0d|) = #CUSTOM_SET{FLTD}(|1.5d, 2.25d, 4.75d|), false);
+
+      set_84 ::= #CUSTOM_SET{FLTD}(|1.5d, 2.25d|);
+      set_84.add(3.0d);
+      test("sets of floating-point numbers - adding a new element", set_84 = #CUSTOM_SET{FLTD}(|1.5d, 2.25d, 3.0d|), true);
+
+      set_85 ::= #CUSTOM_SET{FLTD}(|1.5d, 2.25d|);
+      set_85.add(2.25d);
+      test("sets of floating-point numbers - adding an element already there changes nothing", set_85 = #CUSTOM_SET{FLTD}(|1.5d, 2.25d|), true);
+
+      set_86 ::= #CUSTOM_SET{FLTD}(|1.5d, 2.25d, 3.0d|).intersection(#CUSTOM_SET{FLTD}(|2.25d, 3.0d, 4.75d|));
+      test("sets of floating-point numbers - the intersection holds the shared elements", set_86 = #CUSTOM_SET{FLTD}(|2.25d, 3.0d|), true);
+
+      set_87 ::= #CUSTOM_SET{FLTD}(|1.5d, 2.25d, 3.0d|).difference(#CUSTOM_SET{FLTD}(|2.25d, 4.75d|));
+      test("sets of floating-point numbers - the difference holds the elements only in the first", set_87 = #CUSTOM_SET{FLTD}(|1.5d, 3.0d|), true);
+
+      set_88 ::= #CUSTOM_SET{FLTD}(|1.5d, 2.25d|).union(#CUSTOM_SET{FLTD}(|2.25d, 3.0d, 0.5d|));
+      test("sets of floating-point numbers - the union holds the elements of both", set_88 = #CUSTOM_SET{FLTD}(|1.5d, 2.25d, 3.0d, 0.5d|), true);
+
+      finish;
+   end;
+end; -- class CUSTOM_SET_TEST

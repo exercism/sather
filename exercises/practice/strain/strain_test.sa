@@ -1,0 +1,109 @@
+class STRAIN_TEST is
+   include EXERCISM_TEST;
+
+   -- The predicates the cases describe as lambdas. A bound routine has to
+   -- be bound to a real routine, so they live here.
+   private always(x : INT) : BOOL is return true; end;
+   private never(x : INT) : BOOL is return false; end;
+   private odd(x : INT) : BOOL is return x % 2 = 1; end;
+   private even(x : INT) : BOOL is return x % 2 = 0; end;
+   private starts_with_z(s : STR) : BOOL is
+      return s.size > 0 and s[0] = 'z';
+   end;
+   private contains_five(a : ARRAY{INT}) : BOOL is return a.has(5); end;
+   private above_two_and_a_half(x : FLTD) : BOOL is return x > 2.5d; end;
+   private is_vowel(c : CHAR) : BOOL is
+      return c = 'a' or c = 'e' or c = 'i' or c = 'o' or c = 'u';
+   end;
+   private itself(b : BOOL) : BOOL is return b; end;
+
+   main is
+      class_name("STRAIN");
+
+      list_1 : ARRAY{INT} := #ARRAY{INT}(0);
+      expected_1 : ARRAY{INT} := #ARRAY{INT}(0);
+      test("keep on empty list returns empty list", STRAIN{INT}::keep(list_1, bind(always(_))).str, expected_1.str);
+
+      list_2 : ARRAY{INT} := |1, 3, 5|;
+      expected_2 : ARRAY{INT} := |1, 3, 5|;
+      test("keeps everything", STRAIN{INT}::keep(list_2, bind(always(_))).str, expected_2.str);
+
+      list_3 : ARRAY{INT} := |1, 3, 5|;
+      expected_3 : ARRAY{INT} := #ARRAY{INT}(0);
+      test("keeps nothing", STRAIN{INT}::keep(list_3, bind(never(_))).str, expected_3.str);
+
+      list_4 : ARRAY{INT} := |1, 2, 3|;
+      expected_4 : ARRAY{INT} := |1, 3|;
+      test("keeps first and last", STRAIN{INT}::keep(list_4, bind(odd(_))).str, expected_4.str);
+
+      list_5 : ARRAY{INT} := |1, 2, 3|;
+      expected_5 : ARRAY{INT} := |2|;
+      test("keeps neither first nor last", STRAIN{INT}::keep(list_5, bind(even(_))).str, expected_5.str);
+
+      list_6 : ARRAY{STR} := |"apple", "zebra", "banana", "zombies", "cherimoya", "zealot"|;
+      expected_6 : ARRAY{STR} := |"zebra", "zombies", "zealot"|;
+      test("keeps strings", STRAIN{STR}::keep(list_6, bind(starts_with_z(_))).str, expected_6.str);
+
+      list_7 : ARRAY{ARRAY{INT}} := | |1, 2, 3|, |5, 5, 5|, |5, 1, 2|, |2, 1, 2|, |1, 5, 2|, |2, 2, 1|, |1, 2, 5| |;
+      expected_7 : ARRAY{ARRAY{INT}} := | |5, 5, 5|, |5, 1, 2|, |1, 5, 2|, |1, 2, 5| |;
+      test("keeps lists", STRAIN{ARRAY{INT}}::keep(list_7, bind(contains_five(_))).str, expected_7.str);
+
+      list_8 : ARRAY{INT} := #ARRAY{INT}(0);
+      expected_8 : ARRAY{INT} := #ARRAY{INT}(0);
+      test("discard on empty list returns empty list", STRAIN{INT}::discard(list_8, bind(always(_))).str, expected_8.str);
+
+      list_9 : ARRAY{INT} := |1, 3, 5|;
+      expected_9 : ARRAY{INT} := #ARRAY{INT}(0);
+      test("discards everything", STRAIN{INT}::discard(list_9, bind(always(_))).str, expected_9.str);
+
+      list_10 : ARRAY{INT} := |1, 3, 5|;
+      expected_10 : ARRAY{INT} := |1, 3, 5|;
+      test("discards nothing", STRAIN{INT}::discard(list_10, bind(never(_))).str, expected_10.str);
+
+      list_11 : ARRAY{INT} := |1, 2, 3|;
+      expected_11 : ARRAY{INT} := |2|;
+      test("discards first and last", STRAIN{INT}::discard(list_11, bind(odd(_))).str, expected_11.str);
+
+      list_12 : ARRAY{INT} := |1, 2, 3|;
+      expected_12 : ARRAY{INT} := |1, 3|;
+      test("discards neither first nor last", STRAIN{INT}::discard(list_12, bind(even(_))).str, expected_12.str);
+
+      list_13 : ARRAY{STR} := |"apple", "zebra", "banana", "zombies", "cherimoya", "zealot"|;
+      expected_13 : ARRAY{STR} := |"apple", "banana", "cherimoya"|;
+      test("discards strings", STRAIN{STR}::discard(list_13, bind(starts_with_z(_))).str, expected_13.str);
+
+      list_14 : ARRAY{ARRAY{INT}} := | |1, 2, 3|, |5, 5, 5|, |5, 1, 2|, |2, 1, 2|, |1, 5, 2|, |2, 2, 1|, |1, 2, 5| |;
+      expected_14 : ARRAY{ARRAY{INT}} := | |1, 2, 3|, |2, 1, 2|, |2, 2, 1| |;
+      test("discards lists", STRAIN{ARRAY{INT}}::discard(list_14, bind(contains_five(_))).str, expected_14.str);
+
+      list_15 : ARRAY{FLTD} := |1.5d, 3.25d, 2.5d, 4.0d|;
+      expected_15 : ARRAY{FLTD} := |3.25d, 4.0d|;
+      test("other element types - keeps floating-point numbers", STRAIN{FLTD}::keep(list_15, bind(above_two_and_a_half(_))).str, expected_15.str);
+
+      list_16 : ARRAY{FLTD} := |1.5d, 3.25d, 2.5d, 4.0d|;
+      expected_16 : ARRAY{FLTD} := |1.5d, 2.5d|;
+      test("other element types - discards floating-point numbers", STRAIN{FLTD}::discard(list_16, bind(above_two_and_a_half(_))).str, expected_16.str);
+
+      list_17 : ARRAY{CHAR} := |'s', 'a', 't', 'h', 'e', 'r'|;
+      expected_17 : ARRAY{CHAR} := |'a', 'e'|;
+      test("other element types - keeps characters", STRAIN{CHAR}::keep(list_17, bind(is_vowel(_))).str, expected_17.str);
+
+      list_18 : ARRAY{CHAR} := |'s', 'a', 't', 'h', 'e', 'r'|;
+      expected_18 : ARRAY{CHAR} := |'s', 't', 'h', 'r'|;
+      test("other element types - discards characters", STRAIN{CHAR}::discard(list_18, bind(is_vowel(_))).str, expected_18.str);
+
+      list_19 : ARRAY{BOOL} := |true, false, true, true|;
+      expected_19 : ARRAY{BOOL} := |true, true, true|;
+      test("other element types - keeps booleans", STRAIN{BOOL}::keep(list_19, bind(itself(_))).str, expected_19.str);
+
+      list_20 : ARRAY{BOOL} := |true, false, true, true|;
+      expected_20 : ARRAY{BOOL} := |false|;
+      test("other element types - discards booleans", STRAIN{BOOL}::discard(list_20, bind(itself(_))).str, expected_20.str);
+
+      list_21 : ARRAY{STR} := #ARRAY{STR}(0);
+      expected_21 : ARRAY{STR} := #ARRAY{STR}(0);
+      test("other element types - keep on empty list of strings", STRAIN{STR}::keep(list_21, bind(starts_with_z(_))).str, expected_21.str);
+
+      finish;
+   end;
+end; -- class STRAIN_TEST

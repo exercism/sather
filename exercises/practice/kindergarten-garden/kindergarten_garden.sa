@@ -1,0 +1,7 @@
+class KINDERGARTEN_GARDEN is
+
+   plants(diagram, student : STR) : ARRAY{STR} is
+      return #ARRAY{STR}(0);
+   end;
+
+end; -- class KINDERGARTEN_GARDEN

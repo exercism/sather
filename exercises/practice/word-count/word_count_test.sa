@@ -1,0 +1,66 @@
+class WORD_COUNT_TEST is
+   include EXERCISM_TEST;
+
+   private map_str(m : FMAP{STR,INT}) : STR is
+      -- Keys ascending, "key=value" joined by commas. FMAP iterates in
+      -- hash order, which is not comparable.
+      if void(m) or m.size = 0 then return "" end;
+      keys : ARRAY{STR} := #ARRAY{STR}(m.size);
+      i ::= 0;
+      loop
+         p ::= m.pair!;
+         keys[i] := p.t1;
+         i := i + 1;
+      end;
+      loop
+         a ::= 0.upto!(keys.size - 1);
+         loop
+            b ::= (a + 1).upto!(keys.size - 1);
+            if keys[b] < keys[a] then
+               t ::= keys[a]; keys[a] := keys[b]; keys[b] := t;
+            end;
+         end;
+      end;
+      r : FSTR := #FSTR(32);
+      loop
+         k ::= 0.upto!(keys.size - 1);
+         if k > 0 then r := r + "," end;
+         r := r + keys[k] + "=" + m.get(keys[k]).str;
+      end;
+      return r.str;
+   end;
+
+   main is
+      class_name("WORD_COUNT");
+
+      test("count one word", map_str(WORD_COUNT::count_words("word")), "word=1");
+
+      test("count one of each word", map_str(WORD_COUNT::count_words("one of each")), "each=1,of=1,one=1");
+
+      test("multiple occurrences of a word", map_str(WORD_COUNT::count_words("one fish two fish red fish blue fish")), "blue=1,fish=4,one=1,red=1,two=1");
+
+      test("handles cramped lists", map_str(WORD_COUNT::count_words("one,two,three")), "one=1,three=1,two=1");
+
+      test("handles expanded lists", map_str(WORD_COUNT::count_words("one,\ntwo,\nthree")), "one=1,three=1,two=1");
+
+      test("ignore punctuation", map_str(WORD_COUNT::count_words("car: carpet as java: javascript!!&@$%^&")), "as=1,car=1,carpet=1,java=1,javascript=1");
+
+      test("include numbers", map_str(WORD_COUNT::count_words("testing, 1, 2 testing")), "1=1,2=1,testing=2");
+
+      test("normalize case", map_str(WORD_COUNT::count_words("go Go GO Stop stop")), "go=3,stop=2");
+
+      test("with apostrophes", map_str(WORD_COUNT::count_words("'First: don't laugh. Then: don't cry. You're getting it.'")), "cry=1,don't=2,first=1,getting=1,it=1,laugh=1,then=1,you're=1");
+
+      test("with quotations", map_str(WORD_COUNT::count_words("Joe can't tell between 'large' and large.")), "and=1,between=1,can't=1,joe=1,large=2,tell=1");
+
+      test("substrings from the beginning", map_str(WORD_COUNT::count_words("Joe can't tell between app, apple and a.")), "a=1,and=1,app=1,apple=1,between=1,can't=1,joe=1,tell=1");
+
+      test("multiple spaces not detected as a word", map_str(WORD_COUNT::count_words(" multiple   whitespaces")), "multiple=1,whitespaces=1");
+
+      test("alternating word separators not detected as a word", map_str(WORD_COUNT::count_words(",\n,one,\n ,two \n 'three'")), "one=1,three=1,two=1");
+
+      test("quotation for word with apostrophe", map_str(WORD_COUNT::count_words("can, can't, 'can't'")), "can=1,can't=2");
+
+      finish;
+   end;
+end; -- class WORD_COUNT_TEST

@@ -1,0 +1,46 @@
+class FOOD_CHAIN is
+
+   private const animals : ARRAY{STR} :=
+      |"fly", "spider", "bird", "cat", "dog", "goat", "cow", "horse"|;
+
+   private const remarks : ARRAY{STR} := |
+      "",
+      "It wriggled and jiggled and tickled inside her.",
+      "How absurd to swallow a bird!",
+      "Imagine that, to swallow a cat!",
+      "What a hog, to swallow a dog!",
+      "Just opened her throat and swallowed a goat!",
+      "I don't know how she swallowed a cow!",
+      "She's dead, of course!"
+   |;
+
+   private verse(lines : FLIST{STR}, n : INT) : FLIST{STR} is
+      -- Verse n, counted from zero, pushed onto lines.
+      lines := lines.push("I know an old lady who swallowed a " + animals[n] + ".");
+      if n > 0 then lines := lines.push(remarks[n]) end;
+      -- The horse ends the song: nothing is swallowed to catch it.
+      if n = animals.size - 1 then return lines end;
+
+      loop
+         i ::= n.downto!(1);
+         prey ::= animals[i - 1];
+         if prey = "spider" then
+            prey := prey + " that wriggled and jiggled and tickled inside her";
+         end;
+         lines := lines.push("She swallowed the " + animals[i] + " to catch the " + prey + ".");
+      end;
+      return lines.push("I don't know why she swallowed the fly. Perhaps she'll die.");
+   end;
+
+   recite(start_verse, end_verse : INT) : ARRAY{STR} is
+      lines ::= #FLIST{STR};
+      loop
+         n ::= start_verse.upto!(end_verse);
+         -- A blank line between verses, but not before the first.
+         if n > start_verse then lines := lines.push("") end;
+         lines := verse(lines, n - 1);
+      end;
+      return lines.as_array;
+   end;
+
+end; -- class FOOD_CHAIN

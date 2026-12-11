@@ -1,0 +1,67 @@
+class BOWLING is
+
+   private attr rolls : ARRAY{INT};   -- every roll so far, in order
+   private attr count : INT;          -- how many of them there are
+   private attr frame : INT;          -- frames finished, 0 to 9
+   private attr ball : INT;           -- balls rolled in this frame
+   private attr standing : INT;       -- pins standing now
+   private attr fill : BOOL;          -- the tenth frame has earned a third ball
+   private attr over : BOOL;
+
+   create : SAME is
+      game ::= new;
+      -- Twelve strikes is the fewest rolls and twenty-one the most.
+      game.rolls := #ARRAY{INT}(21);
+      game.standing := 10;
+      return game;
+   end;
+
+   roll(pins : INT) is
+      if pins < 0 then raise "Negative roll is invalid" end;
+      if over then raise "Cannot roll after game is over" end;
+      if pins > standing then raise "Pin count exceeds pins on the lane" end;
+
+      rolls[count] := pins;
+      count := count + 1;
+      standing := standing - pins;
+      ball := ball + 1;
+
+      if frame < 9 then
+         -- A strike, or the second ball, ends the frame.
+         if standing = 0 or ball = 2 then
+            frame := frame + 1;
+            ball := 0;
+            standing := 10;
+         end;
+      elsif ball = 3 then
+         over := true;
+      elsif standing = 0 then
+         -- A strike or a spare in the tenth: fresh pins and a third ball.
+         fill := true;
+         standing := 10;
+      elsif ball = 2 and ~fill then
+         over := true;
+      end;
+   end;
+
+   score : INT is
+      if ~over then raise "Score cannot be taken until the end of the game" end;
+      total ::= 0;
+      i ::= 0;
+      loop
+         10.times!;
+         if rolls[i] = 10 then
+            total := total + 10 + rolls[i + 1] + rolls[i + 2];
+            i := i + 1;
+         elsif rolls[i] + rolls[i + 1] = 10 then
+            total := total + 10 + rolls[i + 2];
+            i := i + 2;
+         else
+            total := total + rolls[i] + rolls[i + 1];
+            i := i + 2;
+         end;
+      end;
+      return total;
+   end;
+
+end; -- class BOWLING
