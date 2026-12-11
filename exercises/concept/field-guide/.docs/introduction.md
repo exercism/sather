@@ -72,7 +72,26 @@ A **set** holds values with no repeats and no order.
 Inserting something twice leaves one copy.
 That is what a set is for: collecting things while forgetting how often each turned up.
 
+`has` asks whether a value is in the set.
+It is the set's counterpart to a map's `has_ind`.
+
 `insert` on a set answers the set to use from then on, exactly as it does for a map, so assign it back every time.
+
+## Taking things out
+
+`delete` is the opposite of `insert`.
+On a map it takes a key and removes that key and its target; on a set it takes the value to remove.
+
+```sather
+   stock := stock.delete("hammer");
+   stock.has_ind("hammer")             -- false
+
+   aisles := aisles.delete("paint");
+   aisles.has("paint")                 -- false
+```
+
+Deleting something that is not there changes nothing and does not complain.
+Like `insert`, `delete` answers the container to use from then on, so assign it back.
 
 ## How many
 
@@ -96,4 +115,4 @@ Each kind has iterators for visiting everything it holds:
 ```
 
 Neither a map nor a set has an order, so never depend on which comes first.
-Don't insert into a map or set while walking it.
+Don't insert into or delete from a map or set while walking it.

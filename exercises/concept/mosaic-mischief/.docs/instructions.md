@@ -53,6 +53,7 @@ floor.colour_at(#TILE(3, 3))
 
 `steal` records that the magpie has taken the tile at a position.
 `is_gap` says whether a position has been robbed, and `gaps` says how many have.
+The magpie may visit any position, whether or not a tile has been laid there.
 The magpie sometimes comes back to a position it has already emptied, which makes no new gap.
 
 ```sather
