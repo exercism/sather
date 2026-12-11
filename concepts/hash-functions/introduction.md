@@ -34,7 +34,7 @@ abstract class $HASH < $IS_EQ is
 end;
 ```
 
-So a class marked `< $HASH` writes two routines: `hash`, and the `is_eq(other : $OB)` from Typecase.
+So a class marked `< $HASH` writes two routines: `hash`, and the `is_eq(other : $OB)` from `$IS_EQ`.
 
 ```sather
 class LOCKER < $HASH is
