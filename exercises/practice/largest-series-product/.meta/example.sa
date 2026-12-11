@@ -12,8 +12,8 @@ class LARGEST_SERIES_PRODUCT is
             raise "digits input must only contain digits";
          end;
       end;
-      -- The empty product is one, so a span of nought answers one and a
-      -- run of zeroes answers nought without either being special-cased.
+      -- The empty product is one, so a span of zero answers one and a
+      -- run of zeroes answers zero without either being special-cased.
       best ::= 0;
       start ::= 0;
       loop

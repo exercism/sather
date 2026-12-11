@@ -15,7 +15,7 @@ WARM_UP_LAPS::distance_run(3)
 ```
 
 That is 100 + 110 + 120.
-Nought laps is nought metres.
+Zero laps is zero metres.
 
 ## 2. How many laps to cover a distance?
 
@@ -28,7 +28,7 @@ WARM_UP_LAPS::laps_to_reach(331)
 -- => 4
 ```
 
-Nought metres needs no laps at all.
+Zero metres needs no laps at all.
 
 ## 3. Which lap first gets long?
 

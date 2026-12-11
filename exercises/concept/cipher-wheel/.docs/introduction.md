@@ -14,7 +14,7 @@ Single quotes for one character, double quotes for a string.
 
 ## Characters out of a string
 
-A string is a row of characters, and square brackets reach one by position, counting from nought — the same as an array.
+A string is a row of characters, and square brackets reach one by position, counting from zero — the same as an array.
 
 ```sather
 "K2P2"[0]         -- 'K'

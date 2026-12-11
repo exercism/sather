@@ -46,8 +46,8 @@ The name is short for "has index", an index being what these maps call a key.
 ```
 
 Asking for a key that is not there does **not** complain.
-`get` hands back the empty value for the type — nought for an `INT`, and void for a `STR`, which will go wrong later and somewhere else.
-Nought is no better: the store would seem to have run out of ladders, when it has never sold them at all.
+`get` hands back the empty value for the type — zero for an `INT`, and void for a `STR`, which will go wrong later and somewhere else.
+Zero is no better: the store would seem to have run out of ladders, when it has never sold them at all.
 So look before you fetch:
 
 ```sather

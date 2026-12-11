@@ -45,4 +45,4 @@ DUET_PRACTICE::weighted_total(|4, 4, 8|)
 ```
 
 That is 1×4 + 2×4 + 3×8.
-Bars are numbered from one, not nought.
+Bars are numbered from one, not zero.

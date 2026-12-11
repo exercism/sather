@@ -8,7 +8,7 @@ The stub gives you the class, its two attribute declarations, and a placeholder 
 
 ## 1. Set up the board
 
-`create` takes the home team's name and the away team's name, and hands back a scoreboard with both scores at nought.
+`create` takes the home team's name and the away team's name, and hands back a scoreboard with both scores at zero.
 
 ```sather
 board ::= #SCOREBOARD("Vixens", "Magpies");

@@ -37,7 +37,7 @@ In a class with an array portion, `new` takes one argument: how many elements th
 
 `new(count)` makes the object, attributes and array portion together.
 After that the size is fixed: there is no growing or shrinking an array portion.
-Each element starts as void, or nought for numbers, just as in a new `ARRAY`.
+Each element starts as void, or zero for numbers, just as in a new `ARRAY`.
 
 ## Using the array portion
 
@@ -62,5 +62,5 @@ Inside the class, the object's own elements are `[i]`, with nothing in front of 
 
 As with `ARRAY`, positions run from `0` to `asize - 1`.
 
-AREF also has a `create(n : INT)` of its own, so `LOCKERS::create(30)` makes a bank of thirty lockers with no building, on floor nought.
+AREF also has a `create(n : INT)` of its own, so `LOCKERS::create(30)` makes a bank of thirty lockers with no building, on floor zero.
 A `create` of the class's own that takes different arguments sits alongside it without any renaming.

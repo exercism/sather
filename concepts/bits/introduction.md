@@ -1,7 +1,7 @@
 # Bits
 
 Inside the computer an `INT` is stored in binary, as a row of **bits**, each a `1` or a `0`.
-Counting from nought at the right-hand end, bit `0` stands for 1, bit `1` for 2, bit `2` for 4, bit `3` for 8, and so on, each worth twice the one before.
+Counting from zero at the right-hand end, bit `0` stands for 1, bit `1` for 2, bit `2` for 4, bit `3` for 8, and so on, each worth twice the one before.
 `5` is `4 + 1`, so it is `101` in binary: bits `2` and `0` are set and bit `1` is not.
 
 This is how a single number can carry several yes-or-no facts at once, one per bit.

@@ -2,13 +2,13 @@
 
 ## Goal
 
-Introduce `ARRAY{T}`, the literal, indexing from nought, and `.size` — and join them to the loop from the previous exercise.
+Introduce `ARRAY{T}`, the literal, indexing from zero, and `.size` — and join them to the loop from the previous exercise.
 
 ## Learning objectives
 
 - Read and write the type `ARRAY{T}`.
 - Write an array literal.
-- Get a value out by position, counting from nought.
+- Get a value out by position, counting from zero.
 - Reach the last value with `.size - 1`.
 - Walk an array with a counting loop.
 

@@ -36,7 +36,7 @@ AREF's names all begin with `a`, so they rarely clash with the class that includ
 | `aelt!(start)` | each element from `start` on |
 | `aind!` | each position, `0` to `asize - 1` |
 | `aset!(v)` | set each element in turn, one per loop pass |
-| `aclear` | set every element back to void or nought |
+| `aclear` | set every element back to void or zero |
 | `acopy(other)` | copy elements from another object of the same class, as many as fit |
 | `create(n)` | a new object with `n` elements and every attribute void |
 

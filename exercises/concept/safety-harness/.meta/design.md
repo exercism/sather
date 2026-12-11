@@ -21,7 +21,7 @@ Introduce `pre` and `post`, and the distinction between a contract and an except
 ## A limitation worth recording
 
 The track's test runner compiles with `-chk`, so contracts are checked, but a broken one stops the whole run rather than failing a test.
-So the tests stay within the contracts and check the answers, and a contract that is too strong (`pre load > 0`, say) stops the run at the first load of nought.
+So the tests stay within the contracts and check the answers, and a contract that is too strong (`pre load > 0`, say) stops the run at the first load of zero.
 
 No test can check that a contract *fires*: that would mean breaking it, and stopping the run.
 So a contract that is too weak passes.

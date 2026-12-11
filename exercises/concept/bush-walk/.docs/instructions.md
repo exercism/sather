@@ -17,7 +17,7 @@ end;
 -- 100 200 300
 ```
 
-A count of nought gives nothing at all.
+A count of zero gives nothing at all.
 
 ## 2. Until the track ends
 

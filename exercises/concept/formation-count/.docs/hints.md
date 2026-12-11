@@ -4,7 +4,7 @@
 
 - `factorial` on an `INTI` does the whole job.
   Make the `INTI` from the `INT` first.
-- Check what it gives for nought before writing anything special: factorial of nought is one, which is the answer the task asks for.
+- Check what it gives for zero before writing anything special: factorial of zero is one, which is the answer the task asks for.
 
 ## 2. Write it out
 

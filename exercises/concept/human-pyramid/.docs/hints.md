@@ -17,7 +17,7 @@
 - If the last step was one rung, how many rungs were climbed before it?
   And if it was two?
 - One rung can only be climbed one way.
-  So can nought rungs, which is "already there", and that is a convenient second base case.
+  So can zero rungs, which is "already there", and that is a convenient second base case.
 - This makes two recursive calls, like `routes` in the introduction.
 
 ## 3. Balance the see-saw

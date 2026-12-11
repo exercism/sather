@@ -7,7 +7,7 @@ class SCOREBOARD is
       board ::= new;
       board.home_team := home;
       board.away_team := away;
-      -- The scores are left alone: an INT attribute starts at nought.
+      -- The scores are left alone: an INT attribute starts at zero.
       return board;
    end;
 
