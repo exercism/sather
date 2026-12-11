@@ -64,8 +64,8 @@ To keep an independent copy, take one first:
    n ::= m.copy.insert(k, v);      -- m is unchanged
 ```
 
-with one catch: a map that has never had anything inserted is **void**, and `copy` on a void map fails.
-`insert`, `get`, `has_ind` and `size` all cope with a void map — `#FMAP{K,T}` is void, and inserting into it is how a map first comes into being — but `copy` does not.
+A map that has never had anything inserted is **void**: `#FMAP{K,T}` is void, and inserting into it is how a map first comes into being.
+`insert`, `get`, `has_ind`, `size` and `copy` all cope with a void map, so an empty one needs no special care.
 
 `HMAP` and `HSET` are the versions that only ever change in place.
 They are faster for building something large, and they are the wrong default while learning.
