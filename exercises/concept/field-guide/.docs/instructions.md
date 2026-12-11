@@ -2,7 +2,7 @@
 
 You are keeping a field guide: a map from an animal's name to the habitat it lives in.
 
-All five tasks go in the `FIELD_GUIDE` class.
+All six tasks go in the `FIELD_GUIDE` class.
 
 ## 1. Is it in the guide?
 
@@ -52,3 +52,19 @@ Several animals may share a habitat, and it should appear once.
 FIELD_GUIDE::all_habitats(guide)
 -- => a set holding "grassland" and "forest"
 ```
+
+## 6. A visitors' edition
+
+The rangers print a second edition for visitors, with one animal left out.
+Return a guide without that animal.
+The guide handed in must not change: it still lists every animal it did before.
+
+```sather
+visitors ::= FIELD_GUIDE::without(guide, "wombat");
+FIELD_GUIDE::is_listed(visitors, "wombat")
+-- => false
+FIELD_GUIDE::is_listed(guide, "wombat")
+-- => true
+```
+
+Leaving out an animal the guide never listed gives a guide with the same animals in it.

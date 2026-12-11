@@ -35,3 +35,9 @@
   Insert each one into the set, assigning the answer back every time.
 - Repeats need no handling.
   A set keeps one copy, which is the whole reason the answer is a set and not an array.
+
+## 6. A visitors' edition
+
+- `delete` on the guide itself changes the guide that was handed in.
+- Take a `.copy` first, and delete from that.
+- There is nothing to do about an animal that is not listed, or about an empty guide.

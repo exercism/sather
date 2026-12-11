@@ -33,7 +33,13 @@ Since you cannot tell which, **use the answer and stop using the old name.**
 A name left over from before an `insert` may be out of date or may not describe a usable map at all.
 
 That also means a map handed to a routine is not safe from it.
-If the original has to survive, see `copy` on the concept page.
+If the original has to survive, take a `copy` and change that instead:
+
+```sather
+   spare ::= stock.copy;
+   spare := spare.insert("ladder", 3);
+   stock.has_ind("ladder")        -- false: stock is as it was
+```
 
 ## Is it there?
 

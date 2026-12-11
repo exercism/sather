@@ -4,6 +4,7 @@
     "FIELD_GUIDE::habitat_of": 2,
     "FIELD_GUIDE::add_entry": 3,
     "FIELD_GUIDE::entry_count": 4,
-    "FIELD_GUIDE::all_habitats": 5
+    "FIELD_GUIDE::all_habitats": 5,
+    "FIELD_GUIDE::without": 6
   }
 }

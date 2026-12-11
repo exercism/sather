@@ -34,4 +34,10 @@ class FIELD_GUIDE is
       return habitats;
    end;
 
+   without(guide : FMAP{STR,STR}, animal : STR) : FMAP{STR,STR} is
+      -- delete changes the map it is called on, so it is given a copy and
+      -- the caller's guide stays as it was.
+      return guide.copy.delete(animal);
+   end;
+
 end; -- class FIELD_GUIDE
