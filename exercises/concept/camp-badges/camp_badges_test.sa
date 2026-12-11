@@ -1,0 +1,69 @@
+class CAMP_BADGES_TEST is
+   include EXERCISM_TEST;
+
+   main is
+      class_name("BADGE");
+
+      -- Task 1
+      BADGE::reset;
+      test("no badges at the start of camp", BADGE::issued, 0);
+      BADGE::reset;
+      test("still none after opening the desk twice", BADGE::issued, 0);
+
+      -- Task 2
+      BADGE::reset;
+      mia ::= #BADGE("Mia");
+      test("the badge has the camper's name", mia.name, "Mia");
+      test("the first badge is number one", mia.number, 1);
+      test("one badge handed out", BADGE::issued, 1);
+      tane ::= #BADGE("Tane");
+      ruby ::= #BADGE("Ruby");
+      test("the second badge is number two", tane.number, 2);
+      test("the third badge is number three", ruby.number, 3);
+      test("three badges handed out", BADGE::issued, 3);
+      test("the first badge keeps its number", mia.number, 1);
+      test("each badge keeps its own name", tane.name, "Tane");
+
+      BADGE::reset;
+      test("a new camp starts with no badges", BADGE::issued, 0);
+      test("a badge from the last camp keeps its number", ruby.number, 3);
+      ari ::= #BADGE("Ari");
+      test("numbers start again at one", ari.number, 1);
+      test("one badge at the new camp", BADGE::issued, 1);
+
+      -- Task 3
+      BADGE::reset;
+      lily ::= #BADGE("Lily");
+      test("a badge before the camp is named",
+           lily.label, "Camp #1 Lily");
+      BADGE::set_camp("Lake Eildon");
+      test("a badge handed out earlier shows the new name",
+           lily.label, "Lake Eildon #1 Lily");
+      jack ::= #BADGE("Jack");
+      test("so does a badge handed out afterwards",
+           jack.label, "Lake Eildon #2 Jack");
+      BADGE::set_camp("Wilsons Prom");
+      test("the camp can be named again",
+           jack.label, "Wilsons Prom #2 Jack");
+      test("and every badge changes with it",
+           lily.label, "Wilsons Prom #1 Lily");
+
+      BADGE::reset;
+      zoe ::= #BADGE("Zoe");
+      test("a new camp starts without a name of its own",
+           zoe.label, "Camp #1 Zoe");
+
+      -- Task 4
+      BADGE::reset;
+      kai ::= #BADGE("Kai");
+      test("the only badge is the newest", kai.is_latest, true);
+      isla ::= #BADGE("Isla");
+      test("a second badge is now the newest", isla.is_latest, true);
+      test("and the first no longer is", kai.is_latest, false);
+      noah ::= #BADGE("Noah");
+      test("nor is the second, after a third", isla.is_latest, false);
+      test("the third is", noah.is_latest, true);
+
+      finish;
+   end;
+end; -- class CAMP_BADGES_TEST

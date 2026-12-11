@@ -1,0 +1,34 @@
+class BADGE is
+
+   attr name : STR;
+   attr number : INT;
+
+   -- Declare your shared attributes here.
+
+   -- Replace each `raise "unimplemented";` with the real body.
+
+   reset is
+      raise "unimplemented";
+   end;
+
+   issued : INT is
+      raise "unimplemented";
+   end;
+
+   create(camper : STR) : SAME is
+      raise "unimplemented";
+   end;
+
+   set_camp(title : STR) is
+      raise "unimplemented";
+   end;
+
+   label : STR is
+      raise "unimplemented";
+   end;
+
+   is_latest : BOOL is
+      raise "unimplemented";
+   end;
+
+end; -- class BADGE

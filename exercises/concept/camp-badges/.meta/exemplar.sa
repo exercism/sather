@@ -1,0 +1,41 @@
+class BADGE is
+
+   attr name : STR;
+   attr number : INT;
+
+   -- One of each for the whole class, however many badges there are.
+   shared count : INT;
+   shared camp : STR;
+
+   reset is
+      -- A shared STR starts void, so the camp's name is set here too.
+      count := 0;
+      camp := "Camp";
+   end;
+
+   issued : INT is
+      return count;
+   end;
+
+   create(camper : STR) : SAME is
+      badge ::= new;
+      -- count is the class's; name and number are this badge's.
+      count := count + 1;
+      badge.name := camper;
+      badge.number := count;
+      return badge;
+   end;
+
+   set_camp(title : STR) is
+      camp := title;
+   end;
+
+   label : STR is
+      return camp + " #" + number + " " + name;
+   end;
+
+   is_latest : BOOL is
+      return number = count;
+   end;
+
+end; -- class BADGE

@@ -1,0 +1,18 @@
+{
+  "authors": [
+    "keiravillekode"
+  ],
+  "files": {
+    "solution": [
+      "camp_badges.sa"
+    ],
+    "test": [
+      "camp_badges_test.sa"
+    ],
+    "exemplar": [
+      ".meta/exemplar.sa"
+    ]
+  },
+  "icon": "name-badges",
+  "blurb": "Learn about shared attributes by handing out numbered badges at a school camp."
+}
