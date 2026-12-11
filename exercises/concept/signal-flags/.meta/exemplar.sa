@@ -1,0 +1,31 @@
+class HOIST is
+
+   -- The flags: one CHAR per flag, after the ship's name.
+   include AREF{CHAR};
+
+   attr ship : STR;
+
+   create(ship : STR, flags : INT) : SAME is
+      h ::= new(flags);
+      h.ship := ship;
+      return h;
+   end;
+
+   spell(ship, word : STR) : SAME is
+      h ::= create(ship, word.size);
+      loop
+         i ::= word.ind!;
+         h[i] := word[i];
+      end;
+      return h;
+   end;
+
+   message : STR is
+      read : FSTR := #FSTR(asize);
+      loop
+         read := read + aelt!;
+      end;
+      return read.str;
+   end;
+
+end; -- class HOIST

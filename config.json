@@ -423,6 +423,20 @@
           "exact-numbers"
         ],
         "status": "beta"
+      },
+      {
+        "slug": "signal-flags",
+        "name": "Signal Flags",
+        "uuid": "781ce912-46d3-4f5c-93c3-33e2b46fe54b",
+        "concepts": [
+          "array-portions"
+        ],
+        "prerequisites": [
+          "arrays",
+          "classes-with-state",
+          "code-inclusion"
+        ],
+        "status": "beta"
       }
     ],
     "practice": [
@@ -1749,6 +1763,11 @@
       "uuid": "d86444eb-4215-4867-822e-f0bb7ab78585",
       "slug": "bits",
       "name": "Bits"
+    },
+    {
+      "uuid": "03f63020-5a0c-4ae6-9448-d117b22f3f4c",
+      "slug": "array-portions",
+      "name": "Array Portions"
     }
   ],
   "key_features": [

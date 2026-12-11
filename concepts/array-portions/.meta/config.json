@@ -1,0 +1,7 @@
+{
+  "blurb": "include AREF{T} gives a class's objects an array portion, sized once by new(n), after their attributes.",
+  "authors": [
+    "keiravillekode"
+  ],
+  "contributors": []
+}
