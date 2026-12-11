@@ -7,13 +7,7 @@ First go to the exercise's directory.
 cd ~/exercism/sather/hello-world
 ```
 
-Then run:
-
-```shell
-exercism test
-```
-
-If your Exercism CLI says it can't run Sather tests, run this instead:
+Run the tests with Podman:
 
 ```shell
 podman run --rm --network none -v .:/solution:ro,Z --entrypoint /opt/test-runner/bin/run-local docker.io/exercism/sather-test-runner

@@ -8,7 +8,7 @@ On all platforms, you can solve the exercises in the online editor on the Exerci
 
 ## The Exercism CLI
 
-To download exercises, run the tests and submit your solutions, install the [Exercism CLI][cli].
+To download exercises and submit your solutions, install the [Exercism CLI][cli].
 
 ## Podman
 
