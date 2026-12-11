@@ -1,10 +1,10 @@
 class DARTS is
 
    score(x, y : FLTD) : INT is
-      d2 ::= x * x + y * y;
-      if d2 <= 1.0d   then return 10 end;
-      if d2 <= 25.0d  then return 5 end;
-      if d2 <= 100.0d then return 1 end;
+      distance ::= x.hypot(y);
+      if distance <= 1.0d  then return 10 end;
+      if distance <= 5.0d  then return 5 end;
+      if distance <= 10.0d then return 1 end;
       return 0;
    end;
 

@@ -520,10 +520,10 @@
         "name": "Darts",
         "uuid": "b895b252-6bf6-4545-bb68-4031785c255a",
         "practices": [
-          "floating-point"
+          "math-functions"
         ],
         "prerequisites": [
-          "floating-point",
+          "math-functions",
           "conditionals"
         ],
         "difficulty": 2

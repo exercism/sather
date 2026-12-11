@@ -19,7 +19,7 @@ CRICKET_OVAL::boundary_length(70.0d)
 
 ## 2. How far from the pitch?
 
-Given a fielder's position, return how far they stand from the middle of the pitch: the square root of x² + y².
+Given a fielder's position, return how far they stand from the middle of the pitch in a straight line: the square root of x² + y².
 
 ```sather
 CRICKET_OVAL::distance_from_pitch(30.0d, 40.0d)

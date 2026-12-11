@@ -20,6 +20,7 @@ This track uses `FLTD` throughout; there is no reason to reach for `FLT` unless 
 | `/` | division, keeping the fraction |
 
 There is no `%` for `FLTD`.
+Math Functions covers `.mod`, which does that job.
 
 Both operands must be `FLTD`.
 Mixing an `INT` in is a compile error, not a silent conversion — which is a feature: the one place this bites is exactly the place people get it wrong.
@@ -44,7 +45,7 @@ Convert before dividing, never after: `cubic_cm.fltd / 1000.0d` keeps the fracti
    (2.0d).max(3.0d)  -- 3.0
 ```
 
-Powers, trigonometry, `exp` and `log` are covered in Math Functions.
+Powers, distances, remainders, trigonometry, `exp` and `log` are covered in Math Functions.
 
 ## Floating-point is approximate
 

@@ -5,6 +5,7 @@ Each is called on the number it works on:
 
 ```sather
    x.sqrt          -- not sqrt(x)
+   x.hypot(y)      -- not hypot(x, y)
    y.atan2(x)      -- not atan2(y, x)
 ```
 
@@ -28,6 +29,32 @@ The class name goes in front because a constant belongs to no particular number.
 | `x.square` | `x * x` |
 | `x.cube` | `x * x * x` |
 | `x.pow(y)` | `x` to the power `y`, which need not be whole |
+| `x.hypot(y)` | the square root of `x * x + y * y` |
+
+`x.hypot(y)` is the distance from (0, 0) to the point (`x`, `y`).
+Prefer it to `(x * x + y * y).sqrt`: it is shorter, and it still answers correctly when `x * x` alone would be too large for an `FLTD` to hold.
+
+## Remainders
+
+| Routine | Answers |
+| --- | --- |
+| `x.mod(y)` | what is left of `x` after taking away whole lots of `y` |
+
+`%` is for `INT` only; `.mod` is its `FLTD` counterpart.
+`y` need not be a whole number: `7.5d.mod(2.0d)` is `1.5`, and `FLTD::pi.mod(1.0d)` is `0.14159…`.
+
+The answer has the sign of `x`, the number `.mod` is called on:
+
+```sather
+   450.0d.mod(360.0d)       -- 90.0
+   (-90.0d).mod(360.0d)     -- -90.0, not 270.0
+```
+
+To bring an angle that may be negative into the range from 0 up to 360, add a turn and take the remainder again:
+
+```sather
+   (degrees.mod(360.0d) + 360.0d).mod(360.0d)
+```
 
 ## Trigonometry
 

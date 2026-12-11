@@ -32,7 +32,7 @@ class COMPLEX is
    end;
 
    abs : FLTD is
-      return (real * real + imaginary * imaginary).sqrt;
+      return real.hypot(imaginary);
    end;
 
    conjugate : SAME is

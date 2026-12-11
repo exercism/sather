@@ -30,7 +30,7 @@
 - Another `typecase`.
   Each arm makes a new call-out of the same kind.
 - A bearing plus 180 can be 360 or more.
-  If it is, take 360 away.
+  `.mod(360.0d)` brings it back below 360.
 
 ## 5. Add bearings
 
