@@ -18,9 +18,7 @@ This track uses `FLTD` throughout; there is no reason to reach for `FLT` unless 
 | --- | --- |
 | `+` `-` `*` | as for `INT` |
 | `/` | division, keeping the fraction |
-
-There is no `%` for `FLTD`.
-Math Functions covers `.mod`, which does that job.
+| `%` | the remainder, which may have a fraction: `7.5d % 2.0d` is `1.5` |
 
 Both operands must be `FLTD`.
 Mixing an `INT` in is a compile error, not a silent conversion — which is a feature: the one place this bites is exactly the place people get it wrong.

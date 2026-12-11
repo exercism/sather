@@ -69,10 +69,11 @@ One step up and one step across is 45 degrees.
 
 ## Remainders
 
-`%` only works on `INT`.
-For an `FLTD`, `.mod` answers what is left after taking away as many whole lots of its argument as fit:
+`%` works on an `FLTD` as well as on an `INT`, and `.mod` is the same thing written as a routine.
+Both answer what is left after taking away as many whole lots of the second number as fit:
 
 ```sather
+   7.5d % 2.0d            -- 1.5
    7.5d.mod(2.0d)         -- 1.5
    400.0d.mod(360.0d)     -- 40.0
    360.0d.mod(360.0d)     -- 0.0

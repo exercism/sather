@@ -40,7 +40,7 @@ Prefer it to `(x * x + y * y).sqrt`: it is shorter, and it still answers correct
 | --- | --- |
 | `x.mod(y)` | what is left of `x` after taking away whole lots of `y` |
 
-`%` is for `INT` only; `.mod` is its `FLTD` counterpart.
+`x % y` is the same call written as an operator.
 `y` need not be a whole number: `7.5d.mod(2.0d)` is `1.5`, and `FLTD::pi.mod(1.0d)` is `0.14159…`.
 
 The answer has the sign of `x`, the number `.mod` is called on:
@@ -49,6 +49,8 @@ The answer has the sign of `x`, the number `.mod` is called on:
    450.0d.mod(360.0d)       -- 90.0
    (-90.0d).mod(360.0d)     -- -90.0, not 270.0
 ```
+
+`INT` differs: `-7 % 3` is `2`, never negative.
 
 To bring an angle that may be negative into the range from 0 up to 360, add a turn and take the remainder again:
 

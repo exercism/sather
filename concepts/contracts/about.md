@@ -58,8 +58,9 @@ Checked on entry to and exit from every public routine, when checking is on.
 That includes entry to `create`, when there is no object yet and `self` is void.
 Reading an attribute from a void `self` stops the program, which is what the `void(self) or` allows for: `or` stops at the first true part.
 
-An `immutable class` may declare an invariant, but this compiler never checks it.
-For a value, put the promise in `post` on the routines that make one.
+An `immutable class` may declare an invariant too.
+It is checked on the value a routine is called on, so a routine that answers a new, broken value is not caught until something is called on that value.
+To catch it where it is made, put the promise in `post` on the routines that make one.
 
 ## Switching it on
 
