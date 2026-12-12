@@ -16,6 +16,8 @@ This compiles and runs each exercise in the [`exercism/sather-test-runner`][test
 CI runs the same script.
 To test one exercise, run `bin/verify-exercises-in-docker <exercise-slug>`.
 To test against a locally built test runner image, add `-i <image>`.
+To verify `n` exercises at a time, add `-j <n>`, or `-j 0` for one per CPU, as CI does.
+Each exercise's output is printed in one piece when it finishes.
 
 `bin/verify-exercises` takes the same arguments.
 Instead of running the test runner, it compiles each exercise with `sacomp -chk` in the same image and runs the tests, as [students are told to][tests].
