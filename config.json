@@ -343,6 +343,18 @@
         "status": "beta"
       },
       {
+        "slug": "juice-bar",
+        "name": "Juice Bar",
+        "uuid": "fee67cfc-78f4-4293-8409-52f1c048c4f4",
+        "concepts": [
+          "partial-classes"
+        ],
+        "prerequisites": [
+          "code-inclusion"
+        ],
+        "status": "beta"
+      },
+      {
         "slug": "bush-walk",
         "name": "Bush Walk",
         "uuid": "64b36bde-2ac7-45c6-9e24-be5d8f7cc379",
@@ -1871,6 +1883,11 @@
       "uuid": "38381813-b931-4793-89f9-244a97b2066b",
       "slug": "code-inclusion",
       "name": "Code Inclusion"
+    },
+    {
+      "uuid": "11fefa66-9cb1-4126-9af2-f45395f322d9",
+      "slug": "partial-classes",
+      "name": "Partial Classes"
     },
     {
       "uuid": "963a400c-cc1c-4921-9262-095b3d504922",

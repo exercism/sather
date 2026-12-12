@@ -1,0 +1,9 @@
+{
+  "tasks": {
+    "BLEND::fruit_count": 1,
+    "BLEND::menu_line": 1,
+    "GREEN_GIANT": 2,
+    "CUP": 3,
+    "TROPICAL": 3
+  }
+}

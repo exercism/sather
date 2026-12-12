@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://www.gnu.org/software/sather/docs-1.2/specification/stubssection.html",
+    "description": "Partial classes and stubs"
+  },
+  {
+    "url": "https://www.gnu.org/software/sather/docs-1.2/specification/codeinclusion.html",
+    "description": "Code inclusion and include clauses"
+  }
+]

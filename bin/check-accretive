@@ -68,7 +68,7 @@ def feature_name(line):
     if s.startswith("--") or s in ("is", "end;") or s.startswith(("pre ", "post ")):
         return None
     toks = s.split()
-    while toks and toks[0] in ("private", "readonly", "shared", "const", "attr"):
+    while toks and toks[0] in ("private", "readonly", "shared", "const", "attr", "stub"):
         toks = toks[1:]
     if not toks or toks[0] == "include":
         return None

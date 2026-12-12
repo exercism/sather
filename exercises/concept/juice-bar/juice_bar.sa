@@ -1,0 +1,63 @@
+partial class BLEND is
+
+   stub name : STR;
+
+   stub fruits : ARRAY{STR};
+
+   -- Replace the placeholder routines in BLEND, GREEN_GIANT, CUP and TROPICAL.
+
+   fruit_count : INT is
+      raise "unimplemented";
+   end;
+
+   menu_line : STR is
+      raise "unimplemented";
+   end;
+
+end; -- partial class BLEND
+
+class SUNRISE is
+
+   include BLEND;
+
+   name : STR is return "Sunrise"; end;
+
+   fruits : ARRAY{STR} is return |"mango", "orange"|; end;
+
+end; -- class SUNRISE
+
+class GREEN_GIANT is
+
+   fruit_count : INT is
+      raise "unimplemented";
+   end;
+
+   menu_line : STR is
+      raise "unimplemented";
+   end;
+
+end; -- class GREEN_GIANT
+
+partial class CUP is
+
+   price_cents : INT is
+      raise "unimplemented";
+   end;
+
+end; -- partial class CUP
+
+class TROPICAL is
+
+   fruit_count : INT is
+      raise "unimplemented";
+   end;
+
+   menu_line : STR is
+      raise "unimplemented";
+   end;
+
+   price_cents : INT is
+      raise "unimplemented";
+   end;
+
+end; -- class TROPICAL

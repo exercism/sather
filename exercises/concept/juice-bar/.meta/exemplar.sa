@@ -1,0 +1,56 @@
+partial class BLEND is
+
+   stub name : STR;
+
+   stub fruits : ARRAY{STR};
+
+   fruit_count : INT is return fruits.size; end;
+
+   menu_line : STR is return name + ": " + fruit_count + " fruits"; end;
+
+end; -- partial class BLEND
+
+class SUNRISE is
+
+   include BLEND;
+
+   name : STR is return "Sunrise"; end;
+
+   fruits : ARRAY{STR} is return |"mango", "orange"|; end;
+
+end; -- class SUNRISE
+
+class GREEN_GIANT is
+
+   -- Only the stubs: fruit_count and menu_line come from BLEND.
+   include BLEND;
+
+   name : STR is return "Green Giant"; end;
+
+   fruits : ARRAY{STR} is return |"kiwi", "apple", "lime", "pear"|; end;
+
+end; -- class GREEN_GIANT
+
+partial class CUP is
+
+   stub ml : INT;
+
+   -- Met by BLEND's fruit_count in any drink that includes both.
+   stub fruit_count : INT;
+
+   price_cents : INT is return ml + 50 * fruit_count; end;
+
+end; -- partial class CUP
+
+class TROPICAL is
+
+   include BLEND;
+   include CUP;
+
+   name : STR is return "Tropical"; end;
+
+   fruits : ARRAY{STR} is return |"pineapple", "mango", "passionfruit"|; end;
+
+   ml : INT is return 400; end;
+
+end; -- class TROPICAL

@@ -1,0 +1,30 @@
+class JUICE_BAR_TEST is
+   include EXERCISM_TEST;
+
+   main is
+      class_name("JUICE_BAR");
+
+      -- Task 1
+      test("the sunrise counts its fruits", SUNRISE::fruit_count, 2);
+      test("the sunrise has a menu line",
+           SUNRISE::menu_line, "Sunrise: 2 fruits");
+
+      -- Task 2
+      test("the green giant counts its fruits", GREEN_GIANT::fruit_count, 4);
+      test("the green giant has a menu line",
+           GREEN_GIANT::menu_line, "Green Giant: 4 fruits");
+
+      -- Task 3
+      test("the tropical counts its fruits", TROPICAL::fruit_count, 3);
+      test("the tropical has a menu line",
+           TROPICAL::menu_line, "Tropical: 3 fruits");
+      test("the tropical is priced by its cup and its fruits",
+           TROPICAL::price_cents, 550);
+
+      -- Mixing a blend into one drink does not change another.
+      test("the sunrise is untouched by the others",
+           SUNRISE::menu_line, "Sunrise: 2 fruits");
+
+      finish;
+   end;
+end; -- class JUICE_BAR_TEST
