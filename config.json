@@ -844,6 +844,18 @@
         "difficulty": 3
       },
       {
+        "slug": "proverb",
+        "name": "Proverb",
+        "uuid": "30444c81-f28c-4b5a-91f7-cfcaf40f5320",
+        "practices": [],
+        "prerequisites": [
+          "arrays",
+          "iterators",
+          "strings"
+        ],
+        "difficulty": 3
+      },
+      {
         "slug": "queen-attack",
         "name": "Queen Attack",
         "uuid": "c9ec18ce-7526-48b9-b6fc-a2758d62a9b4",
@@ -1119,18 +1131,6 @@
         "prerequisites": [
           "arrays",
           "iterators"
-        ],
-        "difficulty": 4
-      },
-      {
-        "slug": "proverb",
-        "name": "Proverb",
-        "uuid": "30444c81-f28c-4b5a-91f7-cfcaf40f5320",
-        "practices": [],
-        "prerequisites": [
-          "arrays",
-          "iterators",
-          "strings"
         ],
         "difficulty": 4
       },

@@ -83,6 +83,14 @@ A variable lasts until the end of the routine it was made in.
 
 Read the second line right to left: take what `tablets` is now, take away 3, and put the answer back into `tablets`.
 
+~~~~exercism/caution
+**If the compiler says** `No match for the internal call VET::tablets(INT)`
+
+The first time you use a variable, it needs `::=`, with two colons.
+Without them, Sather doesn't know `tablets` is a new variable, so it looks for a routine called `tablets` and can't find one.
+(`VET` is the name of your class.)
+~~~~
+
 Variables work the same way for any type: `name ::= "Rex";` makes a `STR`.
 
 A few words belong to Sather and cannot be used as names.

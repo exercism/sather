@@ -25,6 +25,14 @@ Inside the loop, `:=` puts the new value back each time:
    total := total + 5;
 ```
 
+~~~~exercism/caution
+**If the compiler says** `No match for the call INT::is_eq(INT)`
+
+Look for an `=` that should be `:=`.
+`is_eq` is Sather's name for `=`, which only asks "are these the same?" and changes nothing.
+`:=` is the one that puts a new value in.
+~~~~
+
 ## until!
 
 `until!` takes a question.
