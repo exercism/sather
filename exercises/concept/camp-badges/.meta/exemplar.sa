@@ -10,7 +10,7 @@ class BADGE is
    reset is
       -- A shared STR starts void, so the camp's name is set here too.
       count := 0;
-      camp := "Camp";
+      camp := "Mystery Camp";
    end;
 
    issued : INT is
