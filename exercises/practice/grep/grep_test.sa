@@ -103,7 +103,7 @@ class GREP_TEST is
       flags_15 : ARRAY{STR} := #ARRAY{STR}(0);
       files_15 : ARRAY{STR} := |"iliad.txt", "midsummer-night.txt", "paradise-lost.txt"|;
       expected_15 : ARRAY{STR} := |"iliad.txt:Of Atreus, Agamemnon, King of men."|;
-      test("Test grepping multiples files at once - Multiple files, one match, no flags", GREP::search("Agamemnon", flags_15, files_15).str, expected_15.str);
+      test("Test grepping multiple files at once - Multiple files, one match, no flags", GREP::search("Agamemnon", flags_15, files_15).str, expected_15.str);
 
       flags_16 : ARRAY{STR} := #ARRAY{STR}(0);
       files_16 : ARRAY{STR} := |"iliad.txt", "midsummer-night.txt", "paradise-lost.txt"|;
@@ -112,7 +112,7 @@ class GREP_TEST is
          "midsummer-night.txt:But I beseech your grace that I may know",
          "midsummer-night.txt:The worst that may befall me in this case,"
       |;
-      test("Test grepping multiples files at once - Multiple files, several matches, no flags", GREP::search("may", flags_16, files_16).str, expected_16.str);
+      test("Test grepping multiple files at once - Multiple files, several matches, no flags", GREP::search("may", flags_16, files_16).str, expected_16.str);
 
       flags_17 : ARRAY{STR} := |"-n"|;
       files_17 : ARRAY{STR} := |"iliad.txt", "midsummer-night.txt", "paradise-lost.txt"|;
@@ -122,7 +122,7 @@ class GREP_TEST is
          "paradise-lost.txt:2:Of that Forbidden Tree, whose mortal tast",
          "paradise-lost.txt:6:Sing Heav'nly Muse, that on the secret top"
       |;
-      test("Test grepping multiples files at once - Multiple files, several matches, print line numbers flag", GREP::search("that", flags_17, files_17).str, expected_17.str);
+      test("Test grepping multiple files at once - Multiple files, several matches, print line numbers flag", GREP::search("that", flags_17, files_17).str, expected_17.str);
 
       flags_18 : ARRAY{STR} := |"-l"|;
       files_18 : ARRAY{STR} := |"iliad.txt", "midsummer-night.txt", "paradise-lost.txt"|;
@@ -130,7 +130,7 @@ class GREP_TEST is
          "iliad.txt",
          "paradise-lost.txt"
       |;
-      test("Test grepping multiples files at once - Multiple files, one match, print file names flag", GREP::search("who", flags_18, files_18).str, expected_18.str);
+      test("Test grepping multiple files at once - Multiple files, several matches, print file names flag", GREP::search("who", flags_18, files_18).str, expected_18.str);
 
       flags_19 : ARRAY{STR} := |"-i"|;
       files_19 : ARRAY{STR} := |"iliad.txt", "midsummer-night.txt", "paradise-lost.txt"|;
@@ -146,7 +146,7 @@ class GREP_TEST is
          "paradise-lost.txt:Restore us, and regain the blissful Seat,",
          "paradise-lost.txt:Sing Heav'nly Muse, that on the secret top"
       |;
-      test("Test grepping multiples files at once - Multiple files, several matches, case-insensitive flag", GREP::search("TO", flags_19, files_19).str, expected_19.str);
+      test("Test grepping multiple files at once - Multiple files, several matches, case-insensitive flag", GREP::search("TO", flags_19, files_19).str, expected_19.str);
 
       flags_20 : ARRAY{STR} := |"-v"|;
       files_20 : ARRAY{STR} := |"iliad.txt", "midsummer-night.txt", "paradise-lost.txt"|;
@@ -155,22 +155,22 @@ class GREP_TEST is
          "iliad.txt:The noble Chief Achilles from the son",
          "midsummer-night.txt:If I refuse to wed Demetrius."
       |;
-      test("Test grepping multiples files at once - Multiple files, several matches, inverted flag", GREP::search("a", flags_20, files_20).str, expected_20.str);
+      test("Test grepping multiple files at once - Multiple files, several matches, inverted flag", GREP::search("a", flags_20, files_20).str, expected_20.str);
 
       flags_21 : ARRAY{STR} := |"-x"|;
       files_21 : ARRAY{STR} := |"iliad.txt", "midsummer-night.txt", "paradise-lost.txt"|;
       expected_21 : ARRAY{STR} := |"midsummer-night.txt:But I beseech your grace that I may know"|;
-      test("Test grepping multiples files at once - Multiple files, one match, match entire lines flag", GREP::search("But I beseech your grace that I may know", flags_21, files_21).str, expected_21.str);
+      test("Test grepping multiple files at once - Multiple files, one match, match entire lines flag", GREP::search("But I beseech your grace that I may know", flags_21, files_21).str, expected_21.str);
 
       flags_22 : ARRAY{STR} := |"-n", "-i", "-x"|;
       files_22 : ARRAY{STR} := |"iliad.txt", "midsummer-night.txt", "paradise-lost.txt"|;
       expected_22 : ARRAY{STR} := |"paradise-lost.txt:4:With loss of Eden, till one greater Man"|;
-      test("Test grepping multiples files at once - Multiple files, one match, multiple flags", GREP::search("WITH LOSS OF EDEN, TILL ONE GREATER MAN", flags_22, files_22).str, expected_22.str);
+      test("Test grepping multiple files at once - Multiple files, one match, multiple flags", GREP::search("WITH LOSS OF EDEN, TILL ONE GREATER MAN", flags_22, files_22).str, expected_22.str);
 
       flags_23 : ARRAY{STR} := |"-n", "-l", "-x", "-i"|;
       files_23 : ARRAY{STR} := |"iliad.txt", "midsummer-night.txt", "paradise-lost.txt"|;
       expected_23 : ARRAY{STR} := #ARRAY{STR}(0);
-      test("Test grepping multiples files at once - Multiple files, no matches, various flags", GREP::search("Frodo", flags_23, files_23).str, expected_23.str);
+      test("Test grepping multiple files at once - Multiple files, no matches, various flags", GREP::search("Frodo", flags_23, files_23).str, expected_23.str);
 
       flags_24 : ARRAY{STR} := |"-n", "-l"|;
       files_24 : ARRAY{STR} := |"iliad.txt", "midsummer-night.txt", "paradise-lost.txt"|;
@@ -178,7 +178,7 @@ class GREP_TEST is
          "iliad.txt",
          "paradise-lost.txt"
       |;
-      test("Test grepping multiples files at once - Multiple files, several matches, file flag takes precedence over line number flag", GREP::search("who", flags_24, files_24).str, expected_24.str);
+      test("Test grepping multiple files at once - Multiple files, several matches, file flag takes precedence over line number flag", GREP::search("who", flags_24, files_24).str, expected_24.str);
 
       flags_25 : ARRAY{STR} := |"-x", "-v"|;
       files_25 : ARRAY{STR} := |"iliad.txt", "midsummer-night.txt", "paradise-lost.txt"|;
@@ -207,7 +207,7 @@ class GREP_TEST is
          "paradise-lost.txt:Of Oreb, or of Sinai, didst inspire",
          "paradise-lost.txt:That Shepherd, who first taught the chosen Seed"
       |;
-      test("Test grepping multiples files at once - Multiple files, several matches, inverted and match entire lines flags", GREP::search("Illustrious into Ades premature,", flags_25, files_25).str, expected_25.str);
+      test("Test grepping multiple files at once - Multiple files, several matches, inverted and match entire lines flags", GREP::search("Illustrious into Ades premature,", flags_25, files_25).str, expected_25.str);
 
       finish;
    end;
