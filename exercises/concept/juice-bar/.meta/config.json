@@ -1,0 +1,18 @@
+{
+  "authors": [
+    "keiravillekode"
+  ],
+  "files": {
+    "solution": [
+      "juice_bar.sa"
+    ],
+    "test": [
+      "juice_bar_test.sa"
+    ],
+    "exemplar": [
+      ".meta/exemplar.sa"
+    ]
+  },
+  "icon": "mixed-juices",
+  "blurb": "Learn about Sather's mixins by blending drinks at a juice bar."
+}
