@@ -1,0 +1,16 @@
+class TOWER_OF_HANOI is
+
+   moves(discs, pegs : INT) : INT
+      pre 3 <= pegs and pegs <= 4
+   is
+      if discs = 0 then return 0; end;
+      if pegs = 3 then return 2 * moves(discs - 1, 3) + 1; end;
+      best ::= moves(discs, 3);
+      loop
+         k ::= 1.upto!(discs - 1);
+         best := best.min(2 * moves(k, 4) + moves(discs - k, 3));
+      end;
+      return best;
+   end;
+
+end; -- class TOWER_OF_HANOI

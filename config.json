@@ -1185,6 +1185,19 @@
         "difficulty": 4
       },
       {
+        "slug": "tower-of-hanoi",
+        "name": "Tower of Hanoi",
+        "uuid": "84b68ec9-e57a-4a92-bb7f-a9a6f5ecbf2d",
+        "practices": [
+          "recursion"
+        ],
+        "prerequisites": [
+          "recursion",
+          "contracts"
+        ],
+        "difficulty": 4
+      },
+      {
         "slug": "custom-set",
         "name": "Custom Set",
         "uuid": "919d9519-c0fa-40c2-8d20-22ffa9d39b90",

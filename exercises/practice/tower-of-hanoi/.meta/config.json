@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "keiravillekode"
+  ],
+  "files": {
+    "solution": [
+      "tower_of_hanoi.sa"
+    ],
+    "test": [
+      "tower_of_hanoi_test.sa"
+    ],
+    "example": [
+      ".meta/example.sa"
+    ]
+  },
+  "icon": "missing-number",
+  "blurb": "Count the fewest moves to solve the Tower of Hanoi puzzle with three or four pegs.",
+  "source": "Wikipedia",
+  "source_url": "https://en.wikipedia.org/wiki/Tower_of_Hanoi"
+}
