@@ -1,0 +1,165 @@
+[
+  {
+    "description": "three pegs",
+    "cases": [
+      {
+        "description": "0 discs",
+        "property": "moves",
+        "input": {
+          "discs": 0,
+          "pegs": 3
+        },
+        "expected": 0
+      },
+      {
+        "description": "1 disc",
+        "property": "moves",
+        "input": {
+          "discs": 1,
+          "pegs": 3
+        },
+        "expected": 1
+      },
+      {
+        "description": "2 discs",
+        "property": "moves",
+        "input": {
+          "discs": 2,
+          "pegs": 3
+        },
+        "expected": 3
+      },
+      {
+        "description": "3 discs",
+        "property": "moves",
+        "input": {
+          "discs": 3,
+          "pegs": 3
+        },
+        "expected": 7
+      },
+      {
+        "description": "4 discs",
+        "property": "moves",
+        "input": {
+          "discs": 4,
+          "pegs": 3
+        },
+        "expected": 15
+      },
+      {
+        "description": "8 discs",
+        "property": "moves",
+        "input": {
+          "discs": 8,
+          "pegs": 3
+        },
+        "expected": 255
+      },
+      {
+        "description": "10 discs",
+        "property": "moves",
+        "input": {
+          "discs": 10,
+          "pegs": 3
+        },
+        "expected": 1023
+      }
+    ]
+  },
+  {
+    "description": "four pegs",
+    "cases": [
+      {
+        "description": "0 discs",
+        "property": "moves",
+        "input": {
+          "discs": 0,
+          "pegs": 4
+        },
+        "expected": 0
+      },
+      {
+        "description": "1 disc",
+        "property": "moves",
+        "input": {
+          "discs": 1,
+          "pegs": 4
+        },
+        "expected": 1
+      },
+      {
+        "description": "2 discs",
+        "property": "moves",
+        "input": {
+          "discs": 2,
+          "pegs": 4
+        },
+        "expected": 3
+      },
+      {
+        "description": "3 discs",
+        "property": "moves",
+        "input": {
+          "discs": 3,
+          "pegs": 4
+        },
+        "expected": 5
+      },
+      {
+        "description": "4 discs",
+        "property": "moves",
+        "input": {
+          "discs": 4,
+          "pegs": 4
+        },
+        "expected": 9
+      },
+      {
+        "description": "5 discs",
+        "property": "moves",
+        "input": {
+          "discs": 5,
+          "pegs": 4
+        },
+        "expected": 13
+      },
+      {
+        "description": "6 discs",
+        "property": "moves",
+        "input": {
+          "discs": 6,
+          "pegs": 4
+        },
+        "expected": 17
+      },
+      {
+        "description": "8 discs",
+        "property": "moves",
+        "input": {
+          "discs": 8,
+          "pegs": 4
+        },
+        "expected": 33
+      },
+      {
+        "description": "10 discs",
+        "property": "moves",
+        "input": {
+          "discs": 10,
+          "pegs": 4
+        },
+        "expected": 49
+      },
+      {
+        "description": "12 discs",
+        "property": "moves",
+        "input": {
+          "discs": 12,
+          "pegs": 4
+        },
+        "expected": 81
+      }
+    ]
+  }
+]
