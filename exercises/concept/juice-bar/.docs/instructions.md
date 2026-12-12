@@ -3,12 +3,12 @@
 A juice bar makes every drink on its menu the same way: a blend of fruits, poured into a cup.
 Each drink only has to say what goes into it.
 
-The stub gives you the partial class `BLEND` with its two stubs, the finished `SUNRISE` drink, and three more classes with placeholder routines.
+We have provided you with the partial class `BLEND` and its two stubs, the finished `SUNRISE` drink, and three more classes with placeholder routines.
 Replace each class's placeholders with the real body.
 
 ## 1. The blend
 
-Write the two routines of `BLEND` using its stubs, `name` and `fruits`.
+Write the two routines of `BLEND` using its stubs `name` and `fruits`.
 `fruit_count` is how many fruits are in the drink, and `menu_line` is its name and that count.
 
 `SUNRISE` already includes `BLEND` and supplies the stubs, so once `BLEND` works, so does `SUNRISE`:
