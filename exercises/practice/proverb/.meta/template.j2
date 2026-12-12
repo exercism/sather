@@ -1,0 +1,8 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+
+      strings_{{ case.index }} : ARRAY{STR} := {{ case.input.strings | sa("STR") }};
+{{ m.test_str(case, "PROVERB::recite(strings_" ~ case.index ~ ")", case.expected | sa_rows, "ARRAY{STR}") }}
+{% endfor %}
+{{ m.end() }}

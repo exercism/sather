@@ -1,0 +1,75 @@
+class TWELVE_DAYS_TEST is
+   include EXERCISM_TEST;
+
+   main is
+      class_name("TWELVE_DAYS");
+
+      expected_1 : ARRAY{STR} := |"On the first day of Christmas my true love gave to me: a Partridge in a Pear Tree."|;
+      test("verse - first day a partridge in a pear tree", TWELVE_DAYS::recite(1, 1).str, expected_1.str);
+
+      expected_2 : ARRAY{STR} := |"On the second day of Christmas my true love gave to me: two Turtle Doves, and a Partridge in a Pear Tree."|;
+      test("verse - second day two turtle doves", TWELVE_DAYS::recite(2, 2).str, expected_2.str);
+
+      expected_3 : ARRAY{STR} := |"On the third day of Christmas my true love gave to me: three French Hens, two Turtle Doves, and a Partridge in a Pear Tree."|;
+      test("verse - third day three french hens", TWELVE_DAYS::recite(3, 3).str, expected_3.str);
+
+      expected_4 : ARRAY{STR} := |"On the fourth day of Christmas my true love gave to me: four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree."|;
+      test("verse - fourth day four calling birds", TWELVE_DAYS::recite(4, 4).str, expected_4.str);
+
+      expected_5 : ARRAY{STR} := |"On the fifth day of Christmas my true love gave to me: five Gold Rings, four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree."|;
+      test("verse - fifth day five gold rings", TWELVE_DAYS::recite(5, 5).str, expected_5.str);
+
+      expected_6 : ARRAY{STR} := |"On the sixth day of Christmas my true love gave to me: six Geese-a-Laying, five Gold Rings, four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree."|;
+      test("verse - sixth day six geese-a-laying", TWELVE_DAYS::recite(6, 6).str, expected_6.str);
+
+      expected_7 : ARRAY{STR} := |"On the seventh day of Christmas my true love gave to me: seven Swans-a-Swimming, six Geese-a-Laying, five Gold Rings, four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree."|;
+      test("verse - seventh day seven swans-a-swimming", TWELVE_DAYS::recite(7, 7).str, expected_7.str);
+
+      expected_8 : ARRAY{STR} := |"On the eighth day of Christmas my true love gave to me: eight Maids-a-Milking, seven Swans-a-Swimming, six Geese-a-Laying, five Gold Rings, four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree."|;
+      test("verse - eighth day eight maids-a-milking", TWELVE_DAYS::recite(8, 8).str, expected_8.str);
+
+      expected_9 : ARRAY{STR} := |"On the ninth day of Christmas my true love gave to me: nine Ladies Dancing, eight Maids-a-Milking, seven Swans-a-Swimming, six Geese-a-Laying, five Gold Rings, four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree."|;
+      test("verse - ninth day nine ladies dancing", TWELVE_DAYS::recite(9, 9).str, expected_9.str);
+
+      expected_10 : ARRAY{STR} := |"On the tenth day of Christmas my true love gave to me: ten Lords-a-Leaping, nine Ladies Dancing, eight Maids-a-Milking, seven Swans-a-Swimming, six Geese-a-Laying, five Gold Rings, four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree."|;
+      test("verse - tenth day ten lords-a-leaping", TWELVE_DAYS::recite(10, 10).str, expected_10.str);
+
+      expected_11 : ARRAY{STR} := |"On the eleventh day of Christmas my true love gave to me: eleven Pipers Piping, ten Lords-a-Leaping, nine Ladies Dancing, eight Maids-a-Milking, seven Swans-a-Swimming, six Geese-a-Laying, five Gold Rings, four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree."|;
+      test("verse - eleventh day eleven pipers piping", TWELVE_DAYS::recite(11, 11).str, expected_11.str);
+
+      expected_12 : ARRAY{STR} := |"On the twelfth day of Christmas my true love gave to me: twelve Drummers Drumming, eleven Pipers Piping, ten Lords-a-Leaping, nine Ladies Dancing, eight Maids-a-Milking, seven Swans-a-Swimming, six Geese-a-Laying, five Gold Rings, four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree."|;
+      test("verse - twelfth day twelve drummers drumming", TWELVE_DAYS::recite(12, 12).str, expected_12.str);
+
+      expected_13 : ARRAY{STR} := |
+         "On the first day of Christmas my true love gave to me: a Partridge in a Pear Tree.",
+         "On the second day of Christmas my true love gave to me: two Turtle Doves, and a Partridge in a Pear Tree.",
+         "On the third day of Christmas my true love gave to me: three French Hens, two Turtle Doves, and a Partridge in a Pear Tree."
+      |;
+      test("lyrics - recites first three verses of the song", TWELVE_DAYS::recite(1, 3).str, expected_13.str);
+
+      expected_14 : ARRAY{STR} := |
+         "On the fourth day of Christmas my true love gave to me: four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree.",
+         "On the fifth day of Christmas my true love gave to me: five Gold Rings, four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree.",
+         "On the sixth day of Christmas my true love gave to me: six Geese-a-Laying, five Gold Rings, four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree."
+      |;
+      test("lyrics - recites three verses from the middle of the song", TWELVE_DAYS::recite(4, 6).str, expected_14.str);
+
+      expected_15 : ARRAY{STR} := |
+         "On the first day of Christmas my true love gave to me: a Partridge in a Pear Tree.",
+         "On the second day of Christmas my true love gave to me: two Turtle Doves, and a Partridge in a Pear Tree.",
+         "On the third day of Christmas my true love gave to me: three French Hens, two Turtle Doves, and a Partridge in a Pear Tree.",
+         "On the fourth day of Christmas my true love gave to me: four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree.",
+         "On the fifth day of Christmas my true love gave to me: five Gold Rings, four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree.",
+         "On the sixth day of Christmas my true love gave to me: six Geese-a-Laying, five Gold Rings, four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree.",
+         "On the seventh day of Christmas my true love gave to me: seven Swans-a-Swimming, six Geese-a-Laying, five Gold Rings, four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree.",
+         "On the eighth day of Christmas my true love gave to me: eight Maids-a-Milking, seven Swans-a-Swimming, six Geese-a-Laying, five Gold Rings, four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree.",
+         "On the ninth day of Christmas my true love gave to me: nine Ladies Dancing, eight Maids-a-Milking, seven Swans-a-Swimming, six Geese-a-Laying, five Gold Rings, four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree.",
+         "On the tenth day of Christmas my true love gave to me: ten Lords-a-Leaping, nine Ladies Dancing, eight Maids-a-Milking, seven Swans-a-Swimming, six Geese-a-Laying, five Gold Rings, four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree.",
+         "On the eleventh day of Christmas my true love gave to me: eleven Pipers Piping, ten Lords-a-Leaping, nine Ladies Dancing, eight Maids-a-Milking, seven Swans-a-Swimming, six Geese-a-Laying, five Gold Rings, four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree.",
+         "On the twelfth day of Christmas my true love gave to me: twelve Drummers Drumming, eleven Pipers Piping, ten Lords-a-Leaping, nine Ladies Dancing, eight Maids-a-Milking, seven Swans-a-Swimming, six Geese-a-Laying, five Gold Rings, four Calling Birds, three French Hens, two Turtle Doves, and a Partridge in a Pear Tree."
+      |;
+      test("lyrics - recites the whole song", TWELVE_DAYS::recite(1, 12).str, expected_15.str);
+
+      finish;
+   end;
+end; -- class TWELVE_DAYS_TEST

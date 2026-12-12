@@ -1,0 +1,70 @@
+class HOUSE_TEST is
+   include EXERCISM_TEST;
+
+   main is
+      class_name("HOUSE");
+
+      expected_1 : ARRAY{STR} := |"This is the house that Jack built."|;
+      test("verse one - the house that jack built", HOUSE::recite(1, 1).str, expected_1.str);
+
+      expected_2 : ARRAY{STR} := |"This is the malt that lay in the house that Jack built."|;
+      test("verse two - the malt that lay", HOUSE::recite(2, 2).str, expected_2.str);
+
+      expected_3 : ARRAY{STR} := |"This is the rat that ate the malt that lay in the house that Jack built."|;
+      test("verse three - the rat that ate", HOUSE::recite(3, 3).str, expected_3.str);
+
+      expected_4 : ARRAY{STR} := |"This is the cat that killed the rat that ate the malt that lay in the house that Jack built."|;
+      test("verse four - the cat that killed", HOUSE::recite(4, 4).str, expected_4.str);
+
+      expected_5 : ARRAY{STR} := |"This is the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built."|;
+      test("verse five - the dog that worried", HOUSE::recite(5, 5).str, expected_5.str);
+
+      expected_6 : ARRAY{STR} := |"This is the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built."|;
+      test("verse six - the cow with the crumpled horn", HOUSE::recite(6, 6).str, expected_6.str);
+
+      expected_7 : ARRAY{STR} := |"This is the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built."|;
+      test("verse seven - the maiden all forlorn", HOUSE::recite(7, 7).str, expected_7.str);
+
+      expected_8 : ARRAY{STR} := |"This is the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built."|;
+      test("verse eight - the man all tattered and torn", HOUSE::recite(8, 8).str, expected_8.str);
+
+      expected_9 : ARRAY{STR} := |"This is the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built."|;
+      test("verse nine - the priest all shaven and shorn", HOUSE::recite(9, 9).str, expected_9.str);
+
+      expected_10 : ARRAY{STR} := |"This is the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built."|;
+      test("verse 10 - the rooster that crowed in the morn", HOUSE::recite(10, 10).str, expected_10.str);
+
+      expected_11 : ARRAY{STR} := |"This is the farmer sowing his corn that kept the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built."|;
+      test("verse 11 - the farmer sowing his corn", HOUSE::recite(11, 11).str, expected_11.str);
+
+      expected_12 : ARRAY{STR} := |"This is the horse and the hound and the horn that belonged to the farmer sowing his corn that kept the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built."|;
+      test("verse 12 - the horse and the hound and the horn", HOUSE::recite(12, 12).str, expected_12.str);
+
+      expected_13 : ARRAY{STR} := |
+         "This is the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+         "This is the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+         "This is the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+         "This is the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+         "This is the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built."
+      |;
+      test("multiple verses", HOUSE::recite(4, 8).str, expected_13.str);
+
+      expected_14 : ARRAY{STR} := |
+         "This is the house that Jack built.",
+         "This is the malt that lay in the house that Jack built.",
+         "This is the rat that ate the malt that lay in the house that Jack built.",
+         "This is the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+         "This is the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+         "This is the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+         "This is the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+         "This is the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+         "This is the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+         "This is the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+         "This is the farmer sowing his corn that kept the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+         "This is the horse and the hound and the horn that belonged to the farmer sowing his corn that kept the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built."
+      |;
+      test("full rhyme", HOUSE::recite(1, 12).str, expected_14.str);
+
+      finish;
+   end;
+end; -- class HOUSE_TEST

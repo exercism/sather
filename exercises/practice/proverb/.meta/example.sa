@@ -1,0 +1,14 @@
+class PROVERB is
+
+   recite(strings : ARRAY{STR}) : ARRAY{STR} is
+      lines ::= #ARRAY{STR}(strings.size);
+      if strings.size = 0 then return lines end;
+      loop
+         i ::= 1.upto!(strings.size - 1);
+         lines[i - 1] := "For want of a " + strings[i - 1] + " the " + strings[i] + " was lost.";
+      end;
+      lines[strings.size - 1] := "And all for the want of a " + strings[0] + ".";
+      return lines;
+   end;
+
+end; -- class PROVERB

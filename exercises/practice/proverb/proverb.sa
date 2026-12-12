@@ -1,0 +1,7 @@
+class PROVERB is
+
+   recite(strings : ARRAY{STR}) : ARRAY{STR} is
+      return #ARRAY{STR}(0);
+   end;
+
+end; -- class PROVERB
