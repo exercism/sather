@@ -1,0 +1,7 @@
+class WORD_COUNT is
+
+   count_words(sentence : STR) : FMAP{STR,INT} is
+      return #FMAP{STR,INT};
+   end;
+
+end; -- class WORD_COUNT

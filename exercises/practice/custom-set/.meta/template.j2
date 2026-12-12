@@ -1,0 +1,32 @@
+{% import "macros.j2" as m with context %}
+{# A set of the case's element type, INT unless a track-specific case names
+   another, built from a list of elements. #}
+{% macro set_of(elements, t) -%}
+#CUSTOM_SET{{ "{" ~ t ~ "}" }}({{ elements | sa(t) }})
+{%- endmacro %}
+{% set routines = {"subset": "is_subset_of", "disjoint": "is_disjoint_from",
+                   "intersection": "intersection", "difference": "difference",
+                   "union": "union"} %}
+{{ m.begin() }}
+{% for case in cases %}
+
+{% set i = case.input %}
+{% set t = i.type if i.type is defined else "INT" %}
+{% if case.property == "empty" %}
+{{ m.test(case, set_of(i.set, t) ~ ".is_empty", case.expected | sa) }}
+{% elif case.property == "contains" %}
+{{ m.test(case, set_of(i.set, t) ~ ".contains(" ~ i.element | sa_as(t) ~ ")", case.expected | sa) }}
+{% elif case.property in ["subset", "disjoint"] %}
+{{ m.test(case, set_of(i.set1, t) ~ "." ~ routines[case.property] ~ "(" ~ set_of(i.set2, t) ~ ")", case.expected | sa) }}
+{% elif case.property == "equal" %}
+{{ m.test(case, set_of(i.set1, t) ~ " = " ~ set_of(i.set2, t), case.expected | sa) }}
+{% elif case.property == "add" %}
+      set_{{ case.index }} ::= {{ set_of(i.set, t) }};
+      set_{{ case.index }}.add({{ i.element | sa_as(t) }});
+{{ m.test(case, "set_" ~ case.index ~ " = " ~ set_of(case.expected, t), "true") }}
+{% else %}
+      set_{{ case.index }} ::= {{ set_of(i.set1, t) }}.{{ routines[case.property] }}({{ set_of(i.set2, t) }});
+{{ m.test(case, "set_" ~ case.index ~ " = " ~ set_of(case.expected, t), "true") }}
+{% endif %}
+{% endfor %}
+{{ m.end() }}

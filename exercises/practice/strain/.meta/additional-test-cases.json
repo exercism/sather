@@ -1,0 +1,131 @@
+[
+  {
+    "description": "other element types",
+    "cases": [
+      {
+        "description": "keeps floating-point numbers",
+        "property": "keep",
+        "input": {
+          "type": "FLTD",
+          "list": [
+            1.5,
+            3.25,
+            2.5,
+            4.0
+          ],
+          "predicate": "fn(x) -> x > 2.5"
+        },
+        "expected": [
+          3.25,
+          4.0
+        ]
+      },
+      {
+        "description": "discards floating-point numbers",
+        "property": "discard",
+        "input": {
+          "type": "FLTD",
+          "list": [
+            1.5,
+            3.25,
+            2.5,
+            4.0
+          ],
+          "predicate": "fn(x) -> x > 2.5"
+        },
+        "expected": [
+          1.5,
+          2.5
+        ]
+      },
+      {
+        "description": "keeps characters",
+        "property": "keep",
+        "input": {
+          "type": "CHAR",
+          "list": [
+            "s",
+            "a",
+            "t",
+            "h",
+            "e",
+            "r"
+          ],
+          "predicate": "fn(x) -> is_vowel(x)"
+        },
+        "expected": [
+          "a",
+          "e"
+        ]
+      },
+      {
+        "description": "discards characters",
+        "property": "discard",
+        "input": {
+          "type": "CHAR",
+          "list": [
+            "s",
+            "a",
+            "t",
+            "h",
+            "e",
+            "r"
+          ],
+          "predicate": "fn(x) -> is_vowel(x)"
+        },
+        "expected": [
+          "s",
+          "t",
+          "h",
+          "r"
+        ]
+      },
+      {
+        "description": "keeps booleans",
+        "property": "keep",
+        "input": {
+          "type": "BOOL",
+          "list": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "predicate": "fn(x) -> x"
+        },
+        "expected": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "description": "discards booleans",
+        "property": "discard",
+        "input": {
+          "type": "BOOL",
+          "list": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "predicate": "fn(x) -> x"
+        },
+        "expected": [
+          false
+        ]
+      },
+      {
+        "description": "keep on empty list of strings",
+        "property": "keep",
+        "input": {
+          "type": "STR",
+          "list": [],
+          "predicate": "fn(x) -> starts_with(x, 'z')"
+        },
+        "expected": []
+      }
+    ]
+  }
+]

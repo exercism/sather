@@ -1,0 +1,15 @@
+class ROBOT_NAME is
+
+   readonly attr name : STR;
+
+   create : SAME is
+      return new;
+   end;
+
+   reset is
+   end;
+
+   forget_all is
+   end;
+
+end; -- class ROBOT_NAME

@@ -1,0 +1,49 @@
+class ROBOT_NAME is
+
+   -- Every name in use, kept once for the whole class: no one robot can
+   -- know what the others are called.
+   private shared used : FSET{STR};
+
+   readonly attr name : STR;
+
+   create : SAME is
+      robot ::= new;
+      robot.reset;
+      return robot;
+   end;
+
+   private below(n : INT) : INT is
+      -- A random whole number from 0 up to n - 1.
+      return (RND::uniform * n.fltd).floor.int;
+   end;
+
+   private random_name : STR is
+      text ::= #FSTR(5);
+      loop
+         2.times!;
+         text := text + ('A'.int + below(26)).char;
+      end;
+      loop
+         3.times!;
+         text := text + below(10);
+      end;
+      return text.str;
+   end;
+
+   reset is
+      -- The old name stays in use, so the new one is sure to differ.
+      if used.size = 26 * 26 * 1000 then raise "no names left" end;
+      candidate ::= random_name;
+      loop
+         until!(~used.has(candidate));
+         candidate := random_name;
+      end;
+      used := used.insert(candidate);
+      name := candidate;
+   end;
+
+   forget_all is
+      used := #FSET{STR};
+   end;
+
+end; -- class ROBOT_NAME

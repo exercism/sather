@@ -1,0 +1,46 @@
+{% import "macros.j2" as m with context %}
+{# The predicates the cases describe as lambdas, by name in the class. #}
+{% set predicates = {
+     "fn(x) -> true": "always",
+     "fn(x) -> false": "never",
+     "fn(x) -> x % 2 == 1": "odd",
+     "fn(x) -> x % 2 == 0": "even",
+     "fn(x) -> starts_with(x, 'z')": "starts_with_z",
+     "fn(x) -> contains(x, 5)": "contains_five",
+     "fn(x) -> x > 2.5": "above_two_and_a_half",
+     "fn(x) -> is_vowel(x)": "is_vowel",
+     "fn(x) -> x": "itself"} %}
+{% call m.begin() %}
+   -- The predicates the cases describe as lambdas. A bound routine has to
+   -- be bound to a real routine, so they live here.
+   private always(x : INT) : BOOL is return true; end;
+   private never(x : INT) : BOOL is return false; end;
+   private odd(x : INT) : BOOL is return x % 2 = 1; end;
+   private even(x : INT) : BOOL is return x % 2 = 0; end;
+   private starts_with_z(s : STR) : BOOL is
+      return s.size > 0 and s[0] = 'z';
+   end;
+   private contains_five(a : ARRAY{INT}) : BOOL is return a.has(5); end;
+   private above_two_and_a_half(x : FLTD) : BOOL is return x > 2.5d; end;
+   private is_vowel(c : CHAR) : BOOL is
+      return c = 'a' or c = 'e' or c = 'i' or c = 'o' or c = 'u';
+   end;
+   private itself(b : BOOL) : BOOL is return b; end;
+{% endcall %}
+{% for case in cases %}
+
+{# The element type: named by a track-specific case, and otherwise that of
+   the first element, or INT for the canonical empty lists. #}
+{% if case.input.type is defined %}
+{% set t = case.input.type %}
+{% elif case.input.list %}
+{% set t = case.input.list[0] | sa_type %}
+{% else %}
+{% set t = "INT" %}
+{% endif %}
+{% set list = "list_" ~ case.index %}
+      {{ list }} : ARRAY{{ "{" ~ t ~ "}" }} := {{ case.input.list | sa(t) }};
+{% set call = "STRAIN{" ~ t ~ "}::" ~ case.property ~ "(" ~ list ~ ", bind(" ~ predicates[case.input.predicate] ~ "(_)))" %}
+{{ m.test_str(case, call, case.expected | sa(t), "ARRAY{" ~ t ~ "}") }}
+{% endfor %}
+{{ m.end() }}

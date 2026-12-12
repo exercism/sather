@@ -1,0 +1,194 @@
+class BOWLING_TEST is
+   include EXERCISM_TEST;
+
+   private rolled(rolls : ARRAY{INT}) : BOWLING is
+      -- A game with these rolls made, in order.
+      game ::= #BOWLING;
+      loop game.roll(rolls.elt!) end;
+      return game;
+   end;
+
+   main is
+      class_name("BOWLING");
+
+      rolls_1 : ARRAY{INT} := |0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0|;
+      test("should be able to score a game with all zeros", rolled(rolls_1).score, 0);
+
+      rolls_2 : ARRAY{INT} := |3, 6, 3, 6, 3, 6, 3, 6, 3, 6, 3, 6, 3, 6, 3, 6, 3, 6, 3, 6|;
+      test("should be able to score a game with no strikes or spares", rolled(rolls_2).score, 90);
+
+      rolls_3 : ARRAY{INT} := |6, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0|;
+      test("a spare followed by zeros is worth ten points", rolled(rolls_3).score, 10);
+
+      rolls_4 : ARRAY{INT} := |6, 4, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0|;
+      test("points scored in the roll after a spare are counted twice", rolled(rolls_4).score, 16);
+
+      rolls_5 : ARRAY{INT} := |5, 5, 3, 7, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0|;
+      test("consecutive spares each get a one roll bonus", rolled(rolls_5).score, 31);
+
+      rolls_6 : ARRAY{INT} := |0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 3, 7|;
+      test("a spare in the last frame gets a one roll bonus that is counted once", rolled(rolls_6).score, 17);
+
+      rolls_7 : ARRAY{INT} := |10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0|;
+      test("a strike earns ten points in a frame with a single roll", rolled(rolls_7).score, 10);
+
+      rolls_8 : ARRAY{INT} := |10, 5, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0|;
+      test("points scored in the two rolls after a strike are counted twice as a bonus", rolled(rolls_8).score, 26);
+
+      rolls_9 : ARRAY{INT} := |10, 10, 10, 5, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0|;
+      test("consecutive strikes each get the two roll bonus", rolled(rolls_9).score, 81);
+
+      rolls_10 : ARRAY{INT} := |0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 7, 1|;
+      test("a strike in the last frame gets a two roll bonus that is counted once", rolled(rolls_10).score, 18);
+
+      rolls_11 : ARRAY{INT} := |0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 7, 3|;
+      test("rolling a spare with the two roll bonus does not get a bonus roll", rolled(rolls_11).score, 20);
+
+      rolls_12 : ARRAY{INT} := |0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 10, 10|;
+      test("strikes with the two roll bonus do not get bonus rolls", rolled(rolls_12).score, 30);
+
+      rolls_13 : ARRAY{INT} := |0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 10, 0, 1|;
+      test("last two strikes followed by only last bonus with non strike points", rolled(rolls_13).score, 31);
+
+      rolls_14 : ARRAY{INT} := |0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 3, 10|;
+      test("a strike with the one roll bonus after a spare in the last frame does not get a bonus", rolled(rolls_14).score, 20);
+
+      rolls_15 : ARRAY{INT} := |10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10|;
+      test("all strikes is a perfect game", rolled(rolls_15).score, 300);
+
+      rolls_16 : ARRAY{INT} := #ARRAY{INT}(0);
+      protect
+         game_16 ::= rolled(rolls_16);
+         game_16.roll((-1));
+         test("rolls cannot score negative points", "no exception raised", "Negative roll is invalid");
+      when $STR then
+         test("rolls cannot score negative points", exception.str, "Negative roll is invalid");
+      end;
+
+      rolls_17 : ARRAY{INT} := #ARRAY{INT}(0);
+      protect
+         game_17 ::= rolled(rolls_17);
+         game_17.roll(11);
+         test("a roll cannot score more than 10 points", "no exception raised", "Pin count exceeds pins on the lane");
+      when $STR then
+         test("a roll cannot score more than 10 points", exception.str, "Pin count exceeds pins on the lane");
+      end;
+
+      rolls_18 : ARRAY{INT} := |5|;
+      protect
+         game_18 ::= rolled(rolls_18);
+         game_18.roll(6);
+         test("two rolls in a frame cannot score more than 10 points", "no exception raised", "Pin count exceeds pins on the lane");
+      when $STR then
+         test("two rolls in a frame cannot score more than 10 points", exception.str, "Pin count exceeds pins on the lane");
+      end;
+
+      rolls_19 : ARRAY{INT} := |0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10|;
+      protect
+         game_19 ::= rolled(rolls_19);
+         game_19.roll(11);
+         test("bonus roll after a strike in the last frame cannot score more than 10 points", "no exception raised", "Pin count exceeds pins on the lane");
+      when $STR then
+         test("bonus roll after a strike in the last frame cannot score more than 10 points", exception.str, "Pin count exceeds pins on the lane");
+      end;
+
+      rolls_20 : ARRAY{INT} := |0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 5|;
+      protect
+         game_20 ::= rolled(rolls_20);
+         game_20.roll(6);
+         test("two bonus rolls after a strike in the last frame cannot score more than 10 points", "no exception raised", "Pin count exceeds pins on the lane");
+      when $STR then
+         test("two bonus rolls after a strike in the last frame cannot score more than 10 points", exception.str, "Pin count exceeds pins on the lane");
+      end;
+
+      rolls_21 : ARRAY{INT} := |0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 10, 6|;
+      test("two bonus rolls after a strike in the last frame can score more than 10 points if one is a strike", rolled(rolls_21).score, 26);
+
+      rolls_22 : ARRAY{INT} := |0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 6|;
+      protect
+         game_22 ::= rolled(rolls_22);
+         game_22.roll(10);
+         test("the second bonus roll after a strike in the last frame cannot be a strike if the first one is not a strike", "no exception raised", "Pin count exceeds pins on the lane");
+      when $STR then
+         test("the second bonus roll after a strike in the last frame cannot be a strike if the first one is not a strike", exception.str, "Pin count exceeds pins on the lane");
+      end;
+
+      rolls_23 : ARRAY{INT} := |0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 10|;
+      protect
+         game_23 ::= rolled(rolls_23);
+         game_23.roll(11);
+         test("second bonus roll after a strike in the last frame cannot score more than 10 points", "no exception raised", "Pin count exceeds pins on the lane");
+      when $STR then
+         test("second bonus roll after a strike in the last frame cannot score more than 10 points", exception.str, "Pin count exceeds pins on the lane");
+      end;
+
+      rolls_24 : ARRAY{INT} := #ARRAY{INT}(0);
+      protect
+         ignored ::= rolled(rolls_24).score;
+         test("an unstarted game cannot be scored", "no exception raised", "Score cannot be taken until the end of the game");
+      when $STR then
+         test("an unstarted game cannot be scored", exception.str, "Score cannot be taken until the end of the game");
+      end;
+
+      rolls_25 : ARRAY{INT} := |0, 0|;
+      protect
+         ignored ::= rolled(rolls_25).score;
+         test("an incomplete game cannot be scored", "no exception raised", "Score cannot be taken until the end of the game");
+      when $STR then
+         test("an incomplete game cannot be scored", exception.str, "Score cannot be taken until the end of the game");
+      end;
+
+      rolls_26 : ARRAY{INT} := |0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0|;
+      protect
+         game_26 ::= rolled(rolls_26);
+         game_26.roll(0);
+         test("cannot roll if game already has ten frames", "no exception raised", "Cannot roll after game is over");
+      when $STR then
+         test("cannot roll if game already has ten frames", exception.str, "Cannot roll after game is over");
+      end;
+
+      rolls_27 : ARRAY{INT} := |0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10|;
+      protect
+         ignored ::= rolled(rolls_27).score;
+         test("bonus rolls for a strike in the last frame must be rolled before score can be calculated", "no exception raised", "Score cannot be taken until the end of the game");
+      when $STR then
+         test("bonus rolls for a strike in the last frame must be rolled before score can be calculated", exception.str, "Score cannot be taken until the end of the game");
+      end;
+
+      rolls_28 : ARRAY{INT} := |0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 10|;
+      protect
+         ignored ::= rolled(rolls_28).score;
+         test("both bonus rolls for a strike in the last frame must be rolled before score can be calculated", "no exception raised", "Score cannot be taken until the end of the game");
+      when $STR then
+         test("both bonus rolls for a strike in the last frame must be rolled before score can be calculated", exception.str, "Score cannot be taken until the end of the game");
+      end;
+
+      rolls_29 : ARRAY{INT} := |0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 3|;
+      protect
+         ignored ::= rolled(rolls_29).score;
+         test("bonus roll for a spare in the last frame must be rolled before score can be calculated", "no exception raised", "Score cannot be taken until the end of the game");
+      when $STR then
+         test("bonus roll for a spare in the last frame must be rolled before score can be calculated", exception.str, "Score cannot be taken until the end of the game");
+      end;
+
+      rolls_30 : ARRAY{INT} := |0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 3, 2|;
+      protect
+         game_30 ::= rolled(rolls_30);
+         game_30.roll(2);
+         test("cannot roll after bonus roll for spare", "no exception raised", "Cannot roll after game is over");
+      when $STR then
+         test("cannot roll after bonus roll for spare", exception.str, "Cannot roll after game is over");
+      end;
+
+      rolls_31 : ARRAY{INT} := |0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 3, 2|;
+      protect
+         game_31 ::= rolled(rolls_31);
+         game_31.roll(2);
+         test("cannot roll after bonus rolls for strike", "no exception raised", "Cannot roll after game is over");
+      when $STR then
+         test("cannot roll after bonus rolls for strike", exception.str, "Cannot roll after game is over");
+      end;
+
+      finish;
+   end;
+end; -- class BOWLING_TEST

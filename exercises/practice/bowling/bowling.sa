@@ -1,0 +1,14 @@
+class BOWLING is
+
+   create : SAME is
+      return new;
+   end;
+
+   roll(pins : INT) is
+   end;
+
+   score : INT is
+      return 0;
+   end;
+
+end; -- class BOWLING

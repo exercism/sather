@@ -1,0 +1,42 @@
+class CUSTOM_SET{T} is
+
+   create(elements : ARRAY{T}) : SAME is
+      return new;
+   end;
+
+   is_empty : BOOL is
+      return false;
+   end;
+
+   contains(element : T) : BOOL is
+      return false;
+   end;
+
+   is_subset_of(other : SAME) : BOOL is
+      return false;
+   end;
+
+   is_disjoint_from(other : SAME) : BOOL is
+      return false;
+   end;
+
+   is_eq(other : SAME) : BOOL is
+      return false;
+   end;
+
+   add(element : T) is
+   end;
+
+   intersection(other : SAME) : SAME is
+      return self;
+   end;
+
+   difference(other : SAME) : SAME is
+      return self;
+   end;
+
+   union(other : SAME) : SAME is
+      return self;
+   end;
+
+end; -- class CUSTOM_SET{T}

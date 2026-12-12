@@ -1,0 +1,812 @@
+[
+  {
+    "description": "sets of strings",
+    "cases": [
+      {
+        "description": "an empty set is empty",
+        "property": "empty",
+        "input": {
+          "type": "STR",
+          "set": []
+        },
+        "expected": true
+      },
+      {
+        "description": "a set with an element is not empty",
+        "property": "empty",
+        "input": {
+          "type": "STR",
+          "set": [
+            "emu"
+          ]
+        },
+        "expected": false
+      },
+      {
+        "description": "an element in the set is contained",
+        "property": "contains",
+        "input": {
+          "type": "STR",
+          "set": [
+            "emu",
+            "wombat",
+            "quokka"
+          ],
+          "element": "wombat"
+        },
+        "expected": true
+      },
+      {
+        "description": "an element not in the set is not contained",
+        "property": "contains",
+        "input": {
+          "type": "STR",
+          "set": [
+            "emu",
+            "wombat",
+            "quokka"
+          ],
+          "element": "numbat"
+        },
+        "expected": false
+      },
+      {
+        "description": "a smaller set is a subset",
+        "property": "subset",
+        "input": {
+          "type": "STR",
+          "set1": [
+            "emu",
+            "wombat"
+          ],
+          "set2": [
+            "quokka",
+            "wombat",
+            "emu"
+          ]
+        },
+        "expected": true
+      },
+      {
+        "description": "a set with an extra element is not a subset",
+        "property": "subset",
+        "input": {
+          "type": "STR",
+          "set1": [
+            "emu",
+            "wombat",
+            "numbat"
+          ],
+          "set2": [
+            "emu",
+            "wombat",
+            "quokka"
+          ]
+        },
+        "expected": false
+      },
+      {
+        "description": "sets with nothing in common are disjoint",
+        "property": "disjoint",
+        "input": {
+          "type": "STR",
+          "set1": [
+            "emu",
+            "wombat"
+          ],
+          "set2": [
+            "quokka",
+            "numbat"
+          ]
+        },
+        "expected": true
+      },
+      {
+        "description": "sets that share an element are not disjoint",
+        "property": "disjoint",
+        "input": {
+          "type": "STR",
+          "set1": [
+            "emu",
+            "wombat"
+          ],
+          "set2": [
+            "wombat",
+            "quokka"
+          ]
+        },
+        "expected": false
+      },
+      {
+        "description": "the order of elements does not matter",
+        "property": "equal",
+        "input": {
+          "type": "STR",
+          "set1": [
+            "emu",
+            "wombat",
+            "quokka"
+          ],
+          "set2": [
+            "quokka",
+            "emu",
+            "wombat"
+          ]
+        },
+        "expected": true
+      },
+      {
+        "description": "a repeated element counts once",
+        "property": "equal",
+        "input": {
+          "type": "STR",
+          "set1": [
+            "emu",
+            "wombat",
+            "wombat",
+            "emu"
+          ],
+          "set2": [
+            "emu",
+            "wombat"
+          ]
+        },
+        "expected": true
+      },
+      {
+        "description": "sets with different elements are not equal",
+        "property": "equal",
+        "input": {
+          "type": "STR",
+          "set1": [
+            "emu",
+            "wombat",
+            "quokka"
+          ],
+          "set2": [
+            "emu",
+            "wombat",
+            "numbat"
+          ]
+        },
+        "expected": false
+      },
+      {
+        "description": "adding a new element",
+        "property": "add",
+        "input": {
+          "type": "STR",
+          "set": [
+            "emu",
+            "wombat"
+          ],
+          "element": "quokka"
+        },
+        "expected": [
+          "emu",
+          "wombat",
+          "quokka"
+        ]
+      },
+      {
+        "description": "adding an element already there changes nothing",
+        "property": "add",
+        "input": {
+          "type": "STR",
+          "set": [
+            "emu",
+            "wombat"
+          ],
+          "element": "wombat"
+        },
+        "expected": [
+          "emu",
+          "wombat"
+        ]
+      },
+      {
+        "description": "the intersection holds the shared elements",
+        "property": "intersection",
+        "input": {
+          "type": "STR",
+          "set1": [
+            "emu",
+            "wombat",
+            "quokka"
+          ],
+          "set2": [
+            "wombat",
+            "quokka",
+            "numbat"
+          ]
+        },
+        "expected": [
+          "wombat",
+          "quokka"
+        ]
+      },
+      {
+        "description": "the difference holds the elements only in the first",
+        "property": "difference",
+        "input": {
+          "type": "STR",
+          "set1": [
+            "emu",
+            "wombat",
+            "quokka"
+          ],
+          "set2": [
+            "wombat",
+            "numbat"
+          ]
+        },
+        "expected": [
+          "emu",
+          "quokka"
+        ]
+      },
+      {
+        "description": "the union holds the elements of both",
+        "property": "union",
+        "input": {
+          "type": "STR",
+          "set1": [
+            "emu",
+            "wombat"
+          ],
+          "set2": [
+            "wombat",
+            "quokka",
+            "bilby"
+          ]
+        },
+        "expected": [
+          "emu",
+          "wombat",
+          "quokka",
+          "bilby"
+        ]
+      }
+    ]
+  },
+  {
+    "description": "sets of characters",
+    "cases": [
+      {
+        "description": "an empty set is empty",
+        "property": "empty",
+        "input": {
+          "type": "CHAR",
+          "set": []
+        },
+        "expected": true
+      },
+      {
+        "description": "a set with an element is not empty",
+        "property": "empty",
+        "input": {
+          "type": "CHAR",
+          "set": [
+            "s"
+          ]
+        },
+        "expected": false
+      },
+      {
+        "description": "an element in the set is contained",
+        "property": "contains",
+        "input": {
+          "type": "CHAR",
+          "set": [
+            "s",
+            "a",
+            "t"
+          ],
+          "element": "a"
+        },
+        "expected": true
+      },
+      {
+        "description": "an element not in the set is not contained",
+        "property": "contains",
+        "input": {
+          "type": "CHAR",
+          "set": [
+            "s",
+            "a",
+            "t"
+          ],
+          "element": "h"
+        },
+        "expected": false
+      },
+      {
+        "description": "a smaller set is a subset",
+        "property": "subset",
+        "input": {
+          "type": "CHAR",
+          "set1": [
+            "s",
+            "a"
+          ],
+          "set2": [
+            "t",
+            "a",
+            "s"
+          ]
+        },
+        "expected": true
+      },
+      {
+        "description": "a set with an extra element is not a subset",
+        "property": "subset",
+        "input": {
+          "type": "CHAR",
+          "set1": [
+            "s",
+            "a",
+            "h"
+          ],
+          "set2": [
+            "s",
+            "a",
+            "t"
+          ]
+        },
+        "expected": false
+      },
+      {
+        "description": "sets with nothing in common are disjoint",
+        "property": "disjoint",
+        "input": {
+          "type": "CHAR",
+          "set1": [
+            "s",
+            "a"
+          ],
+          "set2": [
+            "t",
+            "h"
+          ]
+        },
+        "expected": true
+      },
+      {
+        "description": "sets that share an element are not disjoint",
+        "property": "disjoint",
+        "input": {
+          "type": "CHAR",
+          "set1": [
+            "s",
+            "a"
+          ],
+          "set2": [
+            "a",
+            "t"
+          ]
+        },
+        "expected": false
+      },
+      {
+        "description": "the order of elements does not matter",
+        "property": "equal",
+        "input": {
+          "type": "CHAR",
+          "set1": [
+            "s",
+            "a",
+            "t"
+          ],
+          "set2": [
+            "t",
+            "s",
+            "a"
+          ]
+        },
+        "expected": true
+      },
+      {
+        "description": "a repeated element counts once",
+        "property": "equal",
+        "input": {
+          "type": "CHAR",
+          "set1": [
+            "s",
+            "a",
+            "a",
+            "s"
+          ],
+          "set2": [
+            "s",
+            "a"
+          ]
+        },
+        "expected": true
+      },
+      {
+        "description": "sets with different elements are not equal",
+        "property": "equal",
+        "input": {
+          "type": "CHAR",
+          "set1": [
+            "s",
+            "a",
+            "t"
+          ],
+          "set2": [
+            "s",
+            "a",
+            "h"
+          ]
+        },
+        "expected": false
+      },
+      {
+        "description": "adding a new element",
+        "property": "add",
+        "input": {
+          "type": "CHAR",
+          "set": [
+            "s",
+            "a"
+          ],
+          "element": "t"
+        },
+        "expected": [
+          "s",
+          "a",
+          "t"
+        ]
+      },
+      {
+        "description": "adding an element already there changes nothing",
+        "property": "add",
+        "input": {
+          "type": "CHAR",
+          "set": [
+            "s",
+            "a"
+          ],
+          "element": "a"
+        },
+        "expected": [
+          "s",
+          "a"
+        ]
+      },
+      {
+        "description": "the intersection holds the shared elements",
+        "property": "intersection",
+        "input": {
+          "type": "CHAR",
+          "set1": [
+            "s",
+            "a",
+            "t"
+          ],
+          "set2": [
+            "a",
+            "t",
+            "h"
+          ]
+        },
+        "expected": [
+          "a",
+          "t"
+        ]
+      },
+      {
+        "description": "the difference holds the elements only in the first",
+        "property": "difference",
+        "input": {
+          "type": "CHAR",
+          "set1": [
+            "s",
+            "a",
+            "t"
+          ],
+          "set2": [
+            "a",
+            "h"
+          ]
+        },
+        "expected": [
+          "s",
+          "t"
+        ]
+      },
+      {
+        "description": "the union holds the elements of both",
+        "property": "union",
+        "input": {
+          "type": "CHAR",
+          "set1": [
+            "s",
+            "a"
+          ],
+          "set2": [
+            "a",
+            "t",
+            "e"
+          ]
+        },
+        "expected": [
+          "s",
+          "a",
+          "t",
+          "e"
+        ]
+      }
+    ]
+  },
+  {
+    "description": "sets of floating-point numbers",
+    "cases": [
+      {
+        "description": "an empty set is empty",
+        "property": "empty",
+        "input": {
+          "type": "FLTD",
+          "set": []
+        },
+        "expected": true
+      },
+      {
+        "description": "a set with an element is not empty",
+        "property": "empty",
+        "input": {
+          "type": "FLTD",
+          "set": [
+            1.5
+          ]
+        },
+        "expected": false
+      },
+      {
+        "description": "an element in the set is contained",
+        "property": "contains",
+        "input": {
+          "type": "FLTD",
+          "set": [
+            1.5,
+            2.25,
+            3.0
+          ],
+          "element": 2.25
+        },
+        "expected": true
+      },
+      {
+        "description": "an element not in the set is not contained",
+        "property": "contains",
+        "input": {
+          "type": "FLTD",
+          "set": [
+            1.5,
+            2.25,
+            3.0
+          ],
+          "element": 4.75
+        },
+        "expected": false
+      },
+      {
+        "description": "a smaller set is a subset",
+        "property": "subset",
+        "input": {
+          "type": "FLTD",
+          "set1": [
+            1.5,
+            2.25
+          ],
+          "set2": [
+            3.0,
+            2.25,
+            1.5
+          ]
+        },
+        "expected": true
+      },
+      {
+        "description": "a set with an extra element is not a subset",
+        "property": "subset",
+        "input": {
+          "type": "FLTD",
+          "set1": [
+            1.5,
+            2.25,
+            4.75
+          ],
+          "set2": [
+            1.5,
+            2.25,
+            3.0
+          ]
+        },
+        "expected": false
+      },
+      {
+        "description": "sets with nothing in common are disjoint",
+        "property": "disjoint",
+        "input": {
+          "type": "FLTD",
+          "set1": [
+            1.5,
+            2.25
+          ],
+          "set2": [
+            3.0,
+            4.75
+          ]
+        },
+        "expected": true
+      },
+      {
+        "description": "sets that share an element are not disjoint",
+        "property": "disjoint",
+        "input": {
+          "type": "FLTD",
+          "set1": [
+            1.5,
+            2.25
+          ],
+          "set2": [
+            2.25,
+            3.0
+          ]
+        },
+        "expected": false
+      },
+      {
+        "description": "the order of elements does not matter",
+        "property": "equal",
+        "input": {
+          "type": "FLTD",
+          "set1": [
+            1.5,
+            2.25,
+            3.0
+          ],
+          "set2": [
+            3.0,
+            1.5,
+            2.25
+          ]
+        },
+        "expected": true
+      },
+      {
+        "description": "a repeated element counts once",
+        "property": "equal",
+        "input": {
+          "type": "FLTD",
+          "set1": [
+            1.5,
+            2.25,
+            2.25,
+            1.5
+          ],
+          "set2": [
+            1.5,
+            2.25
+          ]
+        },
+        "expected": true
+      },
+      {
+        "description": "sets with different elements are not equal",
+        "property": "equal",
+        "input": {
+          "type": "FLTD",
+          "set1": [
+            1.5,
+            2.25,
+            3.0
+          ],
+          "set2": [
+            1.5,
+            2.25,
+            4.75
+          ]
+        },
+        "expected": false
+      },
+      {
+        "description": "adding a new element",
+        "property": "add",
+        "input": {
+          "type": "FLTD",
+          "set": [
+            1.5,
+            2.25
+          ],
+          "element": 3.0
+        },
+        "expected": [
+          1.5,
+          2.25,
+          3.0
+        ]
+      },
+      {
+        "description": "adding an element already there changes nothing",
+        "property": "add",
+        "input": {
+          "type": "FLTD",
+          "set": [
+            1.5,
+            2.25
+          ],
+          "element": 2.25
+        },
+        "expected": [
+          1.5,
+          2.25
+        ]
+      },
+      {
+        "description": "the intersection holds the shared elements",
+        "property": "intersection",
+        "input": {
+          "type": "FLTD",
+          "set1": [
+            1.5,
+            2.25,
+            3.0
+          ],
+          "set2": [
+            2.25,
+            3.0,
+            4.75
+          ]
+        },
+        "expected": [
+          2.25,
+          3.0
+        ]
+      },
+      {
+        "description": "the difference holds the elements only in the first",
+        "property": "difference",
+        "input": {
+          "type": "FLTD",
+          "set1": [
+            1.5,
+            2.25,
+            3.0
+          ],
+          "set2": [
+            2.25,
+            4.75
+          ]
+        },
+        "expected": [
+          1.5,
+          3.0
+        ]
+      },
+      {
+        "description": "the union holds the elements of both",
+        "property": "union",
+        "input": {
+          "type": "FLTD",
+          "set1": [
+            1.5,
+            2.25
+          ],
+          "set2": [
+            2.25,
+            3.0,
+            0.5
+          ]
+        },
+        "expected": [
+          1.5,
+          2.25,
+          3.0,
+          0.5
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,39 @@
+class WORD_COUNT is
+
+   private is_word_char(c : CHAR) : BOOL is
+      return c.is_alpha or c.is_digit or c = '\'';
+   end;
+
+   private trimmed(word : STR) : STR is
+      -- An apostrophe belongs to a word only between its letters, so
+      -- quotation marks at either end come off.
+      first ::= 0;
+      last ::= word.size - 1;
+      loop while!(first <= last and word[first] = '\''); first := first + 1 end;
+      loop while!(last >= first and word[last] = '\''); last := last - 1 end;
+      return word.substring(first, last - first + 1);
+   end;
+
+   private counted(counts : FMAP{STR,INT}, word : STR) : FMAP{STR,INT} is
+      clean ::= trimmed(word);
+      if clean.size = 0 then return counts end;
+      -- get answers 0 for a word not yet seen.
+      return counts.insert(clean, counts.get(clean) + 1);
+   end;
+
+   count_words(sentence : STR) : FMAP{STR,INT} is
+      counts ::= #FMAP{STR,INT};
+      word ::= #FSTR;
+      loop
+         c ::= sentence.lower.elt!;
+         if is_word_char(c) then
+            word := word + c;
+         else
+            counts := counted(counts, word.str);
+            word := #FSTR;
+         end;
+      end;
+      return counted(counts, word.str);
+   end;
+
+end; -- class WORD_COUNT

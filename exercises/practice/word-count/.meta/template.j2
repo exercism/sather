@@ -1,0 +1,9 @@
+{% import "macros.j2" as m with context %}
+{% call m.begin() %}
+{{ m.map_str("STR") }}
+{% endcall %}
+{% for case in cases %}
+
+{{ m.test(case, "map_str(WORD_COUNT::count_words(" ~ case.input.sentence | sa ~ "))", case.expected | map_str | sa_str) }}
+{% endfor %}
+{{ m.end() }}

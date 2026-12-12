@@ -1,0 +1,30 @@
+{% import "macros.j2" as m with context %}
+{% call m.begin() %}
+   private rolled(rolls : ARRAY{INT}) : BOWLING is
+      -- A game with these rolls made, in order.
+      game ::= #BOWLING;
+      loop game.roll(rolls.elt!) end;
+      return game;
+   end;
+{% endcall %}
+{% for case in cases %}
+
+{% set rolls = "rolls_" ~ case.index %}
+      {{ rolls }} : ARRAY{INT} := {{ case.input.previousRolls | sa("INT") }};
+{% if case.property == "roll" %}
+{# The earlier rolls should succeed; the last one should raise. #}
+{% set name = case.full_description | sa_str %}
+      protect
+         game_{{ case.index }} ::= rolled({{ rolls }});
+         game_{{ case.index }}.roll({{ case.input.roll | sa }});
+         test({{ name }}, "no exception raised", {{ case.error | sa_str }});
+      when $STR then
+         test({{ name }}, exception.str, {{ case.error | sa_str }});
+      end;
+{% elif case is error %}
+{{ m.test_error(case, "rolled(" ~ rolls ~ ").score") }}
+{% else %}
+{{ m.test(case, "rolled(" ~ rolls ~ ").score", case.expected | sa) }}
+{% endif %}
+{% endfor %}
+{{ m.end() }}

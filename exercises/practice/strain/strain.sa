@@ -1,0 +1,11 @@
+class STRAIN{T} is
+
+   keep(list : ARRAY{T}, predicate : ROUT{T}:BOOL) : ARRAY{T} is
+      return list;
+   end;
+
+   discard(list : ARRAY{T}, predicate : ROUT{T}:BOOL) : ARRAY{T} is
+      return list;
+   end;
+
+end; -- class STRAIN{T}

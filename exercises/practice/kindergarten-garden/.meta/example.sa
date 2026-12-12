@@ -1,0 +1,27 @@
+class KINDERGARTEN_GARDEN is
+
+   private plant(code : CHAR) : STR is
+      case code
+      when 'G' then return "grass";
+      when 'C' then return "clover";
+      when 'R' then return "radishes";
+      when 'V' then return "violets";
+      else raise "unknown plant";
+      end;
+   end;
+
+   plants(diagram, student : STR) : ARRAY{STR} is
+      -- The children are in alphabetical order and no two share an
+      -- initial, so the initial says how far along the window sill to go.
+      cup ::= 2 * (student[0].int - 'A'.int);
+
+      -- The second row starts just past the line break.
+      second ::= 0;
+      loop until!(diagram[second] = '\n'); second := second + 1 end;
+      second := second + 1;
+
+      return |plant(diagram[cup]), plant(diagram[cup + 1]),
+              plant(diagram[second + cup]), plant(diagram[second + cup + 1])|;
+   end;
+
+end; -- class KINDERGARTEN_GARDEN

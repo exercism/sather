@@ -779,6 +779,21 @@
         "difficulty": 3
       },
       {
+        "slug": "kindergarten-garden",
+        "name": "Kindergarten Garden",
+        "uuid": "219d9dd5-14aa-47c9-8c08-dc7d66668522",
+        "practices": [
+          "case-statements"
+        ],
+        "prerequisites": [
+          "arrays",
+          "characters",
+          "case-statements",
+          "exceptions"
+        ],
+        "difficulty": 3
+      },
+      {
         "slug": "phone-number",
         "name": "Phone Number",
         "uuid": "0f354247-5597-464d-845d-0249d2ddf24c",
@@ -852,6 +867,34 @@
           "lists",
           "iterators",
           "bits"
+        ],
+        "difficulty": 3
+      },
+      {
+        "slug": "strain",
+        "name": "Strain",
+        "uuid": "21bf6be9-2865-4497-9fb6-2f21bcbc165a",
+        "practices": [
+          "bound-routines"
+        ],
+        "prerequisites": [
+          "generic-classes",
+          "bound-routines",
+          "lists"
+        ],
+        "difficulty": 3
+      },
+      {
+        "slug": "word-count",
+        "name": "Word Count",
+        "uuid": "dae676a7-a202-44f3-8ac5-8359b1f9fee4",
+        "practices": [
+          "maps-and-sets"
+        ],
+        "prerequisites": [
+          "maps-and-sets",
+          "characters",
+          "string-builders"
         ],
         "difficulty": 3
       },
@@ -940,6 +983,20 @@
         "prerequisites": [
           "lists",
           "abstract-classes"
+        ],
+        "difficulty": 4
+      },
+      {
+        "slug": "food-chain",
+        "name": "Food Chain",
+        "uuid": "912b9c8d-55a1-498b-b49e-1300c31e1ef2",
+        "practices": [
+          "lists"
+        ],
+        "prerequisites": [
+          "arrays",
+          "strings",
+          "lists"
         ],
         "difficulty": 4
       },
@@ -1045,6 +1102,39 @@
           "exact-numbers"
         ],
         "difficulty": 4
+      },
+      {
+        "slug": "robot-name",
+        "name": "Robot Name",
+        "uuid": "de730f6e-19cd-4cf4-b9d3-10af62ddca26",
+        "practices": [
+          "shared-attributes"
+        ],
+        "prerequisites": [
+          "classes-with-state",
+          "shared-attributes",
+          "maps-and-sets",
+          "characters",
+          "string-builders",
+          "floating-point"
+        ],
+        "difficulty": 4
+      },
+      {
+        "slug": "custom-set",
+        "name": "Custom Set",
+        "uuid": "919d9519-c0fa-40c2-8d20-22ffa9d39b90",
+        "practices": [
+          "generic-classes"
+        ],
+        "prerequisites": [
+          "classes-with-state",
+          "generic-classes",
+          "lists",
+          "custom-iterators",
+          "immutable-classes"
+        ],
+        "difficulty": 5
       },
       {
         "slug": "resistor-color-tolerance",
@@ -1236,6 +1326,21 @@
           "lists",
           "sorting",
           "recursion"
+        ],
+        "difficulty": 6
+      },
+      {
+        "slug": "bowling",
+        "name": "Bowling",
+        "uuid": "753c25ae-0ee4-4a95-a1a8-29e9b54e2036",
+        "practices": [
+          "classes-with-state",
+          "exceptions"
+        ],
+        "prerequisites": [
+          "arrays",
+          "classes-with-state",
+          "exceptions"
         ],
         "difficulty": 6
       },
