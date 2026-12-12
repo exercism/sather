@@ -24,6 +24,14 @@ A variable that counts or collects is made before the loop, so that it keeps its
 A `::=` inside the loop body runs every time round, so that variable is set afresh each time.
 A variable declared in the body without a value, as in `count : INT;`, is not: it carries on from the time before.
 
+~~~~exercism/caution
+**If the compiler says** `No match for the call INT::is_eq(INT)`
+
+Look for an `=` that should be `:=`.
+`is_eq` is Sather's name for `=`, which only asks "are these the same?" and changes nothing.
+`:=` is the one that puts a new value in.
+~~~~
+
 ## Ending a loop
 
 | Written | Ends the loop |

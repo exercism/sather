@@ -63,6 +63,14 @@ Brackets group when you need something else:
    daily := daily + 1;             -- give it a new value
 ```
 
+~~~~exercism/caution
+**If the compiler says** `No match for the internal call VET::daily(INT)`
+
+The first time you use a variable, it needs `::=`, with two colons.
+Without them, Sather doesn't know `daily` is a new variable, so it looks for a routine called `daily` and can't find one.
+(`VET` is the name of your class.)
+~~~~
+
 The type can also be written out, with or without a starting value:
 
 ```sather
