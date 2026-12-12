@@ -45,4 +45,4 @@ Task 2's tests are where `reset` and `issued` are really examined.
 ## Analyzer
 
 None yet.
-Worth catching: a starting value such as `shared camp : STR := "Camp";` with a `reset` that sets only the count, which passes task 1 and fails task 3's last test; and `reset` making a badge, or any routine keeping the count in an `attr`.
+Worth catching: a starting value such as `shared camp : STR := "Mystery Camp";` with a `reset` that sets only the count, which passes task 1 and fails task 3's last test; and `reset` making a badge, or any routine keeping the count in an `attr`.

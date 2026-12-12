@@ -21,7 +21,7 @@
 - The count belongs to the class, so it has no object in front.
   The name and the number belong to the new badge, so they do.
 
-## 3. Name the camp
+## 3. Reveal the camp
 
 - A second shared attribute, this time a `STR`.
 - A shared `STR` starts void, not as the name the instructions ask for, so `reset` has to set it.

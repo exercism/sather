@@ -34,24 +34,24 @@ class CAMP_BADGES_TEST is
       -- Task 3
       BADGE::reset;
       lily ::= #BADGE("Lily");
-      test("a badge before the camp is named",
-           lily.label, "Camp #1 Lily");
+      test("a badge scanned before the reveal",
+           lily.label, "Mystery Camp #1 Lily");
       BADGE::set_camp("Lake Eildon");
-      test("a badge handed out earlier shows the new name",
+      test("a badge handed out before the reveal shows the camp",
            lily.label, "Lake Eildon #1 Lily");
       jack ::= #BADGE("Jack");
-      test("so does a badge handed out afterwards",
+      test("so does a badge handed out after it",
            jack.label, "Lake Eildon #2 Jack");
       BADGE::set_camp("Wilsons Prom");
-      test("the camp can be named again",
+      test("the camp can move after a storm",
            jack.label, "Wilsons Prom #2 Jack");
       test("and every badge changes with it",
            lily.label, "Wilsons Prom #1 Lily");
 
       BADGE::reset;
       zoe ::= #BADGE("Zoe");
-      test("a new camp starts without a name of its own",
-           zoe.label, "Camp #1 Zoe");
+      test("a new camp starts as a mystery again",
+           zoe.label, "Mystery Camp #1 Zoe");
 
       -- Task 4
       BADGE::reset;

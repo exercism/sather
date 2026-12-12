@@ -1,8 +1,11 @@
 # Instructions
 
-You are running the badge desk on the first morning of a school camp.
+You are running the badge desk on the first morning of a mystery camp.
+The campers have come on a school trip, and nobody has told them where they are going: the destination is a secret until the leaders reveal it.
+
 Every camper gets a badge with their name and a number on it.
 The numbers go up one at a time, so no two campers have the same one.
+When a badge is scanned at check-in, a screen shows who it belongs to and which camp they are at.
 
 No single badge can keep the count of badges handed out.
 It belongs to the `BADGE` class as a whole.
@@ -12,7 +15,7 @@ Declare the shared attributes you need yourself.
 
 ## 1. Open the badge desk
 
-`reset` puts the desk back to how it is at the start of a camp: no badges handed out, and the camp's name set to `"Camp"`.
+`reset` puts the desk back to how it is at the start of a camp: no badges handed out, and the camp's name set to `"Mystery Camp"`.
 `issued` answers how many badges have been handed out since then.
 Both are called on the class, with no badge needed.
 
@@ -43,22 +46,25 @@ BADGE::issued
 
 A badge keeps the number it was given, whatever happens at the desk afterwards.
 
-## 3. Name the camp
+## 3. Reveal the camp
 
-`set_camp` takes the camp's name, and every badge shows it from then on, including the badges already handed out.
-`label` answers what is printed on a badge: the camp's name, a `#` and the badge's number, then the camper's name.
+When the leaders reveal where the camp is, `set_camp` takes its name.
+From then on, every badge shows that name when it is scanned, including the badges handed out before the reveal.
+`label` answers what the check-in screen shows when a badge is scanned: the camp's name, a `#` and the badge's number, then the camper's name.
 
 ```sather
 BADGE::reset;
 mia ::= #BADGE("Mia");
 mia.label
--- => "Camp #1 Mia"
+-- => "Mystery Camp #1 Mia"
 BADGE::set_camp("Lake Eildon");
 mia.label
 -- => "Lake Eildon #1 Mia"
 ```
 
 The spaces are exactly as shown.
+
+Plans can change after a reveal, too: if a storm closes the lake, the camp moves, and `set_camp` is called again with the new name.
 
 ## 4. The newest badge
 
