@@ -40,11 +40,11 @@ class LINE_UP_TEST is
 
       test("format exceptional ordinal numeral 62", LINE_UP::format("Nayra", 62), "Nayra, you are the 62nd customer we serve today. Thank you!");
 
-      test("format non-exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12", LINE_UP::format("Ugo", 72), "Ugo, you are the 72nd customer we serve today. Thank you!");
+      test("format exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12", LINE_UP::format("Ugo", 72), "Ugo, you are the 72nd customer we serve today. Thank you!");
 
       test("format exceptional ordinal numeral 91 ending in st even though it is a multiple of 13", LINE_UP::format("Boris", 91), "Boris, you are the 91st customer we serve today. Thank you!");
 
-      test("format exceptional ordinal numeral 100", LINE_UP::format("John", 100), "John, you are the 100th customer we serve today. Thank you!");
+      test("format non-exceptional ordinal numeral 100", LINE_UP::format("John", 100), "John, you are the 100th customer we serve today. Thank you!");
 
       test("format exceptional ordinal numeral 101", LINE_UP::format("Zeinab", 101), "Zeinab, you are the 101st customer we serve today. Thank you!");
 

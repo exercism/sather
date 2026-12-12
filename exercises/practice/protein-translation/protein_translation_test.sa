@@ -87,9 +87,9 @@ class PROTEIN_TRANSLATION_TEST is
 
       protect
          ignored ::= PROTEIN_TRANSLATION::proteins("XYZ");
-         test("Unknown amino acids, not part of a codon, can't translate", "no exception raised", "Invalid codon");
+         test("Unknown nucleotides, not part of a codon, can't translate", "no exception raised", "Invalid codon");
       when $STR then
-         test("Unknown amino acids, not part of a codon, can't translate", exception.str, "Invalid codon");
+         test("Unknown nucleotides, not part of a codon, can't translate", exception.str, "Invalid codon");
       end;
 
       protect

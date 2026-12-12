@@ -8,13 +8,13 @@ class RESISTOR_COLOR_TOLERANCE_TEST is
       test("Orange, orange, black and red", RESISTOR_COLOR_TOLERANCE::label(colors_1), "33 ohms ±2%");
 
       colors_2 : ARRAY{STR} := |"blue", "grey", "brown", "violet"|;
-      test("Blue, gray, brown and violet", RESISTOR_COLOR_TOLERANCE::label(colors_2), "680 ohms ±0.1%");
+      test("Blue, grey, brown and violet", RESISTOR_COLOR_TOLERANCE::label(colors_2), "680 ohms ±0.1%");
 
       colors_3 : ARRAY{STR} := |"red", "black", "red", "green"|;
       test("Red, black, red and green", RESISTOR_COLOR_TOLERANCE::label(colors_3), "2 kiloohms ±0.5%");
 
       colors_4 : ARRAY{STR} := |"green", "brown", "orange", "grey"|;
-      test("Green, brownm orange and grey", RESISTOR_COLOR_TOLERANCE::label(colors_4), "51 kiloohms ±0.05%");
+      test("Green, brown, orange and grey", RESISTOR_COLOR_TOLERANCE::label(colors_4), "51 kiloohms ±0.05%");
 
       colors_5 : ARRAY{STR} := |"black"|;
       test("Only one band", RESISTOR_COLOR_TOLERANCE::label(colors_5), "0 ohms");
@@ -26,10 +26,10 @@ class RESISTOR_COLOR_TOLERANCE_TEST is
       test("Red, green, yellow, yellow and brown", RESISTOR_COLOR_TOLERANCE::label(colors_7), "2.54 megaohms ±1%");
 
       colors_8 : ARRAY{STR} := |"blue", "grey", "white", "brown", "brown"|;
-      test("Blue, gray, white, brown and brown", RESISTOR_COLOR_TOLERANCE::label(colors_8), "6.89 kiloohms ±1%");
+      test("Blue, grey, white, brown and brown", RESISTOR_COLOR_TOLERANCE::label(colors_8), "6.89 kiloohms ±1%");
 
       colors_9 : ARRAY{STR} := |"violet", "orange", "red", "grey"|;
-      test("Violet, orange, red and gray", RESISTOR_COLOR_TOLERANCE::label(colors_9), "7.3 kiloohms ±0.05%");
+      test("Violet, orange, red and grey", RESISTOR_COLOR_TOLERANCE::label(colors_9), "7.3 kiloohms ±0.05%");
 
       colors_10 : ARRAY{STR} := |"brown", "red", "orange", "green", "blue"|;
       test("Brown, red, orange, green and blue", RESISTOR_COLOR_TOLERANCE::label(colors_10), "12.3 megaohms ±0.25%");
