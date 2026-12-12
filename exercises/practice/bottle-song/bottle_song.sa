@@ -1,0 +1,7 @@
+class BOTTLE_SONG is
+
+   recite(start_bottles, take_down : INT) : ARRAY{STR} is
+      return #ARRAY{STR}(0);
+   end;
+
+end; -- class BOTTLE_SONG

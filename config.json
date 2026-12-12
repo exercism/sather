@@ -581,6 +581,18 @@
         "difficulty": 2
       },
       {
+        "slug": "house",
+        "name": "House",
+        "uuid": "780b7631-6919-449e-9d91-8dac6b1f870d",
+        "practices": [],
+        "prerequisites": [
+          "arrays",
+          "iterators",
+          "string-builders"
+        ],
+        "difficulty": 2
+      },
+      {
         "slug": "isogram",
         "name": "Isogram",
         "uuid": "ef1ff4da-2e29-4f8a-bd9d-e523bad2569c",
@@ -897,6 +909,19 @@
         "difficulty": 3
       },
       {
+        "slug": "twelve-days",
+        "name": "Twelve Days",
+        "uuid": "7ac76452-d9af-4599-b980-b9fed8d06550",
+        "practices": [],
+        "prerequisites": [
+          "arrays",
+          "conditionals",
+          "iterators",
+          "string-builders"
+        ],
+        "difficulty": 3
+      },
+      {
         "slug": "word-count",
         "name": "Word Count",
         "uuid": "dae676a7-a202-44f3-8ac5-8359b1f9fee4",
@@ -971,6 +996,21 @@
         "prerequisites": [
           "classes-with-state",
           "exceptions"
+        ],
+        "difficulty": 4
+      },
+      {
+        "slug": "bottle-song",
+        "name": "Bottle Song",
+        "uuid": "e060bb0f-c621-4bdc-af21-71d049b7f478",
+        "practices": [],
+        "prerequisites": [
+          "arrays",
+          "characters",
+          "conditionals",
+          "iterators",
+          "lists",
+          "strings"
         ],
         "difficulty": 4
       },
@@ -1079,6 +1119,18 @@
         "prerequisites": [
           "arrays",
           "iterators"
+        ],
+        "difficulty": 4
+      },
+      {
+        "slug": "proverb",
+        "name": "Proverb",
+        "uuid": "30444c81-f28c-4b5a-91f7-cfcaf40f5320",
+        "practices": [],
+        "prerequisites": [
+          "arrays",
+          "iterators",
+          "strings"
         ],
         "difficulty": 4
       },

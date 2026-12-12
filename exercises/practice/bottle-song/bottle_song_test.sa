@@ -1,0 +1,125 @@
+class BOTTLE_SONG_TEST is
+   include EXERCISM_TEST;
+
+   main is
+      class_name("BOTTLE_SONG");
+
+      expected_1 : ARRAY{STR} := |
+         "Ten green bottles hanging on the wall,",
+         "Ten green bottles hanging on the wall,",
+         "And if one green bottle should accidentally fall,",
+         "There'll be nine green bottles hanging on the wall."
+      |;
+      test("verse - single verse - first generic verse", BOTTLE_SONG::recite(10, 1).str, expected_1.str);
+
+      expected_2 : ARRAY{STR} := |
+         "Three green bottles hanging on the wall,",
+         "Three green bottles hanging on the wall,",
+         "And if one green bottle should accidentally fall,",
+         "There'll be two green bottles hanging on the wall."
+      |;
+      test("verse - single verse - last generic verse", BOTTLE_SONG::recite(3, 1).str, expected_2.str);
+
+      expected_3 : ARRAY{STR} := |
+         "Two green bottles hanging on the wall,",
+         "Two green bottles hanging on the wall,",
+         "And if one green bottle should accidentally fall,",
+         "There'll be one green bottle hanging on the wall."
+      |;
+      test("verse - single verse - verse with 2 bottles", BOTTLE_SONG::recite(2, 1).str, expected_3.str);
+
+      expected_4 : ARRAY{STR} := |
+         "One green bottle hanging on the wall,",
+         "One green bottle hanging on the wall,",
+         "And if one green bottle should accidentally fall,",
+         "There'll be no green bottles hanging on the wall."
+      |;
+      test("verse - single verse - verse with 1 bottle", BOTTLE_SONG::recite(1, 1).str, expected_4.str);
+
+      expected_5 : ARRAY{STR} := |
+         "Ten green bottles hanging on the wall,",
+         "Ten green bottles hanging on the wall,",
+         "And if one green bottle should accidentally fall,",
+         "There'll be nine green bottles hanging on the wall.",
+         "",
+         "Nine green bottles hanging on the wall,",
+         "Nine green bottles hanging on the wall,",
+         "And if one green bottle should accidentally fall,",
+         "There'll be eight green bottles hanging on the wall."
+      |;
+      test("lyrics - multiple verses - first two verses", BOTTLE_SONG::recite(10, 2).str, expected_5.str);
+
+      expected_6 : ARRAY{STR} := |
+         "Three green bottles hanging on the wall,",
+         "Three green bottles hanging on the wall,",
+         "And if one green bottle should accidentally fall,",
+         "There'll be two green bottles hanging on the wall.",
+         "",
+         "Two green bottles hanging on the wall,",
+         "Two green bottles hanging on the wall,",
+         "And if one green bottle should accidentally fall,",
+         "There'll be one green bottle hanging on the wall.",
+         "",
+         "One green bottle hanging on the wall,",
+         "One green bottle hanging on the wall,",
+         "And if one green bottle should accidentally fall,",
+         "There'll be no green bottles hanging on the wall."
+      |;
+      test("lyrics - multiple verses - last three verses", BOTTLE_SONG::recite(3, 3).str, expected_6.str);
+
+      expected_7 : ARRAY{STR} := |
+         "Ten green bottles hanging on the wall,",
+         "Ten green bottles hanging on the wall,",
+         "And if one green bottle should accidentally fall,",
+         "There'll be nine green bottles hanging on the wall.",
+         "",
+         "Nine green bottles hanging on the wall,",
+         "Nine green bottles hanging on the wall,",
+         "And if one green bottle should accidentally fall,",
+         "There'll be eight green bottles hanging on the wall.",
+         "",
+         "Eight green bottles hanging on the wall,",
+         "Eight green bottles hanging on the wall,",
+         "And if one green bottle should accidentally fall,",
+         "There'll be seven green bottles hanging on the wall.",
+         "",
+         "Seven green bottles hanging on the wall,",
+         "Seven green bottles hanging on the wall,",
+         "And if one green bottle should accidentally fall,",
+         "There'll be six green bottles hanging on the wall.",
+         "",
+         "Six green bottles hanging on the wall,",
+         "Six green bottles hanging on the wall,",
+         "And if one green bottle should accidentally fall,",
+         "There'll be five green bottles hanging on the wall.",
+         "",
+         "Five green bottles hanging on the wall,",
+         "Five green bottles hanging on the wall,",
+         "And if one green bottle should accidentally fall,",
+         "There'll be four green bottles hanging on the wall.",
+         "",
+         "Four green bottles hanging on the wall,",
+         "Four green bottles hanging on the wall,",
+         "And if one green bottle should accidentally fall,",
+         "There'll be three green bottles hanging on the wall.",
+         "",
+         "Three green bottles hanging on the wall,",
+         "Three green bottles hanging on the wall,",
+         "And if one green bottle should accidentally fall,",
+         "There'll be two green bottles hanging on the wall.",
+         "",
+         "Two green bottles hanging on the wall,",
+         "Two green bottles hanging on the wall,",
+         "And if one green bottle should accidentally fall,",
+         "There'll be one green bottle hanging on the wall.",
+         "",
+         "One green bottle hanging on the wall,",
+         "One green bottle hanging on the wall,",
+         "And if one green bottle should accidentally fall,",
+         "There'll be no green bottles hanging on the wall."
+      |;
+      test("lyrics - multiple verses - all verses", BOTTLE_SONG::recite(10, 10).str, expected_7.str);
+
+      finish;
+   end;
+end; -- class BOTTLE_SONG_TEST

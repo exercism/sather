@@ -1,0 +1,37 @@
+class BOTTLE_SONG is
+
+   private const numbers : ARRAY{STR} := |
+      "no", "one", "two", "three", "four", "five",
+      "six", "seven", "eight", "nine", "ten"
+   |;
+
+   private bottles(n : INT) : STR is
+      -- "two green bottles", "one green bottle" or "no green bottles".
+      if n = 1 then return "one green bottle" end;
+      return numbers[n] + " green bottles";
+   end;
+
+   private capitalized(s : STR) : STR is
+      return s[0].upper.str + s.tail(s.size - 1);
+   end;
+
+   private verse(lines : FLIST{STR}, n : INT) : FLIST{STR} is
+      -- The verse that starts with n bottles, pushed onto lines.
+      hanging ::= capitalized(bottles(n)) + " hanging on the wall,";
+      lines := lines.push(hanging).push(hanging);
+      lines := lines.push("And if one green bottle should accidentally fall,");
+      return lines.push("There'll be " + bottles(n - 1) + " hanging on the wall.");
+   end;
+
+   recite(start_bottles, take_down : INT) : ARRAY{STR} is
+      lines ::= #FLIST{STR};
+      loop
+         n ::= start_bottles.downto!(start_bottles - take_down + 1);
+         -- A blank line between verses, but not before the first.
+         if n < start_bottles then lines := lines.push("") end;
+         lines := verse(lines, n);
+      end;
+      return lines.as_array;
+   end;
+
+end; -- class BOTTLE_SONG

@@ -1,0 +1,7 @@
+class TWELVE_DAYS is
+
+   recite(start_verse, end_verse : INT) : ARRAY{STR} is
+      return #ARRAY{STR}(0);
+   end;
+
+end; -- class TWELVE_DAYS

@@ -1,0 +1,8 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+
+{% set call = "TWELVE_DAYS::recite(" ~ case.input.startVerse ~ ", " ~ case.input.endVerse ~ ")" %}
+{{ m.test_str(case, call, case.expected | sa_rows, "ARRAY{STR}") }}
+{% endfor %}
+{{ m.end() }}
