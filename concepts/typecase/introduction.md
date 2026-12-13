@@ -110,8 +110,38 @@ abstract class $IS_LT{T} < $IS_EQ is
 
 That `< $IS_EQ` means every `$IS_LT` is also an `$IS_EQ`.
 So a class marked `< $IS_LT{SEAT}` has to write `is_lt(other : SEAT)` **and** `is_eq(other : $OB)`.
-
 So if the compiler ever asks for an `is_eq` you did not expect, this is why.
+
+`is_lt` is the easier of the two: it is only ever handed another seat, so it needs no `typecase`.
+
+```sather
+class SEAT < $IS_LT{SEAT} is
+
+   readonly attr row : CHAR;
+   readonly attr number : INT;
+
+   ...
+
+   is_lt(other : SEAT) : BOOL is
+      if row /= other.row then return row < other.row; end;
+      return number < other.number;
+   end;
+
+   is_eq(other : $OB) : BOOL is
+      typecase other
+      when SEAT then return row = other.row and number = other.number;
+      else return false;
+      end;
+   end;
+
+end; -- class SEAT
+```
+
+Now `#SEAT('B', 30) < #SEAT('C', 12)` is true: row B comes before row C, whatever the numbers.
+In the same row, the lower number comes first.
+
+The two routines have to agree: when neither seat is less than the other, they must be equal.
+Here they do, because both look at the row and the number.
 
 ## When not to use it
 
