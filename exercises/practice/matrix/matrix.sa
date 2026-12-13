@@ -4,11 +4,15 @@ class MATRIX is
       return new;
    end;
 
-   row(index : INT) : ARRAY{INT} is
+   row(index : INT) : ARRAY{INT}
+      pre index >= 1
+   is
       return #ARRAY{INT}(0);
    end;
 
-   column(index : INT) : ARRAY{INT} is
+   column(index : INT) : ARRAY{INT}
+      pre index >= 1
+   is
       return #ARRAY{INT}(0);
    end;
 

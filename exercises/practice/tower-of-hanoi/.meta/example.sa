@@ -1,7 +1,7 @@
 class TOWER_OF_HANOI is
 
    moves(discs, pegs : INT) : INT
-      pre 3 <= pegs and pegs <= 4
+      pre discs >= 0 and 3 <= pegs and pegs <= 4
    is
       if discs = 0 then return 0; end;
       if pegs = 3 then return 2 * moves(discs - 1, 3) + 1; end;

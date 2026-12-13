@@ -1,6 +1,8 @@
 class RESISTOR_COLOR_DUO is
 
-   decoded_value(colors : ARRAY{STR}) : INT is
+   decoded_value(colors : ARRAY{STR}) : INT
+      pre colors.size >= 2
+   is
       return 0;
    end;
 

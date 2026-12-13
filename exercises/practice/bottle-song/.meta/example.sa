@@ -23,7 +23,9 @@ class BOTTLE_SONG is
       return lines.push("There'll be " + bottles(n - 1) + " hanging on the wall.");
    end;
 
-   recite(start_bottles, take_down : INT) : ARRAY{STR} is
+   recite(start_bottles, take_down : INT) : ARRAY{STR}
+      pre 1 <= take_down and take_down <= start_bottles and start_bottles <= 10
+   is
       lines ::= #FLIST{STR};
       loop
          n ::= start_bottles.downto!(start_bottles - take_down + 1);

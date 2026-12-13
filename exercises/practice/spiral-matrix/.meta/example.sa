@@ -1,6 +1,9 @@
 class SPIRAL_MATRIX is
 
-   spiral_matrix(size : INT) : ARRAY{ARRAY{INT}} is
+   spiral_matrix(size : INT) : ARRAY{ARRAY{INT}}
+      pre size >= 0
+      post result.size = size
+   is
       m ::= #ARRAY{ARRAY{INT}}(size);
       loop
          r ::= 0.upto!(size - 1);

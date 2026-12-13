@@ -36,11 +36,15 @@ class MATRIX is
       return r;
    end;
 
-   row(index : INT) : ARRAY{INT} is
+   row(index : INT) : ARRAY{INT}
+      pre index >= 1
+   is
       return rows[index - 1];
    end;
 
-   column(index : INT) : ARRAY{INT} is
+   column(index : INT) : ARRAY{INT}
+      pre index >= 1
+   is
       r ::= #ARRAY{INT}(rows.size);
       loop
          i ::= 0.upto!(rows.size - 1);

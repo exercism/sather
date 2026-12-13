@@ -1,10 +1,14 @@
 class ALLERGIES is
 
-   allergic_to(item : STR, score : INT) : BOOL is
+   allergic_to(item : STR, score : INT) : BOOL
+      pre score >= 0
+   is
       return false;
    end;
 
-   list(score : INT) : ARRAY{STR} is
+   list(score : INT) : ARRAY{STR}
+      pre score >= 0
+   is
       return #ARRAY{STR}(0);
    end;
 

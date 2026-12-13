@@ -1,6 +1,8 @@
 class ELIUDS_EGGS is
 
-   egg_count(number : INT) : INT is
+   egg_count(number : INT) : INT
+      pre number >= 0
+   is
       -- Look at the bottom bit, then shift it away, until none are left.
       -- urshift fills with zeroes, so this ends for any INT.
       count ::= 0;

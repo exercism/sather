@@ -32,7 +32,9 @@ class FOOD_CHAIN is
       return lines.push("I don't know why she swallowed the fly. Perhaps she'll die.");
    end;
 
-   recite(start_verse, end_verse : INT) : ARRAY{STR} is
+   recite(start_verse, end_verse : INT) : ARRAY{STR}
+      pre 1 <= start_verse and start_verse <= end_verse and end_verse <= 8
+   is
       lines ::= #FLIST{STR};
       loop
          n ::= start_verse.upto!(end_verse);

@@ -1,6 +1,8 @@
 class BOTTLE_SONG is
 
-   recite(start_bottles, take_down : INT) : ARRAY{STR} is
+   recite(start_bottles, take_down : INT) : ARRAY{STR}
+      pre 1 <= take_down and take_down <= start_bottles and start_bottles <= 10
+   is
       return #ARRAY{STR}(0);
    end;
 

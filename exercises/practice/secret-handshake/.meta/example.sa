@@ -1,6 +1,9 @@
 class SECRET_HANDSHAKE is
 
-   commands(number : INT) : ARRAY{STR} is
+   commands(number : INT) : ARRAY{STR}
+      pre number >= 0
+      post result.size <= 4
+   is
       actions : ARRAY{STR} := |"wink", "double blink", "close your eyes", "jump"|;
       found : FLIST{STR} := #FLIST{STR};
       loop

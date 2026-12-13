@@ -14,7 +14,7 @@
     ]
   },
   "icon": "missing-number",
-  "blurb": "Count the fewest moves to solve the Tower of Hanoi puzzle with three or four pegs.",
+  "blurb": "Count the fewest moves to solve the Tower of Hanoi puzzle.",
   "source": "Wikipedia",
   "source_url": "https://en.wikipedia.org/wiki/Tower_of_Hanoi"
 }
