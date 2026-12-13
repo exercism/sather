@@ -2,7 +2,9 @@ class TILE is
 
    readonly attr row, column : INT;
 
-   create(row, column : INT) : SAME is
+   create(row, column : INT) : SAME
+      pre 0 <= row and row <= 3 and 0 <= column and column <= 3
+   is
       t ::= new;
       t.row := row;
       t.column := column;

@@ -1,6 +1,8 @@
 class ELIUDS_EGGS is
 
-   egg_count(number : INT) : INT is
+   egg_count(number : INT) : INT
+      pre number >= 0
+   is
       return 0;
    end;
 

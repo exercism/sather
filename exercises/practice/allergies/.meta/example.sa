@@ -5,7 +5,9 @@ class ALLERGIES is
               "tomatoes", "chocolate", "pollen", "cats"|;
    end;
 
-   allergic_to(item : STR, score : INT) : BOOL is
+   allergic_to(item : STR, score : INT) : BOOL
+      pre score >= 0
+   is
       all ::= allergens;
       loop
          i ::= 0.upto!(all.size - 1);
@@ -14,7 +16,9 @@ class ALLERGIES is
       return false;
    end;
 
-   list(score : INT) : ARRAY{STR} is
+   list(score : INT) : ARRAY{STR}
+      pre score >= 0
+   is
       all ::= allergens;
       found ::= #FLIST{STR};
       loop

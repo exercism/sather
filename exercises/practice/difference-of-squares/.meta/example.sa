@@ -1,15 +1,21 @@
 class DIFFERENCE_OF_SQUARES is
 
-   square_of_sum(number : INT) : INT is
+   square_of_sum(number : INT) : INT
+      pre number >= 0
+   is
       sum ::= number * (number + 1) / 2;
       return sum * sum;
    end;
 
-   sum_of_squares(number : INT) : INT is
+   sum_of_squares(number : INT) : INT
+      pre number >= 0
+   is
       return number * (number + 1) * (2 * number + 1) / 6;
    end;
 
-   difference_of_squares(number : INT) : INT is
+   difference_of_squares(number : INT) : INT
+      pre number >= 0
+   is
       return square_of_sum(number) - sum_of_squares(number);
    end;
 

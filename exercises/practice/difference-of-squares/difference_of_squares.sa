@@ -1,14 +1,20 @@
 class DIFFERENCE_OF_SQUARES is
 
-   square_of_sum(number : INT) : INT is
+   square_of_sum(number : INT) : INT
+      pre number >= 0
+   is
       return 0;
    end;
 
-   sum_of_squares(number : INT) : INT is
+   sum_of_squares(number : INT) : INT
+      pre number >= 0
+   is
       return 0;
    end;
 
-   difference_of_squares(number : INT) : INT is
+   difference_of_squares(number : INT) : INT
+      pre number >= 0
+   is
       return 0;
    end;
 

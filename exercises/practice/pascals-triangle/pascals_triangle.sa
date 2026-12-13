@@ -1,6 +1,9 @@
 class PASCALS_TRIANGLE is
 
-   rows(count : INT) : ARRAY{ARRAY{INT}} is
+   rows(count : INT) : ARRAY{ARRAY{INT}}
+      pre count >= 0
+      post result.size = count
+   is
       return #ARRAY{ARRAY{INT}}(0);
    end;
 

@@ -1,6 +1,9 @@
 class SPIRAL_MATRIX is
 
-   spiral_matrix(size : INT) : ARRAY{ARRAY{INT}} is
+   spiral_matrix(size : INT) : ARRAY{ARRAY{INT}}
+      pre size >= 0
+      post result.size = size
+   is
       return #ARRAY{ARRAY{INT}}(0);
    end;
 

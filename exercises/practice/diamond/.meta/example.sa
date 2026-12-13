@@ -1,6 +1,8 @@
 class DIAMOND is
 
-   rows(letter : CHAR) : ARRAY{STR} is
+   rows(letter : CHAR) : ARRAY{STR}
+      pre 'A' <= letter and letter <= 'Z'
+   is
       n ::= letter.int - 'A'.int;
       width ::= 2 * n + 1;
       answer : ARRAY{STR} := #ARRAY{STR}(width);

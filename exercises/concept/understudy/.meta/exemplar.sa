@@ -36,7 +36,10 @@ class UNDERSTUDY is
       return part;
    end;
 
-   repeat(count : INT, line : STR) : STR is
+   repeat(count : INT, line : STR) : STR
+      pre count >= 0
+      post result.size = count * line.size
+   is
       said ::= #FSTR;
       loop
          count.times!;

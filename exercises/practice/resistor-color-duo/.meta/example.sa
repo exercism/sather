@@ -10,7 +10,9 @@ class RESISTOR_COLOR_DUO is
       raise "unknown colour";
    end;
 
-   decoded_value(colors : ARRAY{STR}) : INT is
+   decoded_value(colors : ARRAY{STR}) : INT
+      pre colors.size >= 2
+   is
       return 10 * code(colors[0]) + code(colors[1]);
    end;
 

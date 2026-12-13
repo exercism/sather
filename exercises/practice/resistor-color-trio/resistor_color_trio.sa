@@ -1,6 +1,8 @@
 class RESISTOR_COLOR_TRIO is
 
-   label(colors : ARRAY{STR}) : STR is
+   label(colors : ARRAY{STR}) : STR
+      pre colors.size >= 3
+   is
       return "";
    end;
 

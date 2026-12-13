@@ -10,7 +10,9 @@ class RESISTOR_COLOR_TRIO is
       raise "unknown colour";
    end;
 
-   label(colors : ARRAY{STR}) : STR is
+   label(colors : ARRAY{STR}) : STR
+      pre colors.size >= 3
+   is
       -- Count zeros rather than multiplying: white-white-white is
       -- 99 000 000 000 ohms, beyond INT.
       main_value ::= 10 * code(colors[0]) + code(colors[1]);
