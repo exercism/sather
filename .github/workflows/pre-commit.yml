@@ -1,4 +1,4 @@
-name: sather / pre-commit checks
+name: pre-commit
 
 on:
   push:
