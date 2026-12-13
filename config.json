@@ -916,7 +916,8 @@
         "prerequisites": [
           "generic-classes",
           "bound-routines",
-          "lists"
+          "lists",
+          "floating-point"
         ],
         "difficulty": 3
       },
@@ -1007,7 +1008,8 @@
         ],
         "prerequisites": [
           "classes-with-state",
-          "exceptions"
+          "exceptions",
+          "contracts"
         ],
         "difficulty": 4
       },
@@ -1209,7 +1211,8 @@
           "generic-classes",
           "lists",
           "custom-iterators",
-          "immutable-classes"
+          "immutable-classes",
+          "floating-point"
         ],
         "difficulty": 5
       },
@@ -1586,7 +1589,8 @@
         "practices": [],
         "prerequisites": [
           "maps-and-sets",
-          "characters"
+          "characters",
+          "string-builders"
         ],
         "difficulty": 6
       },
@@ -1705,7 +1709,8 @@
           "maps-and-sets",
           "exceptions",
           "custom-iterators",
-          "recursion"
+          "recursion",
+          "lists"
         ],
         "difficulty": 7
       },
