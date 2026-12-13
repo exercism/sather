@@ -24,12 +24,14 @@ A few ideas make Sather stand out:
 Here is an iter that yields the first `n` Fibonacci numbers:
 
 ```sather
-fib!(n : INT) : INT is
+fib!(n : INT) : INT
+   pre n >= 0
+is
    a ::= 0; b ::= 1;
    loop n.times!;
       yield a;
-      t ::= a + b; a := b; b := t
-   end
+      t ::= a + b; a := b; b := t;
+   end;
 end;
 ```
 
