@@ -1,0 +1,52 @@
+class RELATIVE_DISTANCE is
+
+   degree_of_separation(family_tree : FMAP{STR,ARRAY{STR}}, person_a, person_b : STR) : INT is
+      -- Everyone's relatives one step away: parents, children and siblings.
+      near ::= #FMAP{STR,FSET{STR}};
+      loop
+         p ::= family_tree.pair!;
+         loop
+            child ::= p.t2.elt!;
+            near := link(near, p.t1, child);
+            near := link(near, child, p.t1);
+            loop
+               sibling ::= p.t2.elt!;
+               if sibling /= child then near := link(near, child, sibling) end;
+            end;
+         end;
+      end;
+      -- Search outwards from person_a, one step at a time.
+      seen ::= #FSET{STR};
+      seen := seen.insert(person_a);
+      frontier ::= seen.copy;
+      distance ::= 0;
+      loop
+         until!(frontier.size = 0);
+         if frontier.has(person_b) then return distance end;
+         next ::= #FSET{STR};
+         loop
+            person ::= frontier.elt!;
+            relatives ::= near.get(person);
+            if ~void(relatives) then
+               loop
+                  relative ::= relatives.elt!;
+                  if ~seen.has(relative) then
+                     seen := seen.insert(relative);
+                     next := next.insert(relative);
+                  end;
+               end;
+            end;
+         end;
+         frontier := next;
+         distance := distance + 1;
+      end;
+      return -1;
+   end;
+
+   private link(near : FMAP{STR,FSET{STR}}, from, to : STR) : FMAP{STR,FSET{STR}} is
+      s ::= near.get(from);
+      if void(s) then s := #FSET{STR} end;
+      return near.insert(from, s.insert(to));
+   end;
+
+end; -- class RELATIVE_DISTANCE

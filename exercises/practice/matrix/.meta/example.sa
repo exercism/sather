@@ -1,0 +1,52 @@
+class MATRIX is
+
+   private attr rows : ARRAY{ARRAY{INT}};
+
+   create(text : STR) : SAME is
+      res ::= new;
+      -- Every piece split! gives ends with the separator, and #INT reads
+      -- the number at the start of a piece, so no trimming is needed.
+      line_count ::= 0;
+      loop
+         counted_line ::= (text + '\n').split!('\n');
+         line_count := line_count + 1;
+      end;
+      res.rows := #ARRAY{ARRAY{INT}}(line_count);
+      i ::= 0;
+      loop
+         line ::= (text + '\n').split!('\n');
+         res.rows[i] := numbers(line);
+         i := i + 1;
+      end;
+      return res;
+   end;
+
+   private numbers(line : STR) : ARRAY{INT} is
+      count ::= 0;
+      loop
+         counted ::= (line + ' ').split!(' ');
+         count := count + 1;
+      end;
+      r ::= #ARRAY{INT}(count);
+      j ::= 0;
+      loop
+         r[j] := #INT((line + ' ').split!(' '));
+         j := j + 1;
+      end;
+      return r;
+   end;
+
+   row(index : INT) : ARRAY{INT} is
+      return rows[index - 1];
+   end;
+
+   column(index : INT) : ARRAY{INT} is
+      r ::= #ARRAY{INT}(rows.size);
+      loop
+         i ::= 0.upto!(rows.size - 1);
+         r[i] := rows[i][index - 1];
+      end;
+      return r;
+   end;
+
+end; -- class MATRIX

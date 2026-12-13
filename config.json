@@ -818,6 +818,20 @@
         "difficulty": 3
       },
       {
+        "slug": "matrix",
+        "name": "Matrix",
+        "uuid": "05e4481e-8ade-47e4-bae3-065be6f4e770",
+        "practices": [
+          "classes-with-state"
+        ],
+        "prerequisites": [
+          "classes-with-state",
+          "iterators",
+          "exact-numbers"
+        ],
+        "difficulty": 3
+      },
+      {
         "slug": "phone-number",
         "name": "Phone Number",
         "uuid": "0f354247-5597-464d-845d-0249d2ddf24c",
@@ -903,6 +917,19 @@
           "lists",
           "iterators",
           "bits"
+        ],
+        "difficulty": 3
+      },
+      {
+        "slug": "spiral-matrix",
+        "name": "Spiral Matrix",
+        "uuid": "9dc5a695-005e-45a2-835a-b770a5eb5663",
+        "practices": [
+          "arrays"
+        ],
+        "prerequisites": [
+          "arrays",
+          "iterators"
         ],
         "difficulty": 3
       },
@@ -1213,6 +1240,18 @@
           "custom-iterators",
           "immutable-classes",
           "floating-point"
+        ],
+        "difficulty": 5
+      },
+      {
+        "slug": "relative-distance",
+        "name": "Relative Distance",
+        "uuid": "9de25a73-2ad2-49fc-96f3-81c63d18cc40",
+        "practices": [
+          "maps-and-sets"
+        ],
+        "prerequisites": [
+          "maps-and-sets"
         ],
         "difficulty": 5
       },

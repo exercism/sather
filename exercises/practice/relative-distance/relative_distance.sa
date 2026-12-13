@@ -1,0 +1,7 @@
+class RELATIVE_DISTANCE is
+
+   degree_of_separation(family_tree : FMAP{STR,ARRAY{STR}}, person_a, person_b : STR) : INT is
+      return 0;
+   end;
+
+end; -- class RELATIVE_DISTANCE
