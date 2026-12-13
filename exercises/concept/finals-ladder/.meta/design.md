@@ -33,6 +33,7 @@ This is the exercise `understudy` exists to make possible.
 - `bound-routines`
 - `contracts`
 - `typecase`: the introduction says a class promising `$IS_LT{T}` also writes `is_eq(other : $OB)`, which Typecase teaches.
+- `generic-classes`: the introduction shows `SORTED_BAG{T < $IS_LT{T}}`, a class with a constrained type parameter.
 
 ## Analyzer
 

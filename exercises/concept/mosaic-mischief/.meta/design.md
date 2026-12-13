@@ -33,6 +33,7 @@ It has two parts, so the hash has to combine them, and swapping the parts gives 
 - `maps-and-sets`: `FMAP`, `FSET`, `insert`, `get`, `has_ind`, `has`, `size`.
 - `typecase`: `$IS_EQ` and `is_eq(other : $OB)`.
 - `sorting`: a class promising `$IS_LT{T}`, which the introduction compares this with.
+- `contracts`: the `pre` on `TILE::create` in the stub.
 
 ## Why the tests steal so many tiles
 

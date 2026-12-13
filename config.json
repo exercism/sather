@@ -317,20 +317,6 @@
         "status": "beta"
       },
       {
-        "slug": "bass-bearings",
-        "name": "Bass Bearings",
-        "uuid": "a5bc31fb-9392-42f4-a10b-3face3b21a51",
-        "concepts": [
-          "typecase"
-        ],
-        "prerequisites": [
-          "abstract-classes",
-          "immutable-classes",
-          "math-functions"
-        ],
-        "status": "beta"
-      },
-      {
         "slug": "troupe-routines",
         "name": "Troupe Routines",
         "uuid": "25b432e9-9a4a-49c1-a08f-dfedd4eed965",
@@ -381,6 +367,21 @@
         "status": "beta"
       },
       {
+        "slug": "bass-bearings",
+        "name": "Bass Bearings",
+        "uuid": "a5bc31fb-9392-42f4-a10b-3face3b21a51",
+        "concepts": [
+          "typecase"
+        ],
+        "prerequisites": [
+          "abstract-classes",
+          "immutable-classes",
+          "math-functions",
+          "generic-classes"
+        ],
+        "status": "beta"
+      },
+      {
         "slug": "understudy",
         "name": "Understudy",
         "uuid": "7047e149-7fb6-43f1-a721-3b2aa081d0f8",
@@ -418,7 +419,8 @@
           "arrays",
           "bound-routines",
           "contracts",
-          "typecase"
+          "typecase",
+          "generic-classes"
         ],
         "status": "beta"
       },
@@ -1999,11 +2001,6 @@
       "name": "Immutable Classes"
     },
     {
-      "uuid": "4b7b1991-bff5-4614-8294-c7e19dd73355",
-      "slug": "typecase",
-      "name": "Typecase"
-    },
-    {
       "uuid": "38381813-b931-4793-89f9-244a97b2066b",
       "slug": "code-inclusion",
       "name": "Code Inclusion"
@@ -2022,6 +2019,11 @@
       "uuid": "be022748-df06-422e-a501-fdd06ef96404",
       "slug": "generic-classes",
       "name": "Generic Classes"
+    },
+    {
+      "uuid": "4b7b1991-bff5-4614-8294-c7e19dd73355",
+      "slug": "typecase",
+      "name": "Typecase"
     },
     {
       "uuid": "f77050d3-8459-48d5-b924-9eec144b74fc",

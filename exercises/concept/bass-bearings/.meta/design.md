@@ -38,6 +38,7 @@ Every call-out carries a distance in nautical miles, the radio's included, so no
 - `immutable-classes`: `is_eq` taking `SAME`, which this extends.
   `POINT` is immutable.
 - `math-functions`: `sin`, `cos` and `FLTD::pi` for the polar call-outs.
+- `generic-classes`: the introduction shows `$IS_LT{T}`, an abstract class with a type parameter.
 
 ## Why typecase and not dispatch here
 
