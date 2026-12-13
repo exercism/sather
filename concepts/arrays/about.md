@@ -33,6 +33,14 @@ An array knows its size and never changes it: there is no appending to an `ARRAY
    loans[0] := 7;
 ```
 
+~~~~exercism/caution
+**If the compiler says** `There is no class named ARRAY.`
+
+Look for an `ARRAY` without its braces, such as `#ARRAY(4)`.
+An array always holds some type of value, so Sather knows `ARRAY{INT}` and `ARRAY{STR}`, but not plain `ARRAY`.
+Write `#ARRAY{INT}(4)` instead.
+~~~~
+
 Assigning into a position uses the same square brackets on the left of `:=`.
 
 ## Out of range

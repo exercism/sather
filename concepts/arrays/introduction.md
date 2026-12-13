@@ -102,3 +102,11 @@ Make each one before using it:
    grid[0] := #ARRAY{INT}(4);     -- row 0 is now four zeroes
    grid[0][1] := 7;
 ```
+
+~~~~exercism/caution
+**If the compiler says** `There is no class named ARRAY.`
+
+Look for an `ARRAY` without its braces, such as `#ARRAY(4)`.
+An array always holds some type of value, so Sather knows `ARRAY{INT}` and `ARRAY{STR}`, but not plain `ARRAY`.
+Write `#ARRAY{INT}(4)` instead.
+~~~~
