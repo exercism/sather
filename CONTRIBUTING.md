@@ -6,6 +6,8 @@
 
 - If nobody is yet adding the exercise, [open a conversation][forum] and indicate you'd like to add the exercise.
 
+- Claim only one exercise at a time.
+
 - Follow the [Add a Practice Exercise docs][add-practice-exercise], and use
 
 ```shell

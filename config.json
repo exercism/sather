@@ -845,19 +845,6 @@
         "difficulty": 3
       },
       {
-        "slug": "protein-translation",
-        "name": "Protein Translation",
-        "uuid": "a66dc4a6-6c68-4593-ac5d-a5898a6767ef",
-        "practices": [
-          "lists"
-        ],
-        "prerequisites": [
-          "lists",
-          "exceptions"
-        ],
-        "difficulty": 3
-      },
-      {
         "slug": "proverb",
         "name": "Proverb",
         "uuid": "30444c81-f28c-4b5a-91f7-cfcaf40f5320",
@@ -1164,6 +1151,19 @@
         "difficulty": 4
       },
       {
+        "slug": "protein-translation",
+        "name": "Protein Translation",
+        "uuid": "a66dc4a6-6c68-4593-ac5d-a5898a6767ef",
+        "practices": [
+          "lists"
+        ],
+        "prerequisites": [
+          "lists",
+          "exceptions"
+        ],
+        "difficulty": 4
+      },
+      {
         "slug": "resistor-color",
         "name": "Resistor Color",
         "uuid": "ca46bd72-dbe2-4017-af48-373be0e59088",
@@ -1197,6 +1197,19 @@
         "difficulty": 4
       },
       {
+        "slug": "resistor-color-tolerance",
+        "name": "Resistor Color Ultimate",
+        "uuid": "1665a101-7351-434f-bf92-e84820429f3b",
+        "practices": [],
+        "prerequisites": [
+          "arrays",
+          "case-statements",
+          "exact-numbers",
+          "string-builders"
+        ],
+        "difficulty": 5
+      },
+      {
         "slug": "robot-name",
         "name": "Robot Name",
         "uuid": "de730f6e-19cd-4cf4-b9d3-10af62ddca26",
@@ -1210,61 +1223,6 @@
           "characters",
           "string-builders",
           "floating-point"
-        ],
-        "difficulty": 4
-      },
-      {
-        "slug": "tower-of-hanoi",
-        "name": "Tower of Hanoi",
-        "uuid": "84b68ec9-e57a-4a92-bb7f-a9a6f5ecbf2d",
-        "practices": [
-          "recursion"
-        ],
-        "prerequisites": [
-          "recursion",
-          "contracts"
-        ],
-        "difficulty": 4
-      },
-      {
-        "slug": "custom-set",
-        "name": "Custom Set",
-        "uuid": "919d9519-c0fa-40c2-8d20-22ffa9d39b90",
-        "practices": [
-          "generic-classes"
-        ],
-        "prerequisites": [
-          "classes-with-state",
-          "generic-classes",
-          "lists",
-          "custom-iterators",
-          "immutable-classes",
-          "floating-point"
-        ],
-        "difficulty": 5
-      },
-      {
-        "slug": "relative-distance",
-        "name": "Relative Distance",
-        "uuid": "9de25a73-2ad2-49fc-96f3-81c63d18cc40",
-        "practices": [
-          "maps-and-sets"
-        ],
-        "prerequisites": [
-          "maps-and-sets"
-        ],
-        "difficulty": 5
-      },
-      {
-        "slug": "resistor-color-tolerance",
-        "name": "Resistor Color Ultimate",
-        "uuid": "1665a101-7351-434f-bf92-e84820429f3b",
-        "practices": [],
-        "prerequisites": [
-          "arrays",
-          "case-statements",
-          "exact-numbers",
-          "string-builders"
         ],
         "difficulty": 5
       },
@@ -1406,6 +1364,19 @@
         "difficulty": 5
       },
       {
+        "slug": "tower-of-hanoi",
+        "name": "Tower of Hanoi",
+        "uuid": "84b68ec9-e57a-4a92-bb7f-a9a6f5ecbf2d",
+        "practices": [
+          "recursion"
+        ],
+        "prerequisites": [
+          "recursion",
+          "contracts"
+        ],
+        "difficulty": 5
+      },
+      {
         "slug": "yacht",
         "name": "Yacht",
         "uuid": "418a2397-b10b-4b39-9b71-dad095086180",
@@ -1526,6 +1497,23 @@
         "practices": [],
         "prerequisites": [
           "string-builders"
+        ],
+        "difficulty": 6
+      },
+      {
+        "slug": "custom-set",
+        "name": "Custom Set",
+        "uuid": "919d9519-c0fa-40c2-8d20-22ffa9d39b90",
+        "practices": [
+          "generic-classes"
+        ],
+        "prerequisites": [
+          "classes-with-state",
+          "generic-classes",
+          "lists",
+          "custom-iterators",
+          "immutable-classes",
+          "floating-point"
         ],
         "difficulty": 6
       },
@@ -1668,6 +1656,18 @@
           "lists",
           "contracts",
           "exact-numbers"
+        ],
+        "difficulty": 6
+      },
+      {
+        "slug": "relative-distance",
+        "name": "Relative Distance",
+        "uuid": "9de25a73-2ad2-49fc-96f3-81c63d18cc40",
+        "practices": [
+          "maps-and-sets"
+        ],
+        "prerequisites": [
+          "maps-and-sets"
         ],
         "difficulty": 6
       },
