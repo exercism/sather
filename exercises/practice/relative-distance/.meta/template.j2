@@ -1,0 +1,13 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+
+{% set tree = "tree_" ~ case.index %}
+      {{ tree }} ::= #FMAP{STR,ARRAY{STR}};
+{% for parent, children in case.input.familyTree.items() %}
+      {{ tree }} := {{ tree }}.insert({{ parent | sa }}, {{ children | sa("STR") }});
+{% endfor %}
+{# No known relationship is expected as null: -1. #}
+{{ m.test(case, "RELATIVE_DISTANCE::degree_of_separation(" ~ tree ~ ", " ~ case.input.personA | sa ~ ", " ~ case.input.personB | sa ~ ")", -1 if case.expected is none else case.expected) }}
+{% endfor %}
+{{ m.end() }}

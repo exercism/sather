@@ -1,0 +1,33 @@
+class SPIRAL_MATRIX is
+
+   spiral_matrix(size : INT) : ARRAY{ARRAY{INT}} is
+      m ::= #ARRAY{ARRAY{INT}}(size);
+      loop
+         r ::= 0.upto!(size - 1);
+         m[r] := #ARRAY{INT}(size);
+      end;
+      -- Walk from the top left, turning right whenever the next square
+      -- is off the edge or already filled.
+      row ::= 0;
+      col ::= 0;
+      dr ::= 0;
+      dc ::= 1;
+      loop
+         n ::= 1.upto!(size * size);
+         m[row][col] := n;
+         if blocked(m, row + dr, col + dc) then
+            t ::= dr;
+            dr := dc;
+            dc := -t;
+         end;
+         row := row + dr;
+         col := col + dc;
+      end;
+      return m;
+   end;
+
+   private blocked(m : ARRAY{ARRAY{INT}}, row, col : INT) : BOOL is
+      return row < 0 or row >= m.size or col < 0 or col >= m.size or m[row][col] /= 0;
+   end;
+
+end; -- class SPIRAL_MATRIX

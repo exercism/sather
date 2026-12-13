@@ -1,0 +1,7 @@
+class SPIRAL_MATRIX is
+
+   spiral_matrix(size : INT) : ARRAY{ARRAY{INT}} is
+      return #ARRAY{ARRAY{INT}}(0);
+   end;
+
+end; -- class SPIRAL_MATRIX

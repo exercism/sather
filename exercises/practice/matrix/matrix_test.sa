@@ -1,0 +1,41 @@
+class MATRIX_TEST is
+   include EXERCISM_TEST;
+
+   main is
+      class_name("MATRIX");
+
+      matrix_1 ::= #MATRIX("1");
+      expected_1 : ARRAY{INT} := |1|;
+      test("extract row from one number matrix", matrix_1.row(1).str, expected_1.str);
+
+      matrix_2 ::= #MATRIX("1 2\n3 4");
+      expected_2 : ARRAY{INT} := |3, 4|;
+      test("can extract row", matrix_2.row(2).str, expected_2.str);
+
+      matrix_3 ::= #MATRIX("1 2\n10 20");
+      expected_3 : ARRAY{INT} := |10, 20|;
+      test("extract row where numbers have different widths", matrix_3.row(2).str, expected_3.str);
+
+      matrix_4 ::= #MATRIX("1 2 3\n4 5 6\n7 8 9\n8 7 6");
+      expected_4 : ARRAY{INT} := |8, 7, 6|;
+      test("can extract row from non-square matrix with no corresponding column", matrix_4.row(4).str, expected_4.str);
+
+      matrix_5 ::= #MATRIX("1");
+      expected_5 : ARRAY{INT} := |1|;
+      test("extract column from one number matrix", matrix_5.column(1).str, expected_5.str);
+
+      matrix_6 ::= #MATRIX("1 2 3\n4 5 6\n7 8 9");
+      expected_6 : ARRAY{INT} := |3, 6, 9|;
+      test("can extract column", matrix_6.column(3).str, expected_6.str);
+
+      matrix_7 ::= #MATRIX("1 2 3 4\n5 6 7 8\n9 8 7 6");
+      expected_7 : ARRAY{INT} := |4, 8, 6|;
+      test("can extract column from non-square matrix with no corresponding row", matrix_7.column(4).str, expected_7.str);
+
+      matrix_8 ::= #MATRIX("89 1903 3\n18 3 1\n9 4 800");
+      expected_8 : ARRAY{INT} := |1903, 3, 4|;
+      test("extract column where numbers have different widths", matrix_8.column(2).str, expected_8.str);
+
+      finish;
+   end;
+end; -- class MATRIX_TEST

@@ -1,0 +1,15 @@
+class MATRIX is
+
+   create(text : STR) : SAME is
+      return new;
+   end;
+
+   row(index : INT) : ARRAY{INT} is
+      return #ARRAY{INT}(0);
+   end;
+
+   column(index : INT) : ARRAY{INT} is
+      return #ARRAY{INT}(0);
+   end;
+
+end; -- class MATRIX

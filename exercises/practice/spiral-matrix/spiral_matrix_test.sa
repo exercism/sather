@@ -1,0 +1,45 @@
+class SPIRAL_MATRIX_TEST is
+   include EXERCISM_TEST;
+
+   main is
+      class_name("SPIRAL_MATRIX");
+
+      expected_1 : ARRAY{ARRAY{INT}} := #ARRAY{ARRAY{INT}}(0);
+      test("empty spiral", SPIRAL_MATRIX::spiral_matrix(0).str, expected_1.str);
+
+      expected_2 : ARRAY{ARRAY{INT}} := | |1| |;
+      test("trivial spiral", SPIRAL_MATRIX::spiral_matrix(1).str, expected_2.str);
+
+      expected_3 : ARRAY{ARRAY{INT}} := |
+         |1, 2|,
+         |4, 3|
+      |;
+      test("spiral of size 2", SPIRAL_MATRIX::spiral_matrix(2).str, expected_3.str);
+
+      expected_4 : ARRAY{ARRAY{INT}} := |
+         |1, 2, 3|,
+         |8, 9, 4|,
+         |7, 6, 5|
+      |;
+      test("spiral of size 3", SPIRAL_MATRIX::spiral_matrix(3).str, expected_4.str);
+
+      expected_5 : ARRAY{ARRAY{INT}} := |
+         |1, 2, 3, 4|,
+         |12, 13, 14, 5|,
+         |11, 16, 15, 6|,
+         |10, 9, 8, 7|
+      |;
+      test("spiral of size 4", SPIRAL_MATRIX::spiral_matrix(4).str, expected_5.str);
+
+      expected_6 : ARRAY{ARRAY{INT}} := |
+         |1, 2, 3, 4, 5|,
+         |16, 17, 18, 19, 6|,
+         |15, 24, 25, 20, 7|,
+         |14, 23, 22, 21, 8|,
+         |13, 12, 11, 10, 9|
+      |;
+      test("spiral of size 5", SPIRAL_MATRIX::spiral_matrix(5).str, expected_6.str);
+
+      finish;
+   end;
+end; -- class SPIRAL_MATRIX_TEST

@@ -1,0 +1,8 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+
+      matrix_{{ case.index }} ::= #MATRIX({{ case.input.string | sa }});
+{{ m.test_str(case, "matrix_" ~ case.index ~ "." ~ case.property ~ "(" ~ case.input.index ~ ")", case.expected | sa("INT"), "ARRAY{INT}") }}
+{% endfor %}
+{{ m.end() }}
