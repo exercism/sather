@@ -48,6 +48,14 @@ A fish tank holding 1500 cubic centimetres holds `litres(1500)`, which is `1.5`.
 Note where the conversion goes: `(1500 / 1000).fltd` would be `1.0`, because the division would already have thrown the half away.
 Convert **before** dividing, not after.
 
+## Rounding down
+
+`.floor` rounds down to a whole number, and the answer is still an `FLTD`:
+
+```sather
+7.5d.floor       -- 7.0
+```
+
 ## How far apart?
 
 `.abs` throws away a minus sign, which is how to ask how far apart two values are without caring which is bigger:
