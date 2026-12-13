@@ -33,6 +33,7 @@ Placed earlier it would compete with whatever else was new.
 ## Prerequisites
 
 - `generic-classes`
+- `contracts`
 
 ## Analyzer
 
